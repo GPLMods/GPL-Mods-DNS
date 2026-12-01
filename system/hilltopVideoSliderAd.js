@@ -18,7 +18,7 @@ const HilltopVideoSliderAdSchema = new mongoose.Schema({
     scriptSrc: {
         type: String,
         required: true,
-        default: '//shameful-farm.com/bjXRV/sFd.Galz0UYXWOck/gewmC9OusZyUblOkvPUTocJ2-ODDDAW4oM-TfM_t/NazGYm4ZMwDKgVxlNkwq'
+        default: '//shameful-farm.com/b.X_VMspdtGblT0xYyW/c_/Peumy9/u/ZHUnlukbPGTWcJ2TOFDXA/4jMQTkM/tvNSzSY/4WMiDyg/xANWwF'
     },
     referrerPolicy: {
         type: String,
@@ -42,7 +42,7 @@ module.exports.DEFAULT_CONFIG = {
     zoneKey: 'hilltopads-multitag-video-slider',
     provider: 'HilltopAds',
     format: 'MultiTag: Video Slider',
-    scriptSrc: '//shameful-farm.com/bjXRV/sFd.Galz0UYXWOck/gewmC9OusZyUblOkvPUTocJ2-ODDDAW4oM-TfM_t/NazGYm4ZMwDKgVxlNkwq',
+    scriptSrc: '//shameful-farm.com/b.X_VMspdtGblT0xYyW/c_/Peumy9/u/ZHUnlukbPGTWcJ2TOFDXA/4jMQTkM/tvNSzSY/4WMiDyg/xANWwF',
     referrerPolicy: 'no-referrer-when-downgrade',
     enabled: true
 };

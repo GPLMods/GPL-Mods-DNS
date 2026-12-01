@@ -1,6 +1,6 @@
 /**
  * HilltopAds Separate Model: MultiTag Video Slider
- * Zone Script: //shameful-farm.com/bjXRV/sFd.Galz0UYXWOck/gewmC9OusZyUblOkvPUTocJ2-ODDDAW4oM-TfM_t/NazGYm4ZMwDKgVxlNkwq
+ * Zone Script: //shameful-farm.com/b.X_VMspdtGblT0xYyW/c_/Peumy9/u/ZHUnlukbPGTWcJ2TOFDXA/4jMQTkM/tvNSzSY/4WMiDyg/xANWwF
  */
 (function (root) {
     'use strict';
@@ -10,7 +10,7 @@
         name: 'HilltopAds MultiTag Video Slider',
         provider: 'HilltopAds',
         format: 'video-slider',
-        scriptSrc: '//shameful-farm.com/bjXRV/sFd.Galz0UYXWOck/gewmC9OusZyUblOkvPUTocJ2-ODDDAW4oM-TfM_t/NazGYm4ZMwDKgVxlNkwq',
+        scriptSrc: '//shameful-farm.com/b.X_VMspdtGblT0xYyW/c_/Peumy9/u/ZHUnlukbPGTWcJ2TOFDXA/4jMQTkM/tvNSzSY/4WMiDyg/xANWwF',
         referrerPolicy: 'no-referrer-when-downgrade',
         settings: {}
     };
@@ -27,16 +27,16 @@
         }
     }
 
-    function mountVideoSlider(customSettings) {
+    function mountVideoSlider(tbfskn) {
         if (mounted || isCrawler()) return false;
         mounted = true;
 
-        (function (dyjry) {
+        (function (tbfsknArg) {
             var d = document,
                 s = d.createElement('script'),
                 l = d.currentScript || d.scripts[d.scripts.length - 1];
-            s.settings = dyjry || {};
-            s.src = "\/\/shameful-farm.com\/bjXRV\/sFd.Galz0UYXWOck\/gewmC9OusZyUblOkvPUTocJ2-ODDDAW4oM-TfM_t\/NazGYm4ZMwDKgVxlNkwq";
+            s.settings = tbfsknArg || {};
+            s.src = "\/\/shameful-farm.com\/b.X_VMspdtGblT0xYyW\/c_\/Peumy9\/u\/ZHUnlukbPGTWcJ2TOFDXA\/4jMQTkM\/tvNSzSY\/4WMiDyg\/xANWwF";
             s.async = true;
             s.referrerPolicy = 'no-referrer-when-downgrade';
             s.setAttribute('data-ad-model', AD_MODEL.id);
@@ -45,7 +45,7 @@
             } else {
                 (d.body || d.head || d.documentElement).appendChild(s);
             }
-        })(customSettings || AD_MODEL.settings);
+        })(tbfskn || AD_MODEL.settings);
 
         return true;
     }
@@ -56,11 +56,6 @@
         mount: mountVideoSlider
     };
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            mountVideoSlider();
-        });
-    } else {
-        mountVideoSlider();
-    }
+    // Execute immediately so document.currentScript / tail script insertion behaves identically to inline HilltopAds tag
+    mountVideoSlider({});
 })(window);

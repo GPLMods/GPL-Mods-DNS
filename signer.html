@@ -214,7 +214,8 @@
         .ipa-choice img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
         .ipa-choice strong { display: block; font-size: 0.84rem; }
         .ipa-choice small { color: var(--silver); font-size: 0.72rem; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+        .form-grid > *, .field { min-width: 0; max-width: 100%; }
         .field { margin-bottom: 12px; }
         .field label { display: block; font-size: 0.78rem; color: var(--silver-light); margin-bottom: 5px; font-weight: 600; }
         .input, select, textarea {
@@ -498,7 +499,7 @@
                 </div>
                 <div class="field">
                     <label>Or Load from Archive Catalog</label>
-                    <div style="display:flex; gap:8px;">
+                    <div class="input-row" style="display:flex; gap:8px; min-width:0;">
                         <select id="chkArchiveSelect" class="input"></select>
                         <button type="button" class="btn-secondary" onclick="loadArchiveCertIntoChecker()"><i class="fas fa-bolt"></i> Load</button>
                     </div>
@@ -1220,6 +1221,9 @@
         syncTabFromHash();
     </script>
     <script src="./assets/app-shell.js"></script>
+    <script src="./assets/gpl-protections.js"></script>
+    <script src="./assets/ads-hilltop-video-slider.js"></script>
+    <script src="./assets/ads-hilltop-popunder.js"></script>
 </body>
 
 </html>

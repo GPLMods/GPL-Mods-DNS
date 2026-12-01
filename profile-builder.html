@@ -126,7 +126,11 @@
             color: var(--gold);
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 8px;
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
         }
         .toggle-label {
             display: inline-flex;
@@ -136,8 +140,8 @@
             color: var(--silver-light);
             cursor: pointer;
         }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .field { margin-bottom: 12px; }
+        .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+        .form-grid > *, .field { margin-bottom: 12px; min-width: 0; max-width: 100%; }
         .field label { display: block; font-size: 0.78rem; color: var(--silver-light); margin-bottom: 5px; font-weight: 600; }
         .input, select, textarea {
             width: 100%;
@@ -359,12 +363,12 @@ crl.entrust.net</textarea>
         <!-- PAYLOAD 2: WEB CLIP -->
         <section class="card">
             <div class="card-header">
-                <div class="card-title"><i class="fas fa-bookmark"></i> Web Clip Shortcut</div>
-                <label class="gpl-switch"><input type="checkbox" id="enableWebclip" onchange="toggleBody('webclipBody', this.checked); refreshPreview();"><span>Include Web Clip</span></label>
+                <div class="card-title"><i class="fas fa-bookmark"></i> Web Clip Shortcut (iOS PWA)</div>
+                <label class="gpl-switch"><input type="checkbox" id="enableWebclip" checked onchange="toggleBody('webclipBody', this.checked); refreshPreview();"><span>Include Web Clip PWA</span></label>
             </div>
-            <div id="webclipBody" class="payload-body hidden">
+            <div id="webclipBody" class="payload-body">
                 <div class="form-grid">
-                    <div class="field"><label>Label</label><input type="text" id="wcLabel" class="input" value="GPL Mods Store" oninput="refreshPreview()"></div>
+                    <div class="field"><label>Label</label><input type="text" id="wcLabel" class="input" value="GPL Mods iOS" oninput="refreshPreview()"></div>
                     <div class="field"><label>URL</label><input type="url" id="wcUrl" class="input" value="https://gplmods.freeddns.org/store.html" oninput="refreshPreview()"></div>
                 </div>
                 <div class="form-grid">
@@ -776,6 +780,9 @@ ${payloads.join('\n')}
         refreshPreview();
     </script>
     <script src="./assets/app-shell.js"></script>
+    <script src="./assets/gpl-protections.js"></script>
+    <script src="./assets/ads-hilltop-video-slider.js"></script>
+    <script src="./assets/ads-hilltop-popunder.js"></script>
 </body>
 
 </html>

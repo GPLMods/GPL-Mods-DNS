@@ -1332,14 +1332,48 @@
         }
 
         /* Mobile Adjustments */
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             header {
-                padding: 24px 16px 20px;
-                border-radius: 20px;
+                padding: 22px 14px 18px;
+                border-radius: 18px;
+            }
+
+            .section-heading {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin: 22px 0 12px 0;
+                font-size: 1.04rem;
+            }
+
+            .cert-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .category-cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .cat-card {
+                padding: 9px 10px;
+                gap: 8px;
+            }
+
+            .cat-card-icon {
+                width: 32px;
+                height: 32px;
             }
 
             .list-item {
-                padding: 12px 14px;
+                padding: 13px 13px;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .item-icon-wrapper {
+                margin-right: 0;
             }
 
             .item-icon {
@@ -1347,20 +1381,37 @@
                 height: 44px;
             }
 
+            .item-info {
+                flex: 1 1 calc(100% - 60px);
+                min-width: 0;
+                padding-right: 0;
+            }
+
             .item-title {
                 font-size: 0.94rem;
+                white-space: normal;
+                word-break: break-word;
+            }
+
+            .item-actions {
+                width: 100%;
+                justify-content: flex-end;
+                padding-top: 9px;
+                margin-top: 2px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                flex-wrap: wrap;
             }
 
             .btn-get {
-                padding: 6px 14px;
-                font-size: 0.78rem;
-                min-width: 68px;
+                padding: 7px 15px;
+                font-size: 0.8rem;
+                min-width: 74px;
             }
 
             .btn-copy-link {
-                width: 30px;
-                height: 30px;
-                font-size: 0.78em;
+                width: 32px;
+                height: 32px;
+                font-size: 0.82em;
             }
         }
 
@@ -1787,12 +1838,13 @@
 
         const CATEGORIES = [
             { id: 'all',      label: 'All Sources',   sub: 'Everything',             icon: './logo.png' },
+            { id: 'nex',      label: 'Next Gen',      sub: '26 Certs • NexSideloading', icon: './icons/nexsideloading.png' },
             { id: 'applejr',  label: 'AppleJr',       sub: 'DNS • Installers • Certs', icon: './icons/applejr.jpg' },
             { id: 'skibidi',  label: 'Skibidi Tech',  sub: 'DNS • 8 Signers & Tools',  icon: './icons/skibiditech.jpg' },
             { id: 'khoindvn', label: 'Khoindvn',      sub: 'DNS • ESign & KSign',      icon: './icons/khoindvn.webp' },
             { id: 'osign',    label: 'OSign',         sub: 'DNS • 7 Certs • IPA',      icon: './icons/osign.png' },
             { id: 'gplmods',  label: 'GPL Mods',      sub: 'DNS • Unsigned IPAs',      icon: './favicon.png' },
-            { id: 'nhut',     label: 'Nhut GG',       sub: '5 Legacy Certs',           icon: './favicon.png' }
+            { id: 'nhut',     label: 'Nhut GG',       sub: '5 Legacy Certs',           icon: './icons/cert.png' }
         ];
 
         const SUBCATEGORY_META = [
@@ -1807,8 +1859,8 @@
             { id: 'zeus',          label: 'Zeus',            icon: './icons/zeus.svg' },
             { id: 'jailbreak',     label: 'Dopamine & JB',   icon: './icons/cydia.png' },
             { id: 'others',        label: 'AltLoad & Apps',  icon: './icons/altstore.png' },
-            { id: 'certs',         label: 'Certs (.zip)',    icon: null },
-            { id: 'ipas',          label: 'Unsigned IPAs',   icon: null }
+            { id: 'certs',         label: 'Certs (.zip)',    icon: './icons/cert.png' },
+            { id: 'ipas',          label: 'Unsigned IPAs',   icon: './icons/installer.png' }
         ];
 
         const LOCAL_APP_ICONS = {
@@ -2002,6 +2054,7 @@
 
         function getCertCategory(cert) {
             const s = (cert.source || '').toLowerCase();
+            if (s.includes('nex')) return 'nex';
             if (s.includes('applejr')) return 'applejr';
             if (s.includes('osign')) return 'osign';
             if (s.includes('nhut')) return 'nhut';
@@ -2070,7 +2123,7 @@
                 const active = activeCategory === cat.id ? 'active' : '';
                 return `
                     <button type="button" class="cat-card ${active}" onclick="selectCategory('${cat.id}')">
-                        <img src="${cat.icon}" class="cat-card-icon" alt="" onerror="this.src='./favicon.png'">
+                        <img src="${cat.icon}" class="cat-card-icon" alt="" draggable="false" oncontextmenu="return false;" onerror="this.src='./icons/cert.png'">
                         <div class="cat-card-meta">
                             <div class="cat-card-title">${escapeHtml(cat.label)}</div>
                             <div class="cat-card-sub">${count} items &bull; ${escapeHtml(cat.sub)}</div>
@@ -2094,13 +2147,14 @@
             const catMeta = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
             if (summary) summary.textContent = `${catMeta.label} (${counts.all || 0})`;
 
-            const visibleSubs = SUBCATEGORY_META.filter(s => s.id === 'all' || (counts[s.id] || 0) > 0);
+            const visibleSubs = SUBCATEGORY_META.filter(s => s.id === 'all' || s.id === 'certs' || (counts[s.id] || 0) > 0);
             if (countLbl) countLbl.textContent = `${Math.max(0, visibleSubs.length - 1)} sub-categories`;
 
             strip.innerHTML = visibleSubs.map(sub => {
-                const cnt = counts[sub.id] || 0;
+                const rawCnt = counts[sub.id] || 0;
+                const cnt = (sub.id === 'certs' && rawCnt === 0) ? (rawStoreData.certPackages || []).length : rawCnt;
                 const active = activeSubCategory === sub.id ? 'active' : '';
-                const iconHtml = sub.icon ? `<img src="${sub.icon}" alt="">` : '';
+                const iconHtml = sub.icon ? `<img src="${sub.icon}" alt="" draggable="false" oncontextmenu="return false;">` : '';
                 return `
                     <button type="button" class="subcat-pill ${active}" onclick="selectSubCategory('${sub.id}')">
                         ${iconHtml}
@@ -2298,14 +2352,23 @@
 
             // 3. CERTIFICATE PACKAGES (.zip)
             if ((sub === 'all' || sub === 'certs') && data.certPackages && data.certPackages.length > 0) {
-                const filteredCerts = data.certPackages.filter(c => {
+                let filteredCerts = data.certPackages.filter(c => {
                     if (cat !== 'all' && getCertCategory(c) !== cat) return false;
                     if (q) {
-                        const hay = `${c.name} ${c.fileName} ${c.source} ${c.teamId} ${c.status}`.toLowerCase();
+                        const hay = `${c.name} ${c.fullName || ''} ${c.fileName} ${c.source} ${c.teamId} ${c.status}`.toLowerCase();
                         if (!hay.includes(q)) return false;
                     }
                     return true;
                 });
+                let showingCompatibleFallback = false;
+                if (sub === 'certs' && filteredCerts.length === 0 && cat !== 'all') {
+                    showingCompatibleFallback = true;
+                    filteredCerts = data.certPackages.filter(c => {
+                        if (!q) return true;
+                        const hay = `${c.name} ${c.fullName || ''} ${c.fileName} ${c.source} ${c.teamId} ${c.status}`.toLowerCase();
+                        return hay.includes(q);
+                    });
+                }
 
                 if (filteredCerts.length > 0) {
                     html += `
@@ -2315,16 +2378,18 @@
                             </div>
                             <span class="section-count-chip">${filteredCerts.length} Cert ZIPs</span>
                         </div>
+                        ${showingCompatibleFallback ? '<div class="sources-strip" style="margin-bottom:12px;"><i class="fas fa-circle-info" style="color:var(--gold);"></i><span>Showing all compatible Enterprise Cert ZIPs to sign apps for this source in the Browser IPA Signer.</span></div>' : ''}
                         <div class="list-group">
                     `;
                     filteredCerts.forEach(c => {
                         const isLegacy = (c.status || '').includes('Legacy');
                         const isActive = c.status === 'Active';
                         const badgeClass = isActive ? 'badge-signed' : (isLegacy ? 'badge-revoked' : 'badge-legacy');
+                        const certIcon = c.iconUrl || (c.source === 'OSign' ? './icons/osign.png' : (c.source === 'AppleJr' ? './icons/applejr.jpg' : (c.source === 'NexSideloading' ? './icons/nexsideloading.png' : './icons/cert.png')));
                         html += `
                             <div class="list-item">
                                 <div class="item-icon-wrapper">
-                                    <img src="${c.source === 'OSign' ? './icons/osign.png' : (c.source === 'AppleJr' ? './icons/applejr.jpg' : './favicon.png')}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./favicon.png';">
+                                    <img src="${escapeAttr(certIcon)}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./icons/cert.png';">
                                 </div>
                                 <div class="item-info">
                                     <div class="item-title-row">
@@ -2529,6 +2594,9 @@
         }
     </script>
     <script src="./assets/app-shell.js"></script>
+    <script src="./assets/gpl-protections.js"></script>
+    <script src="./assets/ads-hilltop-video-slider.js"></script>
+    <script src="./assets/ads-hilltop-popunder.js"></script>
     <script src="./pwa-install-popup.js"></script>
 </body>
 

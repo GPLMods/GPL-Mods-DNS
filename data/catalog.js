@@ -1,4 +1,4 @@
-// Auto-generated verified iOS DNS, Certs, IPAs & Direct Installer catalog (zero demo data)
+// Auto-generated catalog from verified local IOS DNS AND CARTS archives
 window.GPL_CATALOG = {
   "dnsProfiles": [
     {
@@ -4143,7 +4143,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-09-24",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/Aramco Services Company.zip",
-      "upstreamUrl": "https://github.com/isolutionchannel/youtube/raw/refs/heads/main/Aramco%20Services%20Company.zip"
+      "upstreamUrl": "https://github.com/isolutionchannel/youtube/raw/refs/heads/main/Aramco%20Services%20Company.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "CentralPower.zip",
@@ -4154,7 +4155,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-11-03",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/CentralPower.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/CentralPower.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/CentralPower.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "China Telecom Corporation Limited.zip",
@@ -4165,7 +4167,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-04-23",
       "status": "Active",
       "downloadUrl": "./certs/applejr/China Telecom Corporation Limited.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/China%20Telecom%20Corporation%20Limited.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/China%20Telecom%20Corporation%20Limited.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "HSBC Bank.zip",
@@ -4176,7 +4179,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-05-04",
       "status": "Active",
       "downloadUrl": "./certs/applejr/HSBC Bank.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/HSBC%20Bank.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/HSBC%20Bank.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "Jiangsu Simcere.zip",
@@ -4187,7 +4191,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-06-23",
       "status": "Active",
       "downloadUrl": "./certs/applejr/Jiangsu Simcere.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Jiangsu%20Simcere.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Jiangsu%20Simcere.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "Moving.zip",
@@ -4198,7 +4203,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-06-13",
       "status": "Active",
       "downloadUrl": "./certs/applejr/Moving.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Moving.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Moving.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "Postal.zip",
@@ -4209,7 +4215,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-08-10",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/Postal.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Postal.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Postal.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "RAKUTEN SECURITIES,INC.zip",
@@ -4220,7 +4227,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-11-05",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/RAKUTEN SECURITIES,INC.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/RAKUTEN%20SECURITIES,INC.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/RAKUTEN%20SECURITIES,INC.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "Rural.zip",
@@ -4231,7 +4239,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-11-15",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/Rural.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Rural.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Rural.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "VietRubber.zip",
@@ -4242,7 +4251,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-10-16",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/VietRubber.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/VietRubber.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/VietRubber.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "XL.zip",
@@ -4253,7 +4263,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-02-19",
       "status": "Active",
       "downloadUrl": "./certs/applejr/XL.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/XL.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/XL.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "Xibei.zip",
@@ -4264,7 +4275,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-08-13",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/Xibei.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Xibei.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/Xibei.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "vietnam.zip",
@@ -4275,7 +4287,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-08-08",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/applejr/vietnam.zip",
-      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/vietnam.zip"
+      "upstreamUrl": "https://github.com/royilkom-alt/AppleJr/raw/refs/heads/main/vietnam.zip",
+      "iconUrl": "./icons/applejr.jpg"
     },
     {
       "fileName": "ChinaAcademy.zip",
@@ -4286,7 +4299,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-11-11",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/osign/ChinaAcademy.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "ChinaTelecomCorporation.zip",
@@ -4297,7 +4311,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-04-23",
       "status": "Active",
       "downloadUrl": "./certs/osign/ChinaTelecomCorporation.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "ForevermarkMarketing.zip",
@@ -4308,7 +4323,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-11-06",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/osign/ForevermarkMarketing.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "NationalOilwell.zip",
@@ -4319,7 +4335,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-01-26",
       "status": "Active",
       "downloadUrl": "./certs/osign/NationalOilwell.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "PowerChina.zip",
@@ -4330,7 +4347,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-10-22",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/osign/PowerChina.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "QingdaoRural.zip",
@@ -4341,7 +4359,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2026-11-15",
       "status": "Expiring / 2026",
       "downloadUrl": "./certs/osign/QingdaoRural.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "XL_AXIATA.zip",
@@ -4352,7 +4371,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2027-02-19",
       "status": "Active",
       "downloadUrl": "./certs/osign/XL_AXIATA.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/osign.png"
     },
     {
       "fileName": "ANBANG INSURANCE LTD.zip",
@@ -4363,7 +4383,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2024-02-20",
       "status": "Legacy (2024)",
       "downloadUrl": "./certs/nhutgg/ANBANG INSURANCE LTD.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/cert.png"
     },
     {
       "fileName": "AVIATION INFORMATION AND TELECOMMUNICATIONS JSC.zip",
@@ -4374,7 +4395,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2024-09-10",
       "status": "Legacy (2024)",
       "downloadUrl": "./certs/nhutgg/AVIATION INFORMATION AND TELECOMMUNICATIONS JSC.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/cert.png"
     },
     {
       "fileName": "China_Continent_Property_&_Casualty_Insurance_Company_Ltd_.zip",
@@ -4385,7 +4407,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2024-10-13",
       "status": "Legacy (2024)",
       "downloadUrl": "./certs/nhutgg/China_Continent_Property_&_Casualty_Insurance_Company_Ltd_.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/cert.png"
     },
     {
       "fileName": "VIETNAM_POSTS_AND_TELECOMMUNICATIONS_GROUP_HO_CHI_MINH_CITY_TE.zip",
@@ -4396,7 +4419,8 @@ window.GPL_CATALOG = {
       "expirationDate": "2024-01-12",
       "status": "Legacy (2024)",
       "downloadUrl": "./certs/nhutgg/VIETNAM_POSTS_AND_TELECOMMUNICATIONS_GROUP_HO_CHI_MINH_CITY_TE.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/cert.png"
     },
     {
       "fileName": "iPhone Distribution- Mylan Inc.zip",
@@ -4407,7 +4431,346 @@ window.GPL_CATALOG = {
       "expirationDate": "2024-12-04",
       "status": "Legacy (2024)",
       "downloadUrl": "./certs/nhutgg/iPhone Distribution- Mylan Inc.zip",
-      "upstreamUrl": ""
+      "upstreamUrl": "",
+      "iconUrl": "./icons/cert.png"
+    },
+    {
+      "fileName": "Beihang University (bhpanshare).zip",
+      "name": "Beihang (share)",
+      "fullName": "Beihang University (bhpanshare)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2026-12-03",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Beihang University (bhpanshare).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Beihang%20University%20%28bhpanshare%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Beihang University (buaawxworklocalNOTI).zip",
+      "name": "Beihang (NOTI)",
+      "fullName": "Beihang University (buaawxworklocalNOTI)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2026-12-03",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Beihang University (buaawxworklocalNOTI).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Beihang%20University%20%28buaawxworklocalNOTI%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Chengdu Railway Bureau.zip",
+      "name": "Chengdu Railway Bureau",
+      "fullName": "Chengdu Railway Bureau",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-10-02",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Chengdu Railway Bureau.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Chengdu%20Railway%20Bureau",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "China Telecom Corporation Limited.zip",
+      "name": "China Telecom Corporation Limited",
+      "fullName": "China Telecom Corporation Limited",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/China Telecom Corporation Limited.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/China%20Telecom%20Corporation%20Limited",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "China Telecom Corporation Limited (XC com ctq qmc yiban inde).zip",
+      "name": "China Telecom (inde)",
+      "fullName": "China Telecom Corporation Limited (XC com ctq qmc yiban inde)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-05-05",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/China Telecom Corporation Limited (XC com ctq qmc yiban inde).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/China%20Telecom%20Corporation%20Limited%20%28XC%20com%20ctq%20qmc%20yiban%20inde%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "China Telecom Corporation Limited (XC com ctq qmc yiban p).zip",
+      "name": "China Telecom (p)",
+      "fullName": "China Telecom Corporation Limited (XC com ctq qmc yiban p)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-04-23",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/China Telecom Corporation Limited (XC com ctq qmc yiban p).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/China%20Telecom%20Corporation%20Limited%20%28XC%20com%20ctq%20qmc%20yiban%20p%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "China Telecom Corporation Limited (XC com ctq qmc yiban product).zip",
+      "name": "China Telecom (product)",
+      "fullName": "China Telecom Corporation Limited (XC com ctq qmc yiban product)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-04-23",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/China Telecom Corporation Limited (XC com ctq qmc yiban product).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/China%20Telecom%20Corporation%20Limited%20%28XC%20com%20ctq%20qmc%20yiban%20product%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Ecolab Inc (epid2026).zip",
+      "name": "Ecolab (epid2026)",
+      "fullName": "Ecolab Inc (epid2026)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-06-29",
+      "status": "Active",
+      "downloadUrl": "./certs/nexsideloading/Ecolab Inc (epid2026).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Ecolab%20Inc%20%28epid2026%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Ecolab Inc (epiddev).zip",
+      "name": "Ecolab (epiddev)",
+      "fullName": "Ecolab Inc (epiddev)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-09-06",
+      "status": "Active",
+      "downloadUrl": "./certs/nexsideloading/Ecolab Inc (epiddev).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Ecolab%20Inc%20%28epiddev%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Ecolab Inc (epidqa).zip",
+      "name": "Ecolab (epidqa)",
+      "fullName": "Ecolab Inc (epidqa)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-07-30",
+      "status": "Active",
+      "downloadUrl": "./certs/nexsideloading/Ecolab Inc (epidqa).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Ecolab%20Inc%20%28epidqa%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "HSBC Bank plc.zip",
+      "name": "HSBC Bank",
+      "fullName": "HSBC Bank plc",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-05-04",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/HSBC Bank plc.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/HSBC%20Bank%20plc",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Jiangsu Simcere Pharmaceutical Co._Ltd (workone).zip",
+      "name": "Jiangsu Simcere (workone)",
+      "fullName": "Jiangsu Simcere Pharmaceutical Co.,Ltd (workone)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-06-23",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Jiangsu Simcere Pharmaceutical Co._Ltd (workone).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Jiangsu%20Simcere%20Pharmaceutical%20Co.%2CLtd%20%28workone%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Jiangsu Simcere Pharmaceutical Co._Ltd (worktwo).zip",
+      "name": "Jiangsu Simcere (worktwo)",
+      "fullName": "Jiangsu Simcere Pharmaceutical Co.,Ltd (worktwo)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-06-23",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Jiangsu Simcere Pharmaceutical Co._Ltd (worktwo).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Jiangsu%20Simcere%20Pharmaceutical%20Co.%2CLtd%20%28worktwo%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Moving Increasingly Interconnected Technology Co._ Ltd (com.oa11).zip",
+      "name": "Moving Increasingly (oa11)",
+      "fullName": "Moving Increasingly Interconnected Technology Co., Ltd (com.oa11)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-06-13",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Moving Increasingly Interconnected Technology Co._ Ltd (com.oa11).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Moving%20Increasingly%20Interconnected%20Technology%20Co.%2C%20Ltd%20%28com.oa11%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Moving Increasingly Interconnected Technology Co._ Ltd (comoaddw).zip",
+      "name": "Moving Increasingly (oaddw)",
+      "fullName": "Moving Increasingly Interconnected Technology Co., Ltd (comoaddw)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-06-13",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Moving Increasingly Interconnected Technology Co._ Ltd (comoaddw).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Moving%20Increasingly%20Interconnected%20Technology%20Co.%2C%20Ltd%20%28comoaddw%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "NAVECO Ltd (8OO2dj).zip",
+      "name": "NAVECO (8OO2dj)",
+      "fullName": "NAVECO Ltd (8OO2dj)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2026-12-02",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/NAVECO Ltd (8OO2dj).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/NAVECO%20Ltd%20%288OO2dj%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "National Oilwell Varco_ Inc (Carbon LAM).zip",
+      "name": "National Oilwell Varco, Inc (Carbon LAM)",
+      "fullName": "National Oilwell Varco, Inc (Carbon LAM)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-01-26",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/National Oilwell Varco_ Inc (Carbon LAM).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/National%20Oilwell%20Varco%2C%20Inc%20%28Carbon%20LAM%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "National Oilwell Varco_ Inc (WB Carbon).zip",
+      "name": "National Oilwell (WB Carbon)",
+      "fullName": "National Oilwell Varco, Inc (WB Carbon)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-01-26",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/National Oilwell Varco_ Inc (WB Carbon).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/National%20Oilwell%20Varco%2C%20Inc%20%28WB%20Carbon%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Qingdao Rural Commercial Bank Co._ Ltd.zip",
+      "name": "Qingdao Rural",
+      "fullName": "Qingdao Rural Commercial Bank Co., Ltd",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Qingdao Rural Commercial Bank Co._ Ltd.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Qingdao%20Rural%20Commercial%20Bank%20Co.%2C%20Ltd",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "RAKUTEN SECURITIES_INC. (shisankeisei Pushnotification).zip",
+      "name": "RAKUTEN (shisankeisei)",
+      "fullName": "RAKUTEN SECURITIES,INC. (shisankeisei Pushnotification)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-02-09",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/RAKUTEN SECURITIES_INC. (shisankeisei Pushnotification).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/RAKUTEN%20SECURITIES%2CINC.%20%28shisankeisei%20Pushnotification%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "VINWASH COMPANY LIMITED.zip",
+      "name": "VINWASH",
+      "fullName": "VINWASH COMPANY LIMITED",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2026-12-02",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/VINWASH COMPANY LIMITED.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/VINWASH%20COMPANY%20LIMITED",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Viet Nam Rubber Group Limited (XC iOS demo3).zip",
+      "name": "Viet Nam Rubber (demo3)",
+      "fullName": "Viet Nam Rubber Group Limited (XC iOS demo3)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-01-25",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Viet Nam Rubber Group Limited (XC iOS demo3).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Viet%20Nam%20Rubber%20Group%20Limited%20%28XC%20iOS%20demo3%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Viet Nam Rubber Group Limited (XC iOS demo4).zip",
+      "name": "Viet Nam Rubber (demo4)",
+      "fullName": "Viet Nam Rubber Group Limited (XC iOS demo4)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-01-25",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Viet Nam Rubber Group Limited (XC iOS demo4).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Viet%20Nam%20Rubber%20Group%20Limited%20%28XC%20iOS%20demo4%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Viet Nam Rubber Group Limited (XC iOS demoss5).zip",
+      "name": "Viet Nam Rubber (demo5)",
+      "fullName": "Viet Nam Rubber Group Limited (XC iOS demoss5)",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-01-25",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Viet Nam Rubber Group Limited (XC iOS demoss5).zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Viet%20Nam%20Rubber%20Group%20Limited%20%28XC%20iOS%20demoss5%29",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "Vietnam Electricity.zip",
+      "name": "Vietnam Electricity",
+      "fullName": "Vietnam Electricity",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2026-12-14",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/Vietnam Electricity.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/Vietnam%20Electricity",
+      "iconUrl": "./icons/nexsideloading.png"
+    },
+    {
+      "fileName": "XL AXIATA_ PT TBK.zip",
+      "name": "XL AXIATA",
+      "fullName": "XL AXIATA, PT TBK",
+      "teamId": "",
+      "source": "NexSideloading",
+      "password": "NexCerts",
+      "expirationDate": "2027-02-19",
+      "status": "Revoked / DNS Needed",
+      "downloadUrl": "./certs/nexsideloading/XL AXIATA_ PT TBK.zip",
+      "upstreamUrl": "https://github.com/NexSideloading/certificates/tree/main/XL%20AXIATA%2C%20PT%20TBK",
+      "iconUrl": "./icons/nexsideloading.png"
     }
   ],
   "unsignedIpas": [
@@ -4551,6 +4914,14 @@ window.GPL_CATALOG = {
     {
       "name": "Skibidi Tech",
       "url": "https://skibiditech.co/app.html"
+    },
+    {
+      "name": "NexSideloading (Next Gen)",
+      "url": "https://sideloading.net/"
+    },
+    {
+      "name": "NexSideloading Certs (GitHub)",
+      "url": "https://github.com/NexSideloading/certificates"
     }
   ]
 };

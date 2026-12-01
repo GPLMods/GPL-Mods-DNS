@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gpl-mods-pwa-v5';
+const CACHE_NAME = 'gpl-mods-pwa-v7';
 const STATIC_ASSETS = [
     './',
     './index.html',
@@ -8,6 +8,14 @@ const STATIC_ASSETS = [
     './profile-builder.html',
     './assets/app-shell.css',
     './assets/app-shell.js',
+    './assets/hero-wave.js',
+    './assets/gpl-protections.css',
+    './assets/gpl-protections.js',
+    './assets/adblock-checker.min.js',
+    './assets/ads-hilltop-video-slider.js',
+    './assets/ads-hilltop-popunder.js',
+    './icons/cert.png',
+    './icons/nexsideloading.png',
     './data/catalog.js',
     './manifest.json',
     './favicon.png',
@@ -42,8 +50,10 @@ self.addEventListener('fetch', event => {
     const request = event.request;
     const url = new URL(request.url);
 
-    // Skip non-GET requests and binary/config downloads (must be handled natively by iOS Safari)
+    // Skip cross-origin requests (ads, VPN API checks, CDNs), API endpoints, and binary/config downloads
     if (request.method !== 'GET') return;
+    if (url.origin !== self.location.origin) return;
+    if (url.pathname.startsWith('/api/')) return;
     if (/\.(mobileconfig|ipa|zip|plist|p12|mobileprovision|wasm)$/i.test(url.pathname)) return;
     if (url.pathname.includes('/profiles/') || url.pathname.includes('/certs/') || url.pathname.includes('/ipas/')) return;
 

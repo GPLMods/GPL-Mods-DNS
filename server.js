@@ -1164,6 +1164,8 @@ const allowedOrigins = [
     'http://localhost:3000',          
     'https://gplmods.webredirect.org',
     'http://gplmods.webredirect.org',
+    'https://gplmods.freeddns.org',
+    'http://gplmods.freeddns.org',
     ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
     ...(process.env.BASE_URL ? [process.env.BASE_URL] : [])
 ];

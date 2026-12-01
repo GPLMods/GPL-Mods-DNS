@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>GPL Mods Web IPA Signer &amp; OTA Toolkit | #GPLMods #iOSSigning</title>
+    <meta name="description" content="GPL Mods Web IPA Signer, Apple OTA manifest.plist generator, and .mobileprovision certificate inspector for iOS.">
+    <meta name="theme-color" content="#FFD700">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --card-bg: rgba(20, 23, 34, 0.9);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-card: #252a3d;
+            --white: #ffffff;
+            --gold: #FFD700;
+            --silver: #c0c0c0;
+            --silver-light: #e0e0e0;
+            --green-bright: #4caf50;
+            --red: #e53935;
+            --cyan: #00e5ff;
+            --glow-gold: rgba(255, 215, 0, 0.45);
+            --glow-gold-deep: rgba(255, 215, 0, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image:
+                radial-gradient(circle at 50% -10%, #1c2238 0%, #0a0a0a 70%),
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+        }
+        .top-nav-bar {
+            width: 100%;
+            max-width: 860px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .telemetry-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: rgba(18, 21, 32, 0.88);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            font-size: 0.78em;
+            color: var(--silver);
+        }
+        .status-dot-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--green-bright);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+        }
+        .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-nav-action {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--silver);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-nav-action:hover, .btn-nav-action.highlight {
+            color: var(--gold);
+            border-color: var(--gold);
+            box-shadow: 0 0 12px var(--glow-gold-deep);
+        }
+        header {
+            width: calc(100% - 28px);
+            max-width: 860px;
+            padding: 28px 22px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(22, 26, 40, 0.92) 0%, rgba(14, 16, 26, 0.96) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            border-radius: 24px;
+            margin: 6px auto 22px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+        }
+        header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .gold { color: var(--gold); text-shadow: 0 0 16px var(--glow-gold); }
+        header p { color: var(--silver); font-size: 0.9rem; max-width: 620px; margin: 0 auto; }
+        .container { width: 100%; max-width: 860px; padding: 0 16px; }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            background: rgba(20, 23, 34, 0.88);
+            border: 1px solid var(--border-card);
+            color: var(--silver);
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(255, 215, 0, 0.14);
+            box-shadow: 0 0 15px var(--glow-gold-deep);
+        }
+        .panel {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-card);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+        }
+        .panel.active { display: block; }
+        .panel h2 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+        .panel-sub { color: var(--silver); font-size: 0.84rem; margin-bottom: 20px; }
+        .dns-callout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            margin-bottom: 20px;
+        }
+        .dns-callout span { font-size: 0.83rem; color: var(--silver-light); }
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--silver);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.83rem;
+            cursor: pointer;
+        }
+        .mode-btn.active {
+            background: rgba(255, 215, 0, 0.18);
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+        .drop-zone {
+            border: 2px dashed rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 26px 16px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--silver-light);
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+            margin-bottom: 16px;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.07);
+        }
+        .ipa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .ipa-choice {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--white);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+        .ipa-choice.active {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.12);
+            box-shadow: 0 0 12px var(--glow-gold-deep);
+        }
+        .ipa-choice img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+        .ipa-choice strong { display: block; font-size: 0.85rem; }
+        .ipa-choice small { color: var(--silver); font-size: 0.72rem; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 0.8rem; color: var(--silver-light); margin-bottom: 6px; font-weight: 600; }
+        .input, select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: rgba(10, 12, 20, 0.9);
+            border: 1px solid var(--border-card);
+            color: var(--white);
+            font-size: 0.86rem;
+            outline: none;
+        }
+        .input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+        .btn-primary {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 22px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 0 18px var(--glow-gold-deep);
+        }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+        .progress-wrap {
+            display: none;
+            margin-top: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 10px;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--cyan));
+            transition: width 0.25s ease;
+        }
+        .status-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.83rem;
+            color: var(--silver-light);
+            display: none;
+        }
+        .status-box.ok { border-color: var(--green-bright); color: #a5d6a7; display: block; }
+        .status-box.err { border-color: var(--red); color: #ef9a9a; display: block; }
+        .status-box.info { border-color: var(--cyan); color: #b2ebf2; display: block; }
+        .result-actions { display: none; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        .kv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .kv-card {
+            background: rgba(10, 12, 20, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+        .kv-card small { display: block; color: var(--silver); font-size: 0.72rem; }
+        .kv-card strong { font-size: 0.86rem; word-break: break-word; }
+        pre.code-out {
+            margin-top: 14px;
+            background: #070910;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 14px;
+            color: #c5e1a5;
+            font-size: 0.76rem;
+            overflow-x: auto;
+            max-height: 280px;
+        }
+        footer {
+            margin-top: auto;
+            padding: 26px 20px 0;
+            color: #7b8296;
+            font-size: 0.82em;
+            text-align: center;
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+        @media (max-width: 640px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-nav-bar">
+        <div class="telemetry-chip">
+            <span class="status-dot-pulse"></span>
+            <span>GPL Mods Signing Engine</span>
+        </div>
+        <div class="nav-actions">
+            <a href="index.html" class="btn-nav-action"><i class="fas fa-book-open" style="color: var(--cyan);"></i> Guide &amp; FAQ</a>
+            <a href="store.html" class="btn-nav-action highlight"><i class="fas fa-store"></i> DNS &amp; Store Archive</a>
+        </div>
+    </div>
+
+    <header>
+        <h1><span class="gold">GPL Mods</span> IPA Signer &amp; OTA Toolkit</h1>
+        <p>Sign unsigned iOS IPAs with enterprise certificates, generate Apple OTA <code>manifest.plist</code> installers, and inspect <code>.mobileprovision</code> or cert <code>.zip</code> files directly in your browser.</p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('signer', this)"><i class="fas fa-signature"></i> Web IPA Signer</button>
+            <button class="tab-btn" onclick="switchTab('manifest', this)"><i class="fas fa-code"></i> OTA Manifest Generator</button>
+            <button class="tab-btn" onclick="switchTab('inspector', this)"><i class="fas fa-magnifying-glass"></i> Cert &amp; Provision Inspector</button>
+        </div>
+
+        <!-- TAB 1: WEB IPA SIGNER -->
+        <section class="panel active" id="panel-signer">
+            <h2><i class="fas fa-signature"></i> Enterprise Web IPA Signer</h2>
+            <p class="panel-sub">Select an unsigned signing tool IPA or upload your own <code>.ipa</code>, pick an archive certificate or upload your own <code>.p12</code> + <code>.mobileprovision</code>, and sign via the GPL Mods <code>zsign</code> backend.</p>
+
+            <div class="dns-callout">
+                <span><i class="fas fa-shield-halved" style="color:var(--gold);"></i> <strong>Recommended:</strong> Install an Anti-Revoke DNS profile before installing signed apps.</span>
+                <a href="./profiles/gplmods-antirevoke.mobileconfig" class="btn-secondary"><i class="fas fa-download"></i> Install Anti-Revoke DNS</a>
+            </div>
+
+            <form id="signerForm">
+                <div class="mode-switch">
+                    <button type="button" class="mode-btn active" id="ipaModeArchiveBtn" onclick="setIpaMode('archive')">Archive Unsigned IPAs (7)</button>
+                    <button type="button" class="mode-btn" id="ipaModeUploadBtn" onclick="setIpaMode('upload')">Upload Local .ipa</button>
+                </div>
+
+                <div id="ipaArchivePanel">
+                    <div class="ipa-grid" id="unsignedIpaGrid"></div>
+                </div>
+
+                <div id="ipaUploadPanel" style="display:none;">
+                    <div class="drop-zone" id="ipaDropZone" onclick="document.getElementById('ipaFileInput').click()">
+                        <i class="fas fa-cloud-arrow-up" style="font-size:1.5rem; color:var(--gold); display:block; margin-bottom:6px;"></i>
+                        <span id="ipaDropLabel">Click or drop an unsigned .ipa file here</span>
+                    </div>
+                    <input type="file" id="ipaFileInput" accept=".ipa" style="display:none;">
+                </div>
+
+                <div class="mode-switch">
+                    <button type="button" class="mode-btn active" id="certModeServerBtn" onclick="setCertMode('server')">Archive Cert Package (.zip)</button>
+                    <button type="button" class="mode-btn" id="certModeCustomBtn" onclick="setCertMode('custom')">Upload .p12 + .mobileprovision</button>
+                </div>
+
+                <div id="certServerPanel" class="field">
+                    <label for="serverCertSelect">Select Certificate Package</label>
+                    <select id="serverCertSelect" class="input"></select>
+                </div>
+
+                <div id="certCustomPanel" style="display:none;">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="p12Input">Certificate (.p12)</label>
+                            <input type="file" id="p12Input" accept=".p12,.pfx" class="input">
+                        </div>
+                        <div class="field">
+                            <label for="mpInput">Provisioning Profile (.mobileprovision)</label>
+                            <input type="file" id="mpInput" accept=".mobileprovision" class="input">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="p12PassInput">Certificate Password</label>
+                        <input type="password" id="p12PassInput" class="input" placeholder="e.g. applejr.net, osign, or 1">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="customAppName">Custom App Name (Optional)</label>
+                        <input type="text" id="customAppName" class="input" placeholder="Leave blank to keep original">
+                    </div>
+                    <div class="field">
+                        <label for="customBundleId">Custom Bundle ID (Optional)</label>
+                        <input type="text" id="customBundleId" class="input" placeholder="e.g. com.gplmods.esign">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="signerApiEndpoint">Signer Backend URL (Node.js + zsign API)</label>
+                    <input type="url" id="signerApiEndpoint" class="input" value="https://gplmods.webredirect.org/api/signer/sign">
+                </div>
+
+                <button type="submit" class="btn-primary" id="signSubmitBtn">
+                    <i class="fas fa-bolt"></i> Sign &amp; Generate OTA Install
+                </button>
+
+                <div class="progress-wrap" id="signProgressWrap">
+                    <div class="progress-bar" id="signProgressBar"></div>
+                </div>
+                <div class="status-box" id="signStatusBox"></div>
+                <div class="result-actions" id="signResultActions">
+                    <a href="#" id="otaInstallBtn" class="btn-primary"><i class="fas fa-mobile-screen"></i> Install via OTA</a>
+                    <a href="#" id="signedIpaDownloadBtn" class="btn-secondary" download><i class="fas fa-download"></i> Download Signed .ipa</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- TAB 2: CLIENT-SIDE OTA MANIFEST GENERATOR -->
+        <section class="panel" id="panel-manifest">
+            <h2><i class="fas fa-code"></i> Apple OTA <code>manifest.plist</code> Generator</h2>
+            <p class="panel-sub">Works 100% locally in your browser. Host the generated <code>.plist</code> over HTTPS and use the generated <code>itms-services://</code> link for 1-tap iOS installation.</p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="mIpaUrl">Signed .ipa HTTPS URL *</label>
+                    <input type="url" id="mIpaUrl" class="input" value="https://gplmods.freeddns.org/ipas/ESign.ipa" oninput="renderManifest()">
+                </div>
+                <div class="field">
+                    <label for="mBundleId">Bundle Identifier *</label>
+                    <input type="text" id="mBundleId" class="input" value="p3.xyz.yyyue.esign" oninput="renderManifest()">
+                </div>
+                <div class="field">
+                    <label for="mTitle">App Title *</label>
+                    <input type="text" id="mTitle" class="input" value="ESign" oninput="renderManifest()">
+                </div>
+                <div class="field">
+                    <label for="mVersion">Bundle Version *</label>
+                    <input type="text" id="mVersion" class="input" value="2.0" oninput="renderManifest()">
+                </div>
+                <div class="field">
+                    <label for="mIconUrl">App Icon HTTPS URL</label>
+                    <input type="url" id="mIconUrl" class="input" value="https://gplmods.freeddns.org/icons/esign.png" oninput="renderManifest()">
+                </div>
+                <div class="field">
+                    <label for="mHostedPlistUrl">Your Hosted .plist HTTPS URL (for itms-services link)</label>
+                    <input type="url" id="mHostedPlistUrl" class="input" value="https://gplmods.freeddns.org/ota/esign.plist" oninput="renderManifest()">
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                <button type="button" class="btn-primary" onclick="downloadPlist()"><i class="fas fa-download"></i> Download manifest.plist</button>
+                <button type="button" class="btn-secondary" onclick="copyManifestXml()"><i class="fas fa-copy"></i> Copy Plist XML</button>
+                <button type="button" class="btn-secondary" onclick="copyItmsLink()"><i class="fas fa-link"></i> Copy itms-services:// Link</button>
+            </div>
+
+            <div class="status-box info" id="itmsPreviewBox" style="display:block; word-break:break-all;"></div>
+            <pre class="code-out" id="manifestXmlOut"></pre>
+        </section>
+
+        <!-- TAB 3: CLIENT-SIDE CERT & PROVISION INSPECTOR -->
+        <section class="panel" id="panel-inspector">
+            <h2><i class="fas fa-magnifying-glass"></i> Client-Side <code>.mobileprovision</code> &amp; Cert <code>.zip</code> Inspector</h2>
+            <p class="panel-sub">Inspect any Apple <code>.mobileprovision</code> file or certificate <code>.zip</code> completely offline in your browser without uploading private keys to any server.</p>
+
+            <div class="drop-zone" id="inspectDropZone" onclick="document.getElementById('inspectFileInput').click()">
+                <i class="fas fa-file-shield" style="font-size:1.5rem; color:var(--cyan); display:block; margin-bottom:6px;"></i>
+                Click or drop a <code>.mobileprovision</code> or cert <code>.zip</code> file here
+            </div>
+            <input type="file" id="inspectFileInput" accept=".mobileprovision,.zip" style="display:none;">
+            <div class="status-box" id="inspectStatus"></div>
+            <div class="kv-grid" id="inspectResults"></div>
+        </section>
+    </div>
+
+    <footer>
+        <span>&copy; 2026 GPL Mods Official &bull; <a href="store.html">Back to DNS &amp; Store Archive</a></span>
+    </footer>
+
+    <script src="./data/catalog.js"></script>
+    <script>
+        const CATALOG = window.GPL_CATALOG || { unsignedIpas: [], certPackages: [] };
+        let ipaMode = 'archive';
+        let certMode = 'server';
+        let selectedArchiveIpa = (CATALOG.unsignedIpas[0] && CATALOG.unsignedIpas[0].fileName) || '';
+
+        // Auto-select local backend if opened from localhost or main site
+        (function detectDefaultApi() {
+            const input = document.getElementById('signerApiEndpoint');
+            if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.includes('webredirect.org') || location.hostname.includes('onrender.com')) {
+                input.value = location.origin + '/api/signer/sign';
+            }
+        })();
+
+        function switchTab(name, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('panel-' + name).classList.add('active');
+        }
+
+        function setIpaMode(mode) {
+            ipaMode = mode;
+            document.getElementById('ipaModeArchiveBtn').classList.toggle('active', mode === 'archive');
+            document.getElementById('ipaModeUploadBtn').classList.toggle('active', mode === 'upload');
+            document.getElementById('ipaArchivePanel').style.display = mode === 'archive' ? 'block' : 'none';
+            document.getElementById('ipaUploadPanel').style.display = mode === 'upload' ? 'block' : 'none';
+        }
+
+        function setCertMode(mode) {
+            certMode = mode;
+            document.getElementById('certModeServerBtn').classList.toggle('active', mode === 'server');
+            document.getElementById('certModeCustomBtn').classList.toggle('active', mode === 'custom');
+            document.getElementById('certServerPanel').style.display = mode === 'server' ? 'block' : 'none';
+            document.getElementById('certCustomPanel').style.display = mode === 'custom' ? 'block' : 'none';
+        }
+
+        function renderIpaGrid() {
+            const grid = document.getElementById('unsignedIpaGrid');
+            const params = new URLSearchParams(location.search);
+            const preselect = params.get('ipa');
+            if (preselect) selectedArchiveIpa = preselect;
+
+            grid.innerHTML = (CATALOG.unsignedIpas || []).map(ipa => {
+                const active = ipa.fileName === selectedArchiveIpa;
+                return `
+                    <button type="button" class="ipa-choice ${active ? 'active' : ''}" onclick="selectArchiveIpa('${escapeAttr(ipa.fileName)}', this)">
+                        <img src="${escapeAttr(ipa.iconUrl)}" alt="">
+                        <div>
+                            <strong>${escapeHtml(ipa.appName)}</strong>
+                            <small>v${escapeHtml(ipa.version)} &bull; ${ipa.sizeMb} MB</small>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectArchiveIpa(fileName, el) {
+            selectedArchiveIpa = fileName;
+            document.querySelectorAll('.ipa-choice').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        function renderCertSelect() {
+            const sel = document.getElementById('serverCertSelect');
+            const activeCerts = (CATALOG.certPackages || []).filter(c => !(c.status || '').includes('Legacy'));
+            sel.innerHTML = activeCerts.map(c =>
+                `<option value="${escapeAttr(c.downloadUrl)}">${escapeHtml(c.name)} [${escapeHtml(c.source)}] — Exp ${escapeHtml(c.expirationDate)} (Pass: ${escapeHtml(c.password)})</option>`
+            ).join('');
+        }
+
+        const ipaFileInput = document.getElementById('ipaFileInput');
+        ipaFileInput.addEventListener('change', () => {
+            if (ipaFileInput.files[0]) {
+                document.getElementById('ipaDropLabel').textContent = `Selected: ${ipaFileInput.files[0].name} (${(ipaFileInput.files[0].size / 1048576).toFixed(2)} MB)`;
+            }
+        });
+
+        document.getElementById('signerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const statusBox = document.getElementById('signStatusBox');
+            const progWrap = document.getElementById('signProgressWrap');
+            const progBar = document.getElementById('signProgressBar');
+            const resultActions = document.getElementById('signResultActions');
+            const submitBtn = document.getElementById('signSubmitBtn');
+
+            resultActions.style.display = 'none';
+            statusBox.className = 'status-box info';
+            statusBox.textContent = 'Preparing IPA and certificate payload...';
+            progWrap.style.display = 'block';
+            progBar.style.width = '20%';
+            submitBtn.disabled = true;
+
+            const fd = new FormData();
+            if (ipaMode === 'upload') {
+                if (!ipaFileInput.files[0]) {
+                    statusBox.className = 'status-box err';
+                    statusBox.textContent = 'Please select an .ipa file to upload.';
+                    submitBtn.disabled = false;
+                    return;
+                }
+                fd.append('ipa_file', ipaFileInput.files[0]);
+            } else {
+                fd.append('builtInIpa', selectedArchiveIpa);
+            }
+
+            if (certMode === 'custom') {
+                const p12 = document.getElementById('p12Input').files[0];
+                const mp = document.getElementById('mpInput').files[0];
+                if (!p12 || !mp) {
+                    statusBox.className = 'status-box err';
+                    statusBox.textContent = 'Please upload both .p12 and .mobileprovision files.';
+                    submitBtn.disabled = false;
+                    return;
+                }
+                fd.append('p12_file', p12);
+                fd.append('mobileprovision_file', mp);
+                fd.append('p12Password', document.getElementById('p12PassInput').value || '');
+            } else {
+                const certVal = document.getElementById('serverCertSelect').value;
+                fd.append('serverCert', certVal);
+            }
+
+            const appName = document.getElementById('customAppName').value.trim();
+            const bundleId = document.getElementById('customBundleId').value.trim();
+            if (appName) fd.append('appName', appName);
+            if (bundleId) fd.append('bundleId', bundleId);
+
+            const endpoint = document.getElementById('signerApiEndpoint').value.trim();
+            try {
+                progBar.style.width = '55%';
+                statusBox.textContent = 'Sending to zsign backend...';
+                const res = await fetch(endpoint, { method: 'POST', body: fd });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || `Server returned HTTP ${res.status}`);
+                }
+                progBar.style.width = '100%';
+                statusBox.className = 'status-box ok';
+                statusBox.textContent = `Signed successfully! Certificate: ${data.certName || 'Verified'}`;
+                document.getElementById('otaInstallBtn').href = data.installUrl;
+                document.getElementById('signedIpaDownloadBtn').href = data.downloadUrl;
+                resultActions.style.display = 'flex';
+            } catch (err) {
+                progBar.style.width = '0%';
+                statusBox.className = 'status-box err';
+                statusBox.innerHTML = `Could not sign remotely (${escapeHtml(err.message)}). Make sure <code>system/ipaSigner.js</code> + <code>zsign</code> is mounted on your backend server, or use the local <strong>OTA Manifest Generator</strong> &amp; <strong>Cert Inspector</strong> tabs.`;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        // TAB 2: OTA MANIFEST GENERATOR
+        function buildPlistXml() {
+            const ipaUrl = document.getElementById('mIpaUrl').value.trim();
+            const bundleId = document.getElementById('mBundleId').value.trim();
+            const title = document.getElementById('mTitle').value.trim();
+            const version = document.getElementById('mVersion').value.trim();
+            const iconUrl = document.getElementById('mIconUrl').value.trim();
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>items</key>
+  <array>
+    <dict>
+      <key>assets</key>
+      <array>
+        <dict>
+          <key>kind</key>
+          <string>software-package</string>
+          <key>url</key>
+          <string>${escapeHtml(ipaUrl)}</string>
+        </dict>${iconUrl ? `
+        <dict>
+          <key>kind</key>
+          <string>display-image</string>
+          <key>url</key>
+          <string>${escapeHtml(iconUrl)}</string>
+        </dict>
+        <dict>
+          <key>kind</key>
+          <string>full-size-image</string>
+          <key>url</key>
+          <string>${escapeHtml(iconUrl)}</string>
+        </dict>` : ''}
+      </array>
+      <key>metadata</key>
+      <dict>
+        <key>bundle-identifier</key>
+        <string>${escapeHtml(bundleId)}</string>
+        <key>bundle-version</key>
+        <string>${escapeHtml(version)}</string>
+        <key>kind</key>
+        <string>software</string>
+        <key>title</key>
+        <string>${escapeHtml(title)}</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>`;
+        }
+
+        function renderManifest() {
+            const xml = buildPlistXml();
+            document.getElementById('manifestXmlOut').textContent = xml;
+            const hostedPlist = document.getElementById('mHostedPlistUrl').value.trim();
+            const itms = `itms-services://?action=download-manifest&url=${encodeURIComponent(hostedPlist)}`;
+            document.getElementById('itmsPreviewBox').innerHTML = `<strong>OTA Install URL:</strong> <code>${escapeHtml(itms)}</code>`;
+        }
+
+        function downloadPlist() {
+            const blob = new Blob([buildPlistXml()], { type: 'application/xml' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = (document.getElementById('mTitle').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'manifest') + '.plist';
+            a.click();
+        }
+
+        function copyManifestXml() {
+            navigator.clipboard.writeText(buildPlistXml());
+        }
+
+        function copyItmsLink() {
+            const hostedPlist = document.getElementById('mHostedPlistUrl').value.trim();
+            navigator.clipboard.writeText(`itms-services://?action=download-manifest&url=${encodeURIComponent(hostedPlist)}`);
+        }
+
+        // TAB 3: CLIENT-SIDE MOBILEPROVISION / ZIP INSPECTOR
+        document.getElementById('inspectFileInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const status = document.getElementById('inspectStatus');
+            const out = document.getElementById('inspectResults');
+            out.innerHTML = '';
+
+            try {
+                const buf = new Uint8Array(await file.arrayBuffer());
+                let text = '';
+                if (file.name.toLowerCase().endsWith('.zip')) {
+                    text = await extractMobileprovisionFromZip(buf);
+                } else {
+                    text = new TextDecoder('utf-8', { fatal: false }).decode(buf);
+                }
+                const match = text.match(/<\?xml[\s\S]*?<\/plist>/);
+                if (!match) throw new Error('No Apple XML plist found inside file.');
+
+                const parsed = parsePlistXml(match[0]);
+                const exp = parsed.ExpirationDate ? new Date(parsed.ExpirationDate) : null;
+                const isExpired = exp ? exp.getTime() < Date.now() : false;
+
+                status.className = isExpired ? 'status-box err' : 'status-box ok';
+                status.textContent = `${file.name} parsed successfully — ${isExpired ? 'EXPIRED' : 'ACTIVE / VALID'}`;
+
+                const cards = [
+                    ['Team Name', parsed.TeamName || 'N/A'],
+                    ['Team Identifier', Array.isArray(parsed.TeamIdentifier) ? parsed.TeamIdentifier.join(', ') : (parsed.TeamIdentifier || 'N/A')],
+                    ['Profile Name', parsed.Name || 'N/A'],
+                    ['App ID Name', parsed.AppIDName || 'N/A'],
+                    ['Creation Date', parsed.CreationDate || 'N/A'],
+                    ['Expiration Date', parsed.ExpirationDate || 'N/A'],
+                    ['Provisions All Devices', String(!!parsed.ProvisionsAllDevices)],
+                    ['Application Identifier', (parsed.Entitlements && parsed.Entitlements['application-identifier']) || 'N/A']
+                ];
+                out.innerHTML = cards.map(([k, v]) => `<div class="kv-card"><small>${escapeHtml(k)}</small><strong>${escapeHtml(v)}</strong></div>`).join('');
+            } catch (err) {
+                status.className = 'status-box err';
+                status.textContent = 'Inspector error: ' + err.message;
+            }
+        });
+
+        async function extractMobileprovisionFromZip(u8) {
+            const view = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+            let offset = 0;
+            while (offset + 30 < u8.length) {
+                if (view.getUint32(offset, true) !== 0x04034b50) break;
+                const compMethod = view.getUint16(offset + 8, true);
+                const compSize = view.getUint32(offset + 18, true);
+                const nameLen = view.getUint16(offset + 26, true);
+                const extraLen = view.getUint16(offset + 28, true);
+                const name = new TextDecoder().decode(u8.slice(offset + 30, offset + 30 + nameLen));
+                const dataStart = offset + 30 + nameLen + extraLen;
+                const compData = u8.slice(dataStart, dataStart + compSize);
+                if (name.endsWith('.mobileprovision') && !name.includes('__MACOSX')) {
+                    if (compMethod === 0) return new TextDecoder('utf-8', { fatal: false }).decode(compData);
+                    if (compMethod === 8 && typeof DecompressionStream !== 'undefined') {
+                        const ds = new DecompressionStream('deflate-raw');
+                        const writer = ds.writable.getWriter();
+                        writer.write(compData);
+                        writer.close();
+                        const ab = await new Response(ds.readable).arrayBuffer();
+                        return new TextDecoder('utf-8', { fatal: false }).decode(ab);
+                    }
+                    throw new Error('Compressed ZIP entry requires modern browser DecompressionStream support.');
+                }
+                offset = dataStart + compSize;
+            }
+            throw new Error('No .mobileprovision found inside ZIP.');
+        }
+
+        function parsePlistXml(xmlStr) {
+            const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+            function readNode(node) {
+                const tag = node.tagName;
+                if (tag === 'dict') {
+                    const obj = {};
+                    const children = Array.from(node.children);
+                    for (let i = 0; i < children.length; i += 2) {
+                        if (children[i].tagName === 'key' && children[i + 1]) {
+                            obj[children[i].textContent] = readNode(children[i + 1]);
+                        }
+                    }
+                    return obj;
+                }
+                if (tag === 'array') return Array.from(node.children).map(readNode);
+                if (tag === 'true') return true;
+                if (tag === 'false') return false;
+                if (tag === 'integer' || tag === 'real') return Number(node.textContent);
+                return node.textContent;
+            }
+            const rootDict = doc.querySelector('plist > dict');
+            return rootDict ? readNode(rootDict) : {};
+        }
+
+        function escapeHtml(t) {
+            return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function escapeAttr(t) { return escapeHtml(t); }
+
+        renderIpaGrid();
+        renderCertSelect();
+        renderManifest();
+    </script>
+</body>
+
+</html>

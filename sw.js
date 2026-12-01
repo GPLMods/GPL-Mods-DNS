@@ -1,9 +1,11 @@
-const CACHE_NAME = 'gpl-mods-pwa-v1';
+const CACHE_NAME = 'gpl-mods-pwa-v3';
 const STATIC_ASSETS = [
     './',
     './index.html',
     './store.html',
     './archive.html',
+    './signer.html',
+    './data/catalog.js',
     './manifest.json',
     './favicon.png',
     './logo.png'

@@ -1362,6 +1362,249 @@
                 font-size: 0.78em;
             }
         }
+
+        /* Provider Filter Bar & Collapsible Cert Groups */
+        .provider-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .provider-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--silver);
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .provider-pill:hover {
+            border-color: rgba(255, 215, 0, 0.45);
+            color: var(--white);
+        }
+        .provider-pill.active {
+            background: rgba(255, 215, 0, 0.16);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 12px var(--glow-gold-deep);
+        }
+        .sources-strip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            background: rgba(18, 21, 32, 0.75);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.76rem;
+            color: var(--silver);
+        }
+        .sources-strip a {
+            color: var(--cyan);
+            text-decoration: none;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            transition: all 0.2s ease;
+        }
+        .sources-strip a:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.12);
+        }
+        .cert-header.collapsible {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-subtle);
+            margin-left: 0;
+            transition: border-color 0.2s ease;
+        }
+        .cert-header.collapsible:hover {
+            border-color: rgba(255, 215, 0, 0.35);
+        }
+        .cert-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .group-chevron {
+            color: var(--silver);
+            font-size: 0.8em;
+            transition: transform 0.25s ease;
+        }
+        .cert-header.open .group-chevron {
+            transform: rotate(180deg);
+            color: var(--gold);
+        }
+        .list-group.collapsed {
+            display: none;
+        }
+        .pw-chip {
+            font-family: monospace;
+            background: rgba(255, 215, 0, 0.12);
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-size: 0.72em;
+            cursor: pointer;
+        }
+        .badge-legacy {
+            background: rgba(243, 156, 18, 0.16);
+            color: #ffb74d;
+            border: 1px solid #f39c12;
+        }
+
+        /* =========================================================
+           2-TIER CATEGORY & SUB-CATEGORY BROWSER
+           ========================================================= */
+        .browser-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--silver);
+            margin: 4px 0 10px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .browser-label i {
+            color: var(--gold);
+        }
+        .category-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .cat-card {
+            background: rgba(20, 23, 34, 0.88);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--white);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .cat-card:hover {
+            border-color: rgba(255, 215, 0, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+        }
+        .cat-card.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.18) 0%, rgba(20, 23, 34, 0.96) 100%);
+            border-color: var(--gold);
+            box-shadow: 0 0 18px var(--glow-gold-deep), 0 8px 24px rgba(0, 0, 0, 0.65);
+        }
+        .cat-card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .cat-card-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        .cat-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cat-card.active .cat-card-title {
+            color: var(--gold);
+        }
+        .cat-card-sub {
+            font-size: 0.69rem;
+            color: var(--silver);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .subcat-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 8px;
+            margin-bottom: 18px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .subcat-strip::-webkit-scrollbar {
+            display: none;
+        }
+        .subcat-pill {
+            background: rgba(20, 23, 34, 0.85);
+            border: 1px solid var(--border-card);
+            color: var(--silver);
+            padding: 7px 13px;
+            border-radius: 18px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+        .subcat-pill img {
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        .subcat-pill:hover {
+            border-color: rgba(255, 215, 0, 0.4);
+            color: var(--white);
+        }
+        .subcat-pill.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(20, 23, 34, 0.96) 100%);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 12px var(--glow-gold-deep);
+        }
+        .subcat-count {
+            font-size: 0.72em;
+            padding: 1px 6px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--silver-light);
+        }
+        .subcat-pill.active .subcat-count {
+            background: var(--gold);
+            color: var(--black);
+            font-weight: 800;
+        }
+        @media (max-width: 520px) {
+            .category-cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
     </style>
 </head>
 
@@ -1391,6 +1634,9 @@
             <a href="index.html" class="btn-nav-action" title="iOS Sideloading Knowledge, Fixes & FAQ">
                 <i class="fas fa-book-open" style="color: var(--cyan);"></i> Guide & FAQ
             </a>
+            <a href="signer.html" class="btn-nav-action highlight" title="GPL Mods IPA Signer & Manifest Generator">
+                <i class="fas fa-signature"></i> IPA Signer
+            </a>
             <button class="btn-nav-action" onclick="fetchStoreData(1, true)"
                 title="Refresh data from Edge / Main Server">
                 <i class="fas fa-rotate" id="refreshIcon"></i> Refresh
@@ -1418,57 +1664,35 @@
             <span class="logo-silver-glow">DNS & Signing</span>
             <span class="archive-badge">Archive</span>
         </h1>
-        <p>Enterprise Anti-Revoke DNS Profiles & Verified Sideloading App Repository for iOS</p>
+        <p>Verified Anti-Revoke DNS Profiles, Direct Enterprise OTA Installers, Cert Packages (.zip) &amp; Unsigned Signing IPAs</p>
 
-        <!-- RELATED HASHTAGS STRIP (INTERACTIVE FILTER PILLS) -->
-        <div class="hashtag-section">
-            <div class="hashtag-header-row">
-                <span><i class="fas fa-hashtag" style="color: var(--gold);"></i> Related Community Hashtags</span>
-                <button class="btn-copy-hashtags" onclick="copyAllHashtags()" title="Copy all hashtags to clipboard">
-                    <i class="fas fa-copy"></i> Copy Tags
-                </button>
-            </div>
-            <div class="hashtag-cloud" id="hashtagCloud">
-                <span class="hashtag-pill active" onclick="filterByHashtag('all', this)">#All</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('GPLMods', this)">#GPLMods</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('AntiRevoke', this)">#AntiRevoke</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('iOSSigning', this)">#iOSSigning</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('NoJailbreak', this)">#NoJailbreak</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('ESign', this)">#ESign</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('Scarlet', this)">#Scarlet</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('TrollStore', this)">#TrollStore</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('SideStore', this)">#SideStore</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('LiveContainer', this)">#LiveContainer</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('Feather', this)">#Feather</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('KSign', this)">#KSign</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('AltStore', this)">#AltStore</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('DNSProfile', this)">#DNSProfile</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('Sideloading', this)">#Sideloading</span>
-                <span class="hashtag-pill" onclick="filterByHashtag('IPASigner', this)">#IPASigner</span>
-            </div>
+        <!-- UPSTREAM SOURCES QUICK BAR -->
+        <div class="sources-strip" style="margin: 14px auto 0; justify-content: center; max-width: 680px;">
+            <span><i class="fas fa-link" style="color: var(--gold);"></i> Sources:</span>
+            <a href="https://khoindvn.io.vn/" target="_blank" rel="noopener">khoindvn.io.vn</a>
+            <a href="https://khoindvn.com/" target="_blank" rel="noopener">khoindvn.com</a>
+            <a href="https://applejr.net/" target="_blank" rel="noopener">applejr.net</a>
+            <a href="https://applejr.app/" target="_blank" rel="noopener">applejr.app</a>
+            <a href="https://skibiditech.co/app.html" target="_blank" rel="noopener">skibiditech.co</a>
+            <a href="signer.html" style="color: var(--gold); border-color: rgba(255,215,0,0.4); background: rgba(255,215,0,0.1);"><i class="fas fa-signature"></i> Web IPA Signer</a>
         </div>
     </header>
 
     <div class="container">
 
-        <!-- CATEGORY TABS / QUICK FILTER -->
-        <div class="category-tabs">
-            <button class="tab-btn active" onclick="setCategoryTab('all', this)">
-                <i class="fas fa-layer-group"></i> All Archive <span class="tab-count-badge" id="countAll">--</span>
-            </button>
-            <button class="tab-btn" onclick="setCategoryTab('dns', this)">
-                <i class="fas fa-shield-halved"></i> Anti-Revoke DNS <span class="tab-count-badge"
-                    id="countDns">--</span>
-            </button>
-            <button class="tab-btn" onclick="setCategoryTab('apps', this)">
-                <i class="fas fa-mobile-screen"></i> Sideloaders & Signers <span class="tab-count-badge"
-                    id="countApps">--</span>
-            </button>
-            <button class="tab-btn" onclick="setCategoryTab('certs', this)">
-                <i class="fas fa-certificate"></i> Enterprise Certs <span class="tab-count-badge"
-                    id="countCerts">--</span>
-            </button>
+        <!-- TIER 1: PRIMARY CATEGORIES (PROVIDERS) -->
+        <div class="browser-label">
+            <span><i class="fas fa-folder-tree"></i> 1. Choose Category</span>
+            <span id="activeSelectionSummary" style="font-size:0.75rem; color:var(--gold); text-transform:none; letter-spacing:0;">All Sources</span>
         </div>
+        <div class="category-cards-grid" id="categoryGrid"></div>
+
+        <!-- TIER 2: SUB-CATEGORIES (APPS, DNS, CERTS, IPAs) -->
+        <div class="browser-label">
+            <span><i class="fas fa-layer-group"></i> 2. Choose Sub-Category</span>
+            <span id="subcatCountLabel" style="font-size:0.74rem; color:var(--silver); text-transform:none; letter-spacing:0;">--</span>
+        </div>
+        <div class="subcat-strip" id="subcatStrip"></div>
 
         <!-- COLLAPSIBLE HOW-TO GUIDE ACCORDION -->
         <div class="guide-accordion" id="guideAccordion">
@@ -1482,33 +1706,27 @@
                 <div class="step-item">
                     <span class="step-badge">1</span>
                     <div class="step-text">
-                        <strong>Install Anti-Revoke DNS:</strong> Tap <em>Install</em> on the <strong>GPL Mods
-                            Anti-Revoke Ultra</strong> profile in Safari. When prompted, tap <em>Allow</em>. Go to iOS
-                        <code>Settings &gt; Profile Downloaded &gt; Install</code>.
+                        <strong>Install Anti-Revoke DNS:</strong> Tap <em>Install</em> on <strong>GPL Mods Anti-Revoke Ultra</strong>, <strong>Khoindvn</strong>, <strong>AppleJr</strong>, or <strong>Skibidi Tech</strong> DNS in Safari. Tap <em>Allow</em>, then go to <code>Settings &gt; Profile Downloaded &gt; Install</code>.
                     </div>
                 </div>
                 <div class="step-item">
                     <span class="step-badge">2</span>
                     <div class="step-text">
-                        <strong>Enable DNS in iOS Settings:</strong> Confirm the DNS profile is selected in
-                        <code>Settings &gt; General &gt; VPN &amp; Device Management &gt; DNS</code> (set to <em>GPL
-                            Mods Anti-Revoke</em>).
+                        <strong>Enable DNS in iOS Settings:</strong> Confirm the DNS profile is active in
+                        <code>Settings &gt; General &gt; VPN &amp; Device Management &gt; DNS</code>.
                     </div>
                 </div>
                 <div class="step-item">
                     <span class="step-badge">3</span>
                     <div class="step-text">
-                        <strong>Install Signed App:</strong> Select any signed app installer below (e.g. ESign, Scarlet,
-                        TrollStore) and tap <em>Get</em> to install directly onto your home screen via OTA.
+                        <strong>Install Signed App or Sign Yourself:</strong> Tap <em>Install</em> on any direct OTA installer below, OR download an unsigned IPA + cert <code>.zip</code> and sign via <a href="signer.html" style="color:var(--gold);">Web IPA Signer</a> or on-device inside ESign/Feather/KSign.
                     </div>
                 </div>
                 <div class="step-item">
                     <span class="step-badge">4</span>
                     <div class="step-text">
-                        <strong>Trust Enterprise Developer:</strong> Go to iOS
-                        <code>Settings &gt; General &gt; VPN &amp; Device Management</code>, select the Enterprise
-                        Certificate, and tap <em>Trust</em>. On iOS 16+, make sure <em>Developer Mode</em> is on in
-                        <code>Settings &gt; Privacy &amp; Security</code>.
+                        <strong>Trust Enterprise Developer:</strong> Go to
+                        <code>Settings &gt; General &gt; VPN &amp; Device Management</code>, select the Enterprise Certificate, and tap <em>Trust</em>. On iOS 16+, enable <em>Developer Mode</em> in <code>Settings &gt; Privacy &amp; Security</code>.
                     </div>
                 </div>
             </div>
@@ -1518,7 +1736,7 @@
         <div class="search-box-wrapper">
             <i class="fas fa-search search-icon-left"></i>
             <input type="text" id="searchInput" class="search-input"
-                placeholder="Search DNS profiles or signed apps (e.g. ESign, Scarlet, TrollStore, AdGuard)..."
+                placeholder="Search DNS, installers, certs, or IPAs (e.g. ESign, KSign, Ecolab, HSBC, China Telecom, Feather)..."
                 autocomplete="off" oninput="handleSearch(this.value)">
             <button id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()" title="Clear search">
                 <i class="fas fa-times"></i>
@@ -1554,131 +1772,43 @@
         <a href="https://t.me/+PFCCNra6NEk0YmRl" target="_blank"><i class="fab fa-telegram"></i> Telegram Updates</a>
     </footer>
 
+    <script src="./data/catalog.js"></script>
     <script>
-        // --- 1. ARCHIVE DEFAULT CATALOG (VERIFIED FALLBACK & OFFLINE RESILIENCE) ---
-        const ARCHIVE_DNS_PROFILES = [
-            {
-                name: 'GPL Mods Anti-Revoke Ultra',
-                description: 'Official encrypted DNS profile blocking Apple OCSP revocation servers (ocsp.apple.com, valid.apple.com). Prevents certificate blacklisting.',
-                configUrl: './profiles/gplmods-antirevoke.mobileconfig',
-                iconUrl: './favicon.png',
-                isRecommended: true,
-                tags: ['antirevoke', 'gplmods', 'dnsprofile', 'applecertificates'],
-                dohUrl: 'https://dns.adguard-dns.com/dns-query',
-                blockedDomains: ['ocsp.apple.com', 'ocsp2.apple.com', 'valid.apple.com', 'crl.apple.com', 'appattest.apple.com']
-            },
-            {
-                name: 'NextDNS Anti-Revoke Shield',
-                description: 'Zero-logging cloud DNS profile pre-configured with iOS certificate revoke blocklists and telemetry filters.',
-                configUrl: './profiles/nextdns-antirevoke.mobileconfig',
-                iconUrl: './favicon.png',
-                isRecommended: false,
-                tags: ['antirevoke', 'dnsprofile'],
-                dohUrl: 'https://apple.nextdns.io',
-                blockedDomains: ['ocsp.apple.com', 'valid.apple.com', 'crl.apple.com']
-            },
-            {
-                name: 'AdGuard Anti-Revoke & Privacy DNS',
-                description: 'High-speed privacy DNS profile blocking ads, trackers, and Apple certificate validation services.',
-                configUrl: 'https://dns.adguard-dns.com/dns-query',
-                iconUrl: './favicon.png',
-                isRecommended: false,
-                tags: ['antirevoke', 'dnsprofile'],
-                dohUrl: 'https://dns.adguard-dns.com/dns-query',
-                blockedDomains: ['ocsp.apple.com', 'ocsp2.apple.com', 'valid.apple.com']
-            }
+        const CATALOG = window.GPL_CATALOG || { dnsProfiles: [], installerGroups: [], certPackages: [], unsignedIpas: [] };
+        const ARCHIVE_DNS_PROFILES = CATALOG.dnsProfiles || [];
+        const ARCHIVE_INSTALLERS = CATALOG.installerGroups || [];
+        const ARCHIVE_CERT_ZIPS = CATALOG.certPackages || [];
+        const ARCHIVE_UNSIGNED_IPAS = CATALOG.unsignedIpas || [];
+
+        const CATEGORIES = [
+            { id: 'all',      label: 'All Sources',   sub: 'Everything',             icon: './logo.png' },
+            { id: 'applejr',  label: 'AppleJr',       sub: 'DNS • Installers • Certs', icon: './icons/applejr.jpg' },
+            { id: 'skibidi',  label: 'Skibidi Tech',  sub: 'DNS • 8 Signers & Tools',  icon: './icons/skibiditech.jpg' },
+            { id: 'khoindvn', label: 'Khoindvn',      sub: 'DNS • ESign & KSign',      icon: './icons/khoindvn.webp' },
+            { id: 'osign',    label: 'OSign',         sub: 'DNS • 7 Certs • IPA',      icon: './icons/osign.png' },
+            { id: 'gplmods',  label: 'GPL Mods',      sub: 'DNS • Unsigned IPAs',      icon: './favicon.png' },
+            { id: 'nhut',     label: 'Nhut GG',       sub: '5 Legacy Certs',           icon: './favicon.png' }
         ];
 
-        const ARCHIVE_CERTIFICATES = [
-            {
-                name: 'GPL Enterprise Active Cert (China Continent)',
-                status: 'Signed',
-                apps: [
-                    {
-                        appName: 'ESign (Easy Sign)',
-                        iconUrl: 'icons/esign.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/esign.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['esign', 'iossigning', 'nojailbreak', 'ipasigner', 'sideloading'],
-                        description: 'Enterprise On-Device IPA Signer with p12 import, custom dylib inject & tweak menu.'
-                    },
-                    {
-                        appName: 'Scarlet Alpha',
-                        iconUrl: 'icons/scarlet.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/scarlet.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['scarlet', 'iossigning', 'sideloading'],
-                        description: 'Modern iOS app installer & repo manager for direct OTA IPA sideloading.'
-                    },
-                    {
-                        appName: 'LiveContainer',
-                        iconUrl: 'icons/livecontainer.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/livecontainer.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['livecontainer', 'sideloading', 'nojailbreak'],
-                        description: 'Run multiple unsigned iOS apps inside a single container without hitting the 3-app limit.'
-                    },
-                    {
-                        appName: 'Feather Signer',
-                        iconUrl: 'icons/feather.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/feather.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['feather', 'iossigning', 'ipasigner'],
-                        description: 'Open-source on-device iOS app signer written in Swift with modern liquid UI.'
-                    },
-                    {
-                        appName: 'KSign Signer',
-                        iconUrl: 'icons/ksign.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/ksign.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['ksign', 'iossigning', 'ipasigner'],
-                        description: 'Lightweight IPA signing utility with certificate manager & direct install.'
-                    }
-                ]
-            },
-            {
-                name: 'CoreTrust & Sideload Tools (Permanent Immunity)',
-                status: 'Signed',
-                apps: [
-                    {
-                        appName: 'TrollStore Helper',
-                        iconUrl: 'icons/trollstore.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/trollstore.plist',
-                        badge: 'Permasign',
-                        badgeClass: 'badge-permasign',
-                        tags: ['trollstore', 'antirevoke', 'nojailbreak', 'sideloading'],
-                        description: 'Permasigned app installer for iOS 14.0 - 17.0 via CoreTrust bug. Never revokes.'
-                    },
-                    {
-                        appName: 'SideStore',
-                        iconUrl: 'icons/sidestore.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/sidestore.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['sidestore', 'sideloading', 'nojailbreak'],
-                        description: 'On-device sideloading without computer using local WireGuard VPN loopback.'
-                    },
-                    {
-                        appName: 'AltStore Classic',
-                        iconUrl: 'icons/altstore.png',
-                        plistUrl: 'https://gplmods.webredirect.org/ota/altstore.plist',
-                        badge: 'Signed',
-                        badgeClass: 'badge-signed',
-                        tags: ['altstore', 'sideloading'],
-                        description: 'Alternative app marketplace & automatic sideloading refresher.'
-                    }
-                ]
-            }
+        const SUBCATEGORY_META = [
+            { id: 'all',           label: 'All',             icon: null },
+            { id: 'dns',           label: 'Anti-Revoke DNS', icon: './favicon.png' },
+            { id: 'esign',         label: 'ESign',           icon: './icons/esign.png' },
+            { id: 'ksign',         label: 'KSign',           icon: './icons/ksign.png' },
+            { id: 'feather',       label: 'Feather',         icon: './icons/feather.png' },
+            { id: 'scarlet',       label: 'Scarlet',         icon: './icons/scarlet.png' },
+            { id: 'sideinstaller', label: 'SideInstaller',   icon: './icons/sideinstaller.png' },
+            { id: 'trollstore',    label: 'TrollStore',      icon: './icons/trollstore.png' },
+            { id: 'zeus',          label: 'Zeus',            icon: './icons/zeus.svg' },
+            { id: 'jailbreak',     label: 'Dopamine & JB',   icon: './icons/cydia.png' },
+            { id: 'others',        label: 'AltLoad & Apps',  icon: './icons/altstore.png' },
+            { id: 'certs',         label: 'Certs (.zip)',    icon: null },
+            { id: 'ipas',          label: 'Unsigned IPAs',   icon: null }
         ];
 
-        // --- 2. LOCAL APP ICONS REGISTRY ---
         const LOCAL_APP_ICONS = {
             'altstore': 'icons/altstore.png',
+            'altload': 'icons/altstore.png',
             'cydia': 'icons/cydia.png',
             'droidify': 'icons/droidify.png',
             'esign': 'icons/esign.png',
@@ -1687,25 +1817,25 @@
             'ksign': 'icons/ksign.png',
             'livecontainer': 'icons/livecontainer.png',
             'neostore': 'icons/neostore.png',
+            'osign': 'icons/osign.png',
             'purepkg': 'icons/purepkg.png',
             'saily': 'icons/saily.png',
             'scarlet': 'icons/scarlet.png',
+            'sideinstaller': 'icons/sideinstaller.png',
             'sidestore': 'icons/sidestore.png',
             'sileo': 'icons/sileo.png',
             'trollstore': 'icons/trollstore.png',
-            'zebra': 'icons/zebra.png'
+            'trollinstallerx': 'icons/trollstore.png',
+            'zebra': 'icons/zebra.png',
+            'zeus': 'icons/zeus.svg'
         };
 
-        // --- 3. STATE MANAGEMENT & MULTI-TIER SERVER SYNC ---
         const ENDPOINTS = {
-            // Tier 1: Cloudflare Edge Worker Cache (0ms global CDN cache proxy)
             edge: 'https://ios-api-cach.gplmodsofficial.workers.dev',
-            // Tier 2: Main GPL Mods Production Server (Direct Node.js API with failover)
             main: 'https://gplmods.webredirect.org/api/ios-store',
-            // Tier 2 Alt: Render Direct URL
             renderAlt: 'https://gplmods.onrender.com/api/ios-store'
         };
-        const CACHE_STORAGE_KEY = 'gpl_dns_store_cache_v2';
+        const CACHE_STORAGE_KEY = 'gpl_dns_store_cache_v3';
 
         const contentDiv = document.getElementById('content');
         const refreshIcon = document.getElementById('refreshIcon');
@@ -1715,48 +1845,29 @@
 
         let rawStoreData = {
             dns: ARCHIVE_DNS_PROFILES,
-            certificates: ARCHIVE_CERTIFICATES
+            certificates: ARCHIVE_INSTALLERS,
+            certPackages: ARCHIVE_CERT_ZIPS,
+            unsignedIpas: ARCHIVE_UNSIGNED_IPAS
         };
-        let activeFilter = 'all';
-        let activeCategoryTab = 'all';
+        let activeCategory = 'all';
+        let activeSubCategory = 'all';
         let searchQuery = '';
+        let openGroups = new Set(['skibidi-esign', 'khoindvn-com', 'applejr-direct']);
 
-        // Instant Pre-hydration from LocalStorage if available (zero-latency offline readiness)
-        (function preHydrateFromLocalStorage() {
-            try {
-                const cached = localStorage.getItem(CACHE_STORAGE_KEY);
-                if (cached) {
-                    const parsed = JSON.parse(cached);
-                    if (parsed && ((parsed.dns && parsed.dns.length > 0) || (parsed.certificates && parsed.certificates.length > 0))) {
-                        rawStoreData = {
-                            dns: parsed.dns || ARCHIVE_DNS_PROFILES,
-                            certificates: parsed.certificates || ARCHIVE_CERTIFICATES
-                        };
-                        console.log('[GPL-DNS] Hydrated store from local snapshot:', parsed.source || 'cache');
-                    }
-                }
-            } catch (err) {
-                console.warn('[GPL-DNS] Pre-hydration failed, using baseline archive:', err);
-            }
-        })();
+        try { localStorage.removeItem('gpl_dns_store_cache_v2'); } catch (_) {}
 
         function updateSyncBadge(status, label) {
             const dot = document.getElementById('syncStatusDot');
             const iconSpan = document.getElementById('syncStatusIcon');
             const textSpan = document.getElementById('syncStatusText');
             if (!textSpan || !dot) return;
-
             textSpan.textContent = label;
             dot.className = 'status-dot-pulse';
-
             if (status === 'edge') {
                 if (iconSpan) iconSpan.innerHTML = '<i class="fas fa-bolt" style="color: var(--gold); font-size: 0.85em;"></i>';
             } else if (status === 'main') {
                 dot.classList.add('dot-gold');
                 if (iconSpan) iconSpan.innerHTML = '<i class="fas fa-server" style="color: var(--gold); font-size: 0.85em;"></i>';
-            } else if (status === 'cached') {
-                dot.classList.add('dot-cyan');
-                if (iconSpan) iconSpan.innerHTML = '<i class="fas fa-database" style="color: var(--cyan); font-size: 0.85em;"></i>';
             } else if (status === 'archive') {
                 dot.classList.add('dot-silver');
                 if (iconSpan) iconSpan.innerHTML = '<i class="fas fa-box-archive" style="color: var(--silver); font-size: 0.85em;"></i>';
@@ -1766,7 +1877,7 @@
             }
         }
 
-        async function fetchWithTimeout(url, timeoutMs = 4000) {
+        async function fetchWithTimeout(url, timeoutMs = 3500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -1781,337 +1892,361 @@
 
         function resolveAppIcon(app) {
             const rawIcon = (app.iconUrl || '').trim();
-
-            if ((rawIcon.startsWith('http://') || rawIcon.startsWith('https://')) && !rawIcon.includes('flaticon.com')) {
-                return rawIcon;
-            }
-
+            if ((rawIcon.startsWith('http://') || rawIcon.startsWith('https://')) && !rawIcon.includes('flaticon.com')) return rawIcon;
             if (rawIcon) {
-                const clean = rawIcon.replace(/^(.\/|\/|icons\/)+/, '').toLowerCase();
+                const clean = rawIcon.replace(/^(\.\/|\/|icons\/)+/, '').toLowerCase();
                 const key = clean.replace(/\.(png|jpe?g|webp|svg)$/i, '');
                 if (LOCAL_APP_ICONS[key]) return LOCAL_APP_ICONS[key];
                 if (rawIcon.startsWith('icons/') || rawIcon.startsWith('./icons/')) return rawIcon;
             }
-
-            const nameKey = (app.appName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const nameKey = (app.shortName || app.appName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
             for (const [key, iconPath] of Object.entries(LOCAL_APP_ICONS)) {
-                if (nameKey.includes(key) || key.includes(nameKey)) {
-                    return iconPath;
-                }
+                if (nameKey.includes(key)) return iconPath;
             }
-
             return './logo.png';
         }
 
         function resolveDnsIcon(dns) {
             const rawIcon = (dns.iconUrl || '').trim();
-            if ((rawIcon.startsWith('http://') || rawIcon.startsWith('https://')) && !rawIcon.includes('flaticon.com')) {
-                return rawIcon;
-            }
-            if (rawIcon && (rawIcon.startsWith('icons/') || rawIcon.startsWith('./icons/'))) {
-                return rawIcon;
-            }
+            if (rawIcon && (rawIcon.startsWith('icons/') || rawIcon.startsWith('./icons/'))) return rawIcon;
             return './favicon.png';
         }
 
-        // --- 4. FETCH STORE DATA (MULTI-TIER LIVE SYNC & LOCAL FAILBACK) ---
+        function isDemoRemoteItem(item) {
+            const urlStr = JSON.stringify(item || '').toLowerCase();
+            return urlStr.includes('gplmods.webredirect.org/ota/') || urlStr.includes('nextdns-antirevoke.mobileconfig');
+        }
+
         async function fetchStoreData(retries = 1, isManual = false) {
             if (refreshIcon) refreshIcon.classList.add('fa-spin');
-
             let fetchedData = null;
             let connectionSource = '';
 
-            // Step 1: Try Tier 1 (Cloudflare Edge Worker Cache)
-            try {
-                const edgeUrl = isManual ? `${ENDPOINTS.edge}?_t=${Date.now()}` : ENDPOINTS.edge;
-                const response = await fetchWithTimeout(edgeUrl, 4000);
-                if (response.ok) {
-                    const data = await response.json();
-                    if ((data.dns && data.dns.length > 0) || (data.certificates && data.certificates.length > 0)) {
-                        fetchedData = data;
-                        connectionSource = 'edge';
-                    }
-                }
-            } catch (edgeErr) {
-                console.warn("[GPL-DNS] Tier 1 (Edge Cache) unreachable or timed out, failing over to Main Server...", edgeErr.message);
-            }
-
-            // Step 2: Try Tier 2 (Direct Main Server via webredirect)
-            if (!fetchedData) {
+            for (const [key, ep] of [['edge', ENDPOINTS.edge], ['main', ENDPOINTS.main], ['main', ENDPOINTS.renderAlt]]) {
+                if (!ep) continue;
                 try {
-                    updateSyncBadge('connecting', 'Connecting to Main Server...');
-                    const mainUrl = isManual ? `${ENDPOINTS.main}?_t=${Date.now()}` : ENDPOINTS.main;
-                    const response = await fetchWithTimeout(mainUrl, 4500);
-                    if (response.ok) {
-                        const data = await response.json();
-                        if ((data.dns && data.dns.length > 0) || (data.certificates && data.certificates.length > 0)) {
+                    const url = isManual ? `${ep}?_t=${Date.now()}` : ep;
+                    const res = await fetchWithTimeout(url, 3200);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if ((data.dns && data.dns.length) || (data.certificates && data.certificates.length)) {
                             fetchedData = data;
-                            connectionSource = 'main';
+                            connectionSource = key;
+                            break;
                         }
                     }
-                } catch (mainErr) {
-                    console.warn("[GPL-DNS] Tier 2 (Main Server) direct fetch failed:", mainErr.message);
-                }
+                } catch (_) {}
             }
 
-            // Step 2 Alt: Try Tier 2 Alt (Render Direct Endpoint)
-            if (!fetchedData && ENDPOINTS.renderAlt) {
-                try {
-                    const altUrl = isManual ? `${ENDPOINTS.renderAlt}?_t=${Date.now()}` : ENDPOINTS.renderAlt;
-                    const response = await fetchWithTimeout(altUrl, 4000);
-                    if (response.ok) {
-                        const data = await response.json();
-                        if ((data.dns && data.dns.length > 0) || (data.certificates && data.certificates.length > 0)) {
-                            fetchedData = data;
-                            connectionSource = 'main';
-                        }
-                    }
-                } catch (altErr) {
-                    console.warn("[GPL-DNS] Tier 2 Alt (Render Direct) fetch failed:", altErr.message);
-                }
-            }
-
-            // Process remote live data if acquired
             if (fetchedData) {
-                // Merge DNS profiles: keep archive base and add/update from live server
-                let mergedDns = ARCHIVE_DNS_PROFILES.slice();
-                if (fetchedData.dns && fetchedData.dns.length > 0) {
-                    const existingNames = new Set(mergedDns.map(d => (d.name || '').toLowerCase()));
-                    fetchedData.dns.forEach(remoteDns => {
-                        const rName = (remoteDns.name || '').toLowerCase();
-                        if (!existingNames.has(rName)) {
-                            mergedDns.push(remoteDns);
-                        } else {
-                            const idx = mergedDns.findIndex(d => (d.name || '').toLowerCase() === rName);
-                            if (idx !== -1) {
-                                mergedDns[idx] = Object.assign({}, mergedDns[idx], remoteDns);
-                            }
-                        }
+                const mergedDns = ARCHIVE_DNS_PROFILES.slice();
+                if (Array.isArray(fetchedData.dns)) {
+                    const existing = new Set(mergedDns.map(d => (d.name || '').toLowerCase()));
+                    fetchedData.dns.filter(d => !isDemoRemoteItem(d)).forEach(d => {
+                        if (d.name && !existing.has(d.name.toLowerCase())) mergedDns.push(d);
                     });
                 }
-
-                // Merge Certificates: keep archive base and add/update from live server
-                let mergedCerts = ARCHIVE_CERTIFICATES.slice();
-                if (fetchedData.certificates && fetchedData.certificates.length > 0) {
-                    const existingCertNames = new Set(mergedCerts.map(c => (c.name || '').toLowerCase()));
-                    fetchedData.certificates.forEach(remoteCert => {
-                        const cName = (remoteCert.name || '').toLowerCase();
-                        if (!existingCertNames.has(cName)) {
-                            mergedCerts.push(remoteCert);
-                        } else {
-                            const idx = mergedCerts.findIndex(c => (c.name || '').toLowerCase() === cName);
-                            if (idx !== -1) {
-                                mergedCerts[idx] = Object.assign({}, mergedCerts[idx], remoteCert);
-                            }
-                        }
+                const mergedCerts = ARCHIVE_INSTALLERS.slice();
+                if (Array.isArray(fetchedData.certificates)) {
+                    const existingC = new Set(mergedCerts.map(c => (c.name || '').toLowerCase()));
+                    fetchedData.certificates.filter(c => !isDemoRemoteItem(c)).forEach(c => {
+                        if (c.name && !existingC.has(c.name.toLowerCase())) mergedCerts.push(c);
                     });
                 }
-
                 rawStoreData = {
                     dns: mergedDns,
-                    certificates: mergedCerts
+                    certificates: mergedCerts,
+                    certPackages: ARCHIVE_CERT_ZIPS,
+                    unsignedIpas: ARCHIVE_UNSIGNED_IPAS
                 };
-
-                // Persist snapshot in LocalStorage for instant failback & zero-latency next startup
-                try {
-                    localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
-                        timestamp: Date.now(),
-                        source: connectionSource,
-                        dns: mergedDns,
-                        certificates: mergedCerts
-                    }));
-                } catch (storageErr) {
-                    console.warn('[GPL-DNS] Could not save snapshot to localStorage:', storageErr);
-                }
-
-                if (connectionSource === 'edge') {
-                    updateSyncBadge('edge', 'Edge Sync Active');
-                    if (isManual) showToast('Sync complete: Edge Cache Up-to-date!');
-                } else {
-                    updateSyncBadge('main', 'Main Server Connected');
-                    if (isManual) showToast('Sync complete: Connected to Main Server!');
-                }
-
-                renderUI();
+                updateSyncBadge(connectionSource === 'edge' ? 'edge' : 'main', connectionSource === 'edge' ? 'Edge Sync Active' : 'Main Server Connected');
+                if (isManual) showToast('Catalog synced!');
             } else {
-                // Tier 3 & Tier 4 Failback
-                console.warn("[GPL-DNS] Live servers unreachable. Engaging Local Failback...");
-
-                let hasLocalStorage = false;
-                try {
-                    const cached = localStorage.getItem(CACHE_STORAGE_KEY);
-                    if (cached) {
-                        const parsed = JSON.parse(cached);
-                        if (parsed && ((parsed.dns && parsed.dns.length > 0) || (parsed.certificates && parsed.certificates.length > 0))) {
-                            rawStoreData = {
-                                dns: parsed.dns,
-                                certificates: parsed.certificates
-                            };
-                            hasLocalStorage = true;
-                        }
-                    }
-                } catch (e) { }
-
-                if (hasLocalStorage) {
-                    updateSyncBadge('cached', 'Offline Mode (Local Cache)');
-                    if (isManual) showToast('Offline mode: Using cached snapshot');
-                } else {
-                    rawStoreData = {
-                        dns: ARCHIVE_DNS_PROFILES,
-                        certificates: ARCHIVE_CERTIFICATES
-                    };
-                    updateSyncBadge('archive', 'Offline (Local Archive)');
-                    if (isManual) showToast('Offline mode: Using verified local archive');
-                }
-
-                renderUI();
+                rawStoreData = {
+                    dns: ARCHIVE_DNS_PROFILES,
+                    certificates: ARCHIVE_INSTALLERS,
+                    certPackages: ARCHIVE_CERT_ZIPS,
+                    unsignedIpas: ARCHIVE_UNSIGNED_IPAS
+                };
+                updateSyncBadge('archive', 'Verified Local Catalog');
+                if (isManual) showToast('Loaded verified local catalog');
             }
 
-            if (refreshIcon) {
-                setTimeout(() => refreshIcon.classList.remove('fa-spin'), 600);
-            }
+            renderAll();
+            if (refreshIcon) setTimeout(() => refreshIcon.classList.remove('fa-spin'), 450);
         }
 
-        // --- 5. RENDER UI WITH HIGH GLOW, SEARCH, HASHTAGS & TABS ---
+        // Map every item cleanly to a primary Category ID
+        function getDnsCategory(dns) {
+            const p = (dns.provider || dns.name || '').toLowerCase();
+            if (p.includes('applejr')) return 'applejr';
+            if (p.includes('skibidi')) return 'skibidi';
+            if (p.includes('khoindvn')) return 'khoindvn';
+            if (p.includes('osign')) return 'osign';
+            return 'gplmods';
+        }
+
+        function getGroupCategory(group) {
+            const p = (group.provider || group.name || '').toLowerCase();
+            if (p.includes('applejr')) return 'applejr';
+            if (p.includes('skibidi')) return 'skibidi';
+            if (p.includes('khoindvn')) return 'khoindvn';
+            if (p.includes('osign')) return 'osign';
+            return 'gplmods';
+        }
+
+        function getCertCategory(cert) {
+            const s = (cert.source || '').toLowerCase();
+            if (s.includes('applejr')) return 'applejr';
+            if (s.includes('osign')) return 'osign';
+            if (s.includes('nhut')) return 'nhut';
+            return 'gplmods';
+        }
+
+        function getIpaCategory(ipa) {
+            const n = (ipa.fileName || ipa.appName || '').toLowerCase();
+            if (n.includes('osign')) return 'osign';
+            return 'gplmods';
+        }
+
+        // Map every installer / IPA cleanly to a Sub-Category ID
+        function getAppSubCategory(app) {
+            const n = (app.shortName || app.appName || '').toLowerCase();
+            if (n.includes('esign')) return 'esign';
+            if (n.includes('ksign')) return 'ksign';
+            if (n.includes('feather')) return 'feather';
+            if (n.includes('scarlet')) return 'scarlet';
+            if (n.includes('sideinstaller')) return 'sideinstaller';
+            if (n.includes('troll')) return 'trollstore';
+            if (n.includes('zeus')) return 'zeus';
+            if (/(dopamine|taurine|chimera|unc0ver|fugu|freya|xina|filza)/.test(n)) return 'jailbreak';
+            return 'others';
+        }
+
+        function getCategoryTotal(catId) {
+            let total = 0;
+            (rawStoreData.dns || []).forEach(d => { if (catId === 'all' || getDnsCategory(d) === catId) total++; });
+            (rawStoreData.certificates || []).forEach(g => {
+                if (catId === 'all' || getGroupCategory(g) === catId) total += (g.apps || []).length;
+            });
+            (rawStoreData.certPackages || []).forEach(c => { if (catId === 'all' || getCertCategory(c) === catId) total++; });
+            (rawStoreData.unsignedIpas || []).forEach(i => {
+                if (catId === 'all' || catId === 'gplmods' || getIpaCategory(i) === catId) total++;
+            });
+            return total;
+        }
+
+        function computeSubCategoryCounts(catId) {
+            const counts = {};
+            const inc = (k, n = 1) => { counts[k] = (counts[k] || 0) + n; counts.all = (counts.all || 0) + n; };
+
+            (rawStoreData.dns || []).forEach(d => {
+                if (catId === 'all' || getDnsCategory(d) === catId) inc('dns');
+            });
+            (rawStoreData.certificates || []).forEach(g => {
+                if (catId === 'all' || getGroupCategory(g) === catId) {
+                    (g.apps || []).forEach(a => inc(getAppSubCategory(a)));
+                }
+            });
+            (rawStoreData.certPackages || []).forEach(c => {
+                if (catId === 'all' || getCertCategory(c) === catId) inc('certs');
+            });
+            (rawStoreData.unsignedIpas || []).forEach(i => {
+                if (catId === 'all' || catId === 'gplmods' || getIpaCategory(i) === catId) inc('ipas');
+            });
+            return counts;
+        }
+
+        function renderCategoryGrid() {
+            const grid = document.getElementById('categoryGrid');
+            if (!grid) return;
+            grid.innerHTML = CATEGORIES.map(cat => {
+                const count = getCategoryTotal(cat.id);
+                const active = activeCategory === cat.id ? 'active' : '';
+                return `
+                    <button type="button" class="cat-card ${active}" onclick="selectCategory('${cat.id}')">
+                        <img src="${cat.icon}" class="cat-card-icon" alt="" onerror="this.src='./favicon.png'">
+                        <div class="cat-card-meta">
+                            <div class="cat-card-title">${escapeHtml(cat.label)}</div>
+                            <div class="cat-card-sub">${count} items &bull; ${escapeHtml(cat.sub)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSubCategoryStrip() {
+            const strip = document.getElementById('subcatStrip');
+            const summary = document.getElementById('activeSelectionSummary');
+            const countLbl = document.getElementById('subcatCountLabel');
+            if (!strip) return;
+
+            const counts = computeSubCategoryCounts(activeCategory);
+            if (!counts[activeSubCategory] && activeSubCategory !== 'all') {
+                activeSubCategory = 'all';
+            }
+
+            const catMeta = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
+            if (summary) summary.textContent = `${catMeta.label} (${counts.all || 0})`;
+
+            const visibleSubs = SUBCATEGORY_META.filter(s => s.id === 'all' || (counts[s.id] || 0) > 0);
+            if (countLbl) countLbl.textContent = `${Math.max(0, visibleSubs.length - 1)} sub-categories`;
+
+            strip.innerHTML = visibleSubs.map(sub => {
+                const cnt = counts[sub.id] || 0;
+                const active = activeSubCategory === sub.id ? 'active' : '';
+                const iconHtml = sub.icon ? `<img src="${sub.icon}" alt="">` : '';
+                return `
+                    <button type="button" class="subcat-pill ${active}" onclick="selectSubCategory('${sub.id}')">
+                        ${iconHtml}
+                        <span>${escapeHtml(sub.label)}</span>
+                        <span class="subcat-count">${cnt}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            activeSubCategory = 'all';
+            renderAll();
+        }
+
+        function selectSubCategory(subId) {
+            activeSubCategory = subId;
+            renderSubCategoryStrip();
+            renderUI();
+        }
+
+        function renderAll() {
+            renderCategoryGrid();
+            renderSubCategoryStrip();
+            renderUI();
+        }
+
         function renderUI() {
             if (!rawStoreData) return;
             const data = rawStoreData;
             let html = '';
 
             const q = searchQuery.toLowerCase().trim();
-            const tag = activeFilter.toLowerCase();
-            const tab = activeCategoryTab.toLowerCase();
+            const cat = activeCategory;
+            const sub = activeSubCategory;
 
-            // Section 1: DNS Profiles Filtering
-            const matchesDnsTab = (tab === 'all' || tab === 'dns');
-            const matchesDnsTag = (tag === 'all' || tag === 'gplmods' || tag === 'antirevoke' || tag === 'dnsprofile' || tag === 'applecertificates');
-
-            let filteredDns = [];
-            if (matchesDnsTab && matchesDnsTag) {
-                filteredDns = (data.dns || []).filter(dns => {
-                    const name = (dns.name || '').toLowerCase();
-                    const desc = (dns.description || '').toLowerCase();
-                    const dnsTags = (dns.tags || []).join(' ').toLowerCase();
-
-                    // Query search
-                    if (q && !name.includes(q) && !desc.includes(q)) return false;
-
-                    // Hashtag check
-                    if (tag === 'all') return true;
-                    if (dnsTags.includes(tag) || name.includes(tag) || desc.includes(tag)) return true;
-
-                    return false;
+            // 1. ANTI-REVOKE DNS PROFILES
+            if (sub === 'all' || sub === 'dns') {
+                const filteredDns = (data.dns || []).filter(dns => {
+                    if (cat !== 'all' && getDnsCategory(dns) !== cat) return false;
+                    if (q) {
+                        const hay = `${dns.name} ${dns.description} ${dns.provider}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
                 });
-            }
 
-            if (filteredDns.length > 0) {
-                html += `
-                    <div class="section-heading">
-                        <div class="section-heading-left">
-                            <i class="fas fa-shield-halved"></i> Anti-Revoke DNS Profiles
-                        </div>
-                        <span class="section-count-chip">${filteredDns.length} Available</span>
-                    </div>
-                    <div class="list-group">
-                `;
-                filteredDns.forEach((dns, idx) => {
-                    const icon = resolveDnsIcon(dns);
-                    const blockId = `blocklist-${idx}`;
-                    const hasBlocklist = dns.blockedDomains && dns.blockedDomains.length > 0;
-
+                if (filteredDns.length > 0) {
                     html += `
-                        <div class="list-item">
-                            <div class="item-icon-wrapper">
-                                <img src="${icon}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./favicon.png';">
+                        <div class="section-heading">
+                            <div class="section-heading-left">
+                                <i class="fas fa-shield-halved"></i> Anti-Revoke DNS Profiles (.mobileconfig)
                             </div>
-                            <div class="item-info">
-                                <div class="item-title-row">
-                                    <div class="item-title">${escapeHtml(dns.name)}</div>
-                                    ${dns.isRecommended ? '<span class="app-badge-tag badge-recommended"><i class="fas fa-star"></i> Recommended</span>' : ''}
-                                </div>
-                                <div class="item-subtitle">${escapeHtml(dns.description)}</div>
-                                <div class="item-meta-tags">
-                                    <span class="item-meta-tag"><i class="fas fa-lock"></i> Encrypted DoH</span>
-                                    <span class="item-meta-tag"><i class="fas fa-ban"></i> Zero Revokes</span>
-                                    ${hasBlocklist ? `<a href="javascript:void(0)" onclick="toggleBlocklist('${blockId}')" style="color:var(--gold); text-decoration:none; font-size:0.7em; margin-left:4px;"><i class="fas fa-eye"></i> View Blocked Hosts</a>` : ''}
-                                </div>
-                            </div>
-                            <div class="item-actions">
-                                ${dns.dohUrl ? `
-                                    <button class="btn-copy-link" onclick="copyDohUrl('${dns.dohUrl}')" title="Copy DoH Endpoint URL">
-                                        <i class="fas fa-link"></i>
-                                    </button>
-                                ` : ''}
-                                <a href="${dns.configUrl}" class="btn-get ${dns.isRecommended ? 'primary' : ''}">
-                                    ${dns.isRecommended ? '<i class="fas fa-download"></i> Install' : 'Install'}
-                                </a>
-                            </div>
+                            <span class="section-count-chip">${filteredDns.length} Profiles</span>
                         </div>
+                        <div class="list-group">
                     `;
-
-                    if (hasBlocklist) {
+                    filteredDns.forEach((dns, idx) => {
+                        const icon = resolveDnsIcon(dns);
+                        const blockId = `blocklist-${idx}`;
+                        const hasBlocklist = dns.blockedDomains && dns.blockedDomains.length > 0;
                         html += `
-                            <div class="blocklist-expandable" id="${blockId}">
-                                <strong>Blocked Apple Verification Hosts:</strong>
-                                <div class="blocklist-tag-cloud">
-                                    ${dns.blockedDomains.map(host => `<span class="blocklist-tag">${escapeHtml(host)}</span>`).join('')}
+                            <div class="list-item">
+                                <div class="item-icon-wrapper">
+                                    <img src="${icon}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./favicon.png';">
+                                </div>
+                                <div class="item-info">
+                                    <div class="item-title-row">
+                                        <div class="item-title">${escapeHtml(dns.name)}</div>
+                                        ${dns.isRecommended ? '<span class="app-badge-tag badge-recommended"><i class="fas fa-star"></i> Recommended</span>' : ''}
+                                        ${dns.provider ? `<span class="app-badge-tag badge-permasign">${escapeHtml(dns.provider)}</span>` : ''}
+                                    </div>
+                                    <div class="item-subtitle">${escapeHtml(dns.description)}</div>
+                                    <div class="item-meta-tags">
+                                        <span class="item-meta-tag"><i class="fas fa-lock"></i> DoH</span>
+                                        ${hasBlocklist ? `<span class="item-meta-tag">${dns.blockedDomains.length} Blocked Hosts</span>` : ''}
+                                        ${hasBlocklist ? `<a href="javascript:void(0)" onclick="toggleBlocklist('${blockId}')" style="color:var(--gold); text-decoration:none; font-size:0.72em; margin-left:4px;"><i class="fas fa-eye"></i> View Hosts</a>` : ''}
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    ${dns.dohUrl ? `<button class="btn-copy-link" onclick="copyText('${escapeAttr(dns.dohUrl)}', 'DoH URL copied!')" title="Copy DoH Endpoint URL"><i class="fas fa-link"></i></button>` : ''}
+                                    ${dns.mirrorUrl ? `<a href="${escapeAttr(dns.mirrorUrl)}" class="btn-copy-link" target="_blank" rel="noopener" title="Upstream Mirror"><i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}
+                                    <a href="${escapeAttr(dns.configUrl)}" class="btn-get ${dns.isRecommended ? 'primary' : ''}">
+                                        <i class="fas fa-download"></i> Install
+                                    </a>
                                 </div>
                             </div>
                         `;
-                    }
-                });
-                html += `</div>`;
+                        if (hasBlocklist) {
+                            html += `
+                                <div class="blocklist-expandable" id="${blockId}">
+                                    <strong>Blocked Apple Verification Hosts (${dns.blockedDomains.length}):</strong>
+                                    <div class="blocklist-tag-cloud">
+                                        ${dns.blockedDomains.map(host => `<span class="blocklist-tag">${escapeHtml(host)}</span>`).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    });
+                    html += `</div>`;
+                }
             }
 
-            // Section 2: Certificates & Signed Apps
-            const matchesAppTab = (tab === 'all' || tab === 'apps' || tab === 'certs');
-            let totalAppsRendered = 0;
+            // 2. DIRECT OTA INSTALLERS (GROUPED BY SOURCE & SUB-CATEGORY)
+            const isInstallerSub = (sub === 'all' || !['dns', 'certs', 'ipas'].includes(sub));
+            if (isInstallerSub && data.certificates && data.certificates.length > 0) {
+                let installerHtml = '';
+                let totalFilteredInstallers = 0;
 
-            if (matchesAppTab && data.certificates && data.certificates.length > 0) {
-                data.certificates.forEach(cert => {
+                data.certificates.forEach((cert, gIdx) => {
+                    if (cat !== 'all' && getGroupCategory(cert) !== cat) return;
                     const isRevoked = cert.status === 'Revoked';
                     const statusClass = isRevoked ? 'status-revoked' : 'status-signed';
 
-                    let filteredApps = (cert.apps || []).filter(app => {
-                        const name = (app.appName || '').toLowerCase();
-                        const desc = (app.description || '').toLowerCase();
-                        const appTags = (app.tags || []).join(' ').toLowerCase();
-
-                        // Query search check
-                        if (q && !name.includes(q) && !desc.includes(q)) return false;
-
-                        // Tab specific check: if 'certs' tab, we show all cert apps
-                        if (tab === 'certs') return true;
-
-                        // Hashtag filter check
-                        if (tag === 'all') return true;
-                        if (tag === 'gplmods' || tag === 'iossigning' || tag === 'sideloading') return true;
-                        if (appTags.includes(tag) || name.includes(tag) || desc.includes(tag)) return true;
-
-                        return false;
+                    const filteredApps = (cert.apps || []).filter(app => {
+                        if (sub !== 'all' && getAppSubCategory(app) !== sub) return false;
+                        if (q) {
+                            const hay = `${app.appName} ${app.description} ${app.certName} ${cert.name} ${cert.provider}`.toLowerCase();
+                            if (!hay.includes(q)) return false;
+                        }
+                        return true;
                     });
 
                     if (filteredApps.length > 0) {
-                        totalAppsRendered += filteredApps.length;
-                        html += `
-                            <div class="cert-header">
+                        totalFilteredInstallers += filteredApps.length;
+                        const groupId = cert.id || `grp-${gIdx}`;
+                        const autoExpand = Boolean(q || cat !== 'all' || sub !== 'all' || openGroups.has(groupId));
+
+                        installerHtml += `
+                            <div class="cert-header collapsible ${autoExpand ? 'open' : ''}" onclick="toggleGroup('${escapeAttr(groupId)}', this)">
                                 <div class="cert-header-left">
                                     <span class="status-dot ${statusClass}"></span>
                                     <span>${escapeHtml(cert.name)}</span>
-                                    ${isRevoked ? '<span style="color: var(--red); font-size: 0.76em; font-weight:700;">(Revoked)</span>' : '<span style="color: var(--green-bright); font-size: 0.76em; font-weight:700;">(Active)</span>'}
                                 </div>
-                                <span class="section-count-chip">${filteredApps.length} Apps</span>
+                                <div class="cert-header-right">
+                                    ${cert.providerUrl ? `<a href="${escapeAttr(cert.providerUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="item-meta-tag" style="color:var(--cyan); text-decoration:none;"><i class="fas fa-arrow-up-right-from-square"></i> Source</a>` : ''}
+                                    <span class="section-count-chip">${filteredApps.length} Builds</span>
+                                    <i class="fas fa-chevron-down group-chevron"></i>
+                                </div>
                             </div>
-                            <div class="list-group" style="${isRevoked ? 'opacity: 0.55; pointer-events: none;' : ''}">
+                            <div class="list-group ${autoExpand ? '' : 'collapsed'}" id="group-${escapeAttr(groupId)}" style="${isRevoked ? 'opacity: 0.55; pointer-events: none;' : ''}">
                         `;
 
                         filteredApps.forEach(app => {
-                            const otaLink = `itms-services://?action=download-manifest&url=${encodeURIComponent(app.plistUrl)}`;
+                            const otaLink = app.itmsUrl || `itms-services://?action=download-manifest&url=${encodeURIComponent(app.plistUrl)}`;
                             const appIcon = resolveAppIcon(app);
-                            const badge = app.badge || (isRevoked ? 'Revoked' : 'Active');
+                            const badge = app.badge || (isRevoked ? 'Revoked' : 'Direct OTA');
                             const badgeClass = app.badgeClass || (isRevoked ? 'badge-revoked' : 'badge-signed');
 
-                            html += `
+                            installerHtml += `
                                 <div class="list-item">
                                     <div class="item-icon-wrapper">
                                         <img src="${appIcon}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./logo.png';">
@@ -2119,72 +2254,184 @@
                                     <div class="item-info">
                                         <div class="item-title-row">
                                             <div class="item-title">${escapeHtml(app.appName)}</div>
-                                            <span class="app-badge-tag ${badgeClass}">${badge}</span>
+                                            <span class="app-badge-tag ${badgeClass}">${escapeHtml(badge)}</span>
                                         </div>
                                         <div class="item-subtitle">${escapeHtml(app.description || `Signed with ${cert.name}`)}</div>
                                         <div class="item-meta-tags">
-                                            <span class="item-meta-tag"><i class="fas fa-apple-whole"></i> iOS 14 - 18+</span>
+                                            ${app.certName ? `<span class="item-meta-tag"><i class="fas fa-certificate"></i> ${escapeHtml(app.certName)}</span>` : ''}
                                             <span class="item-meta-tag"><i class="fas fa-cloud-arrow-down"></i> Direct OTA</span>
                                         </div>
                                     </div>
                                     <div class="item-actions">
-                                        <button class="btn-copy-link" onclick="copyOtaUrl('${app.appName}', '${app.plistUrl}')" title="Copy Direct Manifest Link">
+                                        <button class="btn-copy-link" onclick="copyText('${escapeAttr(otaLink)}', '${escapeAttr(app.shortName || app.appName)} OTA link copied!')" title="Copy Direct itms-services Link">
                                             <i class="fas fa-share-nodes"></i>
                                         </button>
-                                        <a href="${otaLink}" class="btn-get ${isRevoked ? 'revoked' : 'primary'}">
-                                            ${isRevoked ? 'Revoked' : '<i class="fas fa-arrow-down"></i> Get'}
+                                        <a href="${escapeAttr(otaLink)}" class="btn-get ${isRevoked ? 'revoked' : 'primary'}">
+                                            ${isRevoked ? 'Revoked' : '<i class="fas fa-arrow-down"></i> Install'}
                                         </a>
                                     </div>
                                 </div>
                             `;
                         });
-
-                        html += `</div>`;
+                        installerHtml += `</div>`;
                     }
                 });
+
+                if (totalFilteredInstallers > 0) {
+                    html += `
+                        <div class="section-heading">
+                            <div class="section-heading-left">
+                                <i class="fas fa-mobile-screen"></i> Direct OTA App Installers
+                            </div>
+                            <span class="section-count-chip">${totalFilteredInstallers} Installers</span>
+                        </div>
+                        ${installerHtml}
+                    `;
+                }
             }
 
-            // Fallback empty view
+            // 3. CERTIFICATE PACKAGES (.zip)
+            if ((sub === 'all' || sub === 'certs') && data.certPackages && data.certPackages.length > 0) {
+                const filteredCerts = data.certPackages.filter(c => {
+                    if (cat !== 'all' && getCertCategory(c) !== cat) return false;
+                    if (q) {
+                        const hay = `${c.name} ${c.fileName} ${c.source} ${c.teamId} ${c.status}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                if (filteredCerts.length > 0) {
+                    html += `
+                        <div class="section-heading">
+                            <div class="section-heading-left">
+                                <i class="fas fa-certificate"></i> Enterprise Certificate Packages (.p12 + .mobileprovision)
+                            </div>
+                            <span class="section-count-chip">${filteredCerts.length} Cert ZIPs</span>
+                        </div>
+                        <div class="list-group">
+                    `;
+                    filteredCerts.forEach(c => {
+                        const isLegacy = (c.status || '').includes('Legacy');
+                        const isActive = c.status === 'Active';
+                        const badgeClass = isActive ? 'badge-signed' : (isLegacy ? 'badge-revoked' : 'badge-legacy');
+                        html += `
+                            <div class="list-item">
+                                <div class="item-icon-wrapper">
+                                    <img src="${c.source === 'OSign' ? './icons/osign.png' : (c.source === 'AppleJr' ? './icons/applejr.jpg' : './favicon.png')}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./favicon.png';">
+                                </div>
+                                <div class="item-info">
+                                    <div class="item-title-row">
+                                        <div class="item-title">${escapeHtml(c.name)}</div>
+                                        <span class="app-badge-tag ${badgeClass}">${escapeHtml(c.status)}</span>
+                                        <span class="app-badge-tag badge-permasign">${escapeHtml(c.source)}</span>
+                                    </div>
+                                    <div class="item-subtitle">${escapeHtml(c.fileName)} &bull; Expires: ${escapeHtml(c.expirationDate || 'Unknown')}${c.teamId ? ` &bull; Team ID: ${escapeHtml(c.teamId)}` : ''}</div>
+                                    <div class="item-meta-tags">
+                                        <span class="pw-chip" onclick="copyText('${escapeAttr(c.password)}', 'Cert password copied!')" title="Click to copy .p12 password">
+                                            <i class="fas fa-key"></i> Pass: ${escapeHtml(c.password)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    ${c.upstreamUrl ? `<a href="${escapeAttr(c.upstreamUrl)}" class="btn-copy-link" target="_blank" rel="noopener" title="Direct GitHub Mirror"><i class="fab fa-github"></i></a>` : ''}
+                                    <a href="${escapeAttr(c.downloadUrl)}" class="btn-get ${isActive ? 'primary' : ''}" download>
+                                        <i class="fas fa-file-zipper"></i> ZIP
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+            }
+
+            // 4. UNSIGNED SIGNING TOOL IPAs
+            const matchesIpaSub = (sub === 'all' || sub === 'ipas' || ['esign', 'ksign', 'feather', 'scarlet', 'sideinstaller', 'zeus', 'others'].includes(sub));
+            if (matchesIpaSub && data.unsignedIpas && data.unsignedIpas.length > 0) {
+                const filteredIpas = data.unsignedIpas.filter(ipa => {
+                    if (cat !== 'all' && cat !== 'gplmods' && getIpaCategory(ipa) !== cat) return false;
+                    if (sub !== 'all' && sub !== 'ipas') {
+                        const ipaSub = getAppSubCategory({ shortName: ipa.appName });
+                        if (ipaSub !== sub) return false;
+                    }
+                    if (q) {
+                        const hay = `${ipa.appName} ${ipa.fileName} ${ipa.bundleId} ${ipa.description}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                if (filteredIpas.length > 0) {
+                    html += `
+                        <div class="section-heading">
+                            <div class="section-heading-left">
+                                <i class="fas fa-file-zipper"></i> Unsigned IPA Signing Tools (Download or Sign)
+                            </div>
+                            <span class="section-count-chip">${filteredIpas.length} IPAs</span>
+                        </div>
+                        <div class="list-group">
+                    `;
+                    filteredIpas.forEach(ipa => {
+                        html += `
+                            <div class="list-item">
+                                <div class="item-icon-wrapper">
+                                    <img src="${escapeAttr(ipa.iconUrl)}" class="item-icon" draggable="false" oncontextmenu="return false;" onerror="this.onerror=null; this.src='./logo.png';">
+                                </div>
+                                <div class="item-info">
+                                    <div class="item-title-row">
+                                        <div class="item-title">${escapeHtml(ipa.appName)}</div>
+                                        <span class="app-badge-tag badge-permasign">v${escapeHtml(ipa.version)}</span>
+                                        <span class="app-badge-tag badge-recommended">${ipa.sizeMb} MB</span>
+                                    </div>
+                                    <div class="item-subtitle">${escapeHtml(ipa.description)}</div>
+                                    <div class="item-meta-tags">
+                                        <span class="item-meta-tag">${escapeHtml(ipa.bundleId)}</span>
+                                        <span class="item-meta-tag">iOS ${escapeHtml(ipa.minOs)}+</span>
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    <a href="signer.html?ipa=${encodeURIComponent(ipa.fileName)}" class="btn-copy-link" title="Open in Web IPA Signer">
+                                        <i class="fas fa-signature"></i>
+                                    </a>
+                                    <a href="${escapeAttr(ipa.downloadUrl)}" class="btn-get primary" download>
+                                        <i class="fas fa-download"></i> IPA
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+            }
+
             if (!html) {
                 html = `
                     <div class="loader-container">
                         <i class="fas fa-search" style="color: var(--gold); font-size: 2.3rem; margin-bottom: 14px; filter: drop-shadow(0 0 12px var(--glow-gold));"></i>
-                        <div class="loader-title">No Profiles or Apps Match</div>
-                        <div class="loader-subtitle">No items match your filter "${escapeHtml(q || activeFilter)}". Try clearing your search or switching categories.</div>
-                        <button onclick="clearSearch(); filterByHashtag('all'); setCategoryTab('all');" class="btn-get primary" style="margin-top: 18px; padding: 10px 24px;">Reset All Filters</button>
+                        <div class="loader-title">No Matching Items</div>
+                        <div class="loader-subtitle">No items match your current filter. Reset filters to browse all categories.</div>
+                        <button onclick="resetAllFilters()" class="btn-get primary" style="margin-top: 18px; padding: 10px 24px;">Reset All Filters</button>
                     </div>
                 `;
             }
 
             contentDiv.innerHTML = html;
-            updateTabCounts();
         }
 
-        // --- 6. TAB COUNTS & METRICS ---
-        function updateTabCounts() {
-            if (!rawStoreData) return;
-            const totalDns = (rawStoreData.dns || []).length;
-            let totalApps = 0;
-            (rawStoreData.certificates || []).forEach(c => totalApps += (c.apps || []).length);
-            const totalCerts = (rawStoreData.certificates || []).length;
-
-            const cAll = document.getElementById('countAll');
-            const cDns = document.getElementById('countDns');
-            const cApps = document.getElementById('countApps');
-            const cCerts = document.getElementById('countCerts');
-
-            if (cAll) cAll.textContent = totalDns + totalApps;
-            if (cDns) cDns.textContent = totalDns;
-            if (cApps) cApps.textContent = totalApps;
-            if (cCerts) cCerts.textContent = totalCerts;
+        function toggleGroup(groupId, headerEl) {
+            const body = document.getElementById('group-' + groupId);
+            if (!body) return;
+            const willOpen = body.classList.contains('collapsed');
+            body.classList.toggle('collapsed');
+            if (headerEl) headerEl.classList.toggle('open');
+            if (willOpen) openGroups.add(groupId);
+            else openGroups.delete(groupId);
         }
 
-        // --- 7. INTERACTIVE SEARCH & HASHTAGS LOGIC ---
         function handleSearch(val) {
             searchQuery = val;
-            if (searchClearBtn) {
-                searchClearBtn.style.display = val ? 'block' : 'none';
-            }
+            if (searchClearBtn) searchClearBtn.style.display = val ? 'block' : 'none';
             renderUI();
         }
 
@@ -2195,32 +2442,13 @@
             }
         }
 
-        function setCategoryTab(tab, el) {
-            activeCategoryTab = tab;
-            const tabs = document.querySelectorAll('.tab-btn');
-            tabs.forEach(t => t.classList.remove('active'));
-            if (el) el.classList.add('active');
-            else {
-                const target = document.querySelector(`.tab-btn[onclick*="${tab}"]`);
-                if (target) target.classList.add('active');
-            }
-            renderUI();
-        }
-
-        function filterByHashtag(tag, el) {
-            activeFilter = tag;
-
-            // Highlight pill
-            const pills = document.querySelectorAll('.hashtag-pill');
-            pills.forEach(p => p.classList.remove('active'));
-            if (el) el.classList.add('active');
-            else {
-                const target = Array.from(pills).find(p => p.textContent.toLowerCase().includes(tag.toLowerCase()));
-                if (target) target.classList.add('active');
-            }
-
-            showToast(`Filter: #${tag}`);
-            renderUI();
+        function resetAllFilters() {
+            activeCategory = 'all';
+            activeSubCategory = 'all';
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            if (searchClearBtn) searchClearBtn.style.display = 'none';
+            renderAll();
         }
 
         function toggleGuide() {
@@ -2240,34 +2468,12 @@
             setTimeout(() => copyToast.classList.remove('show'), 2400);
         }
 
-        function copyDohUrl(url) {
-            navigator.clipboard.writeText(url).then(() => {
-                showToast('DoH Server URL copied!');
-            }).catch(() => {
-                showToast('Copied: ' + url);
-            });
-        }
-
-        function copyOtaUrl(appName, plistUrl) {
-            const ota = `itms-services://?action=download-manifest&url=${encodeURIComponent(plistUrl)}`;
-            navigator.clipboard.writeText(ota).then(() => {
-                showToast(`${appName} OTA link copied!`);
-            }).catch(() => {
-                showToast('Copied OTA link!');
-            });
-        }
-
-        function copyAllHashtags() {
-            const tags = '#GPLMods #AntiRevoke #iOSSigning #NoJailbreak #ESign #Scarlet #TrollStore #SideStore #LiveContainer #Feather #KSign #AltStore #DNSProfile #Sideloading #IPASigner #AppleCertificates';
-            navigator.clipboard.writeText(tags).then(() => {
-                showToast('All hashtags copied to clipboard!');
-            }).catch(() => {
-                showToast('Hashtags copied!');
-            });
+        function copyText(text, msg) {
+            navigator.clipboard.writeText(text).then(() => showToast(msg || 'Copied!')).catch(() => showToast(msg || 'Copied!'));
         }
 
         function escapeHtml(text) {
-            if (!text) return '';
+            if (text == null) return '';
             return String(text)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
@@ -2276,78 +2482,29 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // --- 6. IMAGE DOWNLOAD & LONG-PRESS EXTRACTION PROTECTION ---
+        function escapeAttr(text) { return escapeHtml(text); }
+
         (function initImageProtection() {
-            // Block desktop right-click context menu on images and shield wrappers
             document.addEventListener('contextmenu', function (e) {
-                if (e.target.tagName === 'IMG' ||
-                    e.target.closest('.item-icon-wrapper') ||
-                    e.target.closest('.logo-wrapper') ||
-                    e.target.classList.contains('item-icon') ||
-                    e.target.classList.contains('logo-img')) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
+                if (e.target.tagName === 'IMG' || e.target.closest('.item-icon-wrapper') || e.target.closest('.logo-wrapper')) {
+                    e.preventDefault(); e.stopPropagation(); return false;
                 }
             }, { capture: true });
-
-            // Block dragging images to desktop or other tabs
             document.addEventListener('dragstart', function (e) {
-                if (e.target.tagName === 'IMG' ||
-                    e.target.closest('img') ||
-                    e.target.closest('.item-icon-wrapper') ||
-                    e.target.closest('.logo-wrapper')) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
+                if (e.target.tagName === 'IMG' || e.target.closest('img') || e.target.closest('.item-icon-wrapper') || e.target.closest('.logo-wrapper')) {
+                    e.preventDefault(); e.stopPropagation(); return false;
                 }
             }, { capture: true });
-
-            // Neutralize mobile long-press callout timers (iOS Safari ActionSheet / Android Chrome sheet)
-            let touchTimer = null;
-            document.addEventListener('touchstart', function (e) {
-                if (e.target.closest('.item-icon-wrapper') ||
-                    e.target.closest('.logo-wrapper') ||
-                    e.target.tagName === 'IMG') {
-                    clearTimeout(touchTimer);
-                    touchTimer = setTimeout(() => {
-                        // Suppress synthetic touch-hold
-                    }, 250);
-                }
-            }, { passive: true });
-
-            document.addEventListener('touchend', function () {
-                if (touchTimer) clearTimeout(touchTimer);
-            }, { passive: true });
-
-            document.addEventListener('touchcancel', function () {
-                if (touchTimer) clearTimeout(touchTimer);
-            }, { passive: true });
-
-            // Prevent iOS Safari gesture sheets and selection
-            document.addEventListener('gesturestart', function (e) {
-                if (e.target.closest('.item-icon-wrapper') ||
-                    e.target.closest('.logo-wrapper') ||
-                    e.target.tagName === 'IMG') {
-                    e.preventDefault();
-                }
-            });
         })();
 
-        // Start initialization
         document.addEventListener('DOMContentLoaded', () => {
-            renderUI();
+            renderAll();
             fetchStoreData();
         });
 
-        // Register Service Worker for PWA offline capabilities
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').then(reg => {
-                    console.log('[PWA] Service Worker registered in store:', reg.scope);
-                }).catch(err => {
-                    console.warn('[PWA] Service Worker registration failed:', err);
-                });
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
             });
         }
     </script>

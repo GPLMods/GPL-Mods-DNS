@@ -46,6 +46,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+    <link rel="stylesheet" href="./assets/app-shell.css">
 
     <style>
         /* =========================================================
@@ -1634,8 +1635,11 @@
             <a href="index.html" class="btn-nav-action" title="iOS Sideloading Knowledge, Fixes & FAQ">
                 <i class="fas fa-book-open" style="color: var(--cyan);"></i> Guide & FAQ
             </a>
-            <a href="signer.html" class="btn-nav-action highlight" title="GPL Mods IPA Signer & Manifest Generator">
+            <a href="signer.html" class="btn-nav-action highlight" title="GPL Mods Browser IPA Signer & Cert Checker">
                 <i class="fas fa-signature"></i> IPA Signer
+            </a>
+            <a href="profile-builder.html" class="btn-nav-action" title="iOS .mobileconfig Profile Builder">
+                <i class="fas fa-sliders" style="color: var(--gold);"></i> Profile Builder
             </a>
             <button class="btn-nav-action" onclick="fetchStoreData(1, true)"
                 title="Refresh data from Edge / Main Server">
@@ -1674,7 +1678,8 @@
             <a href="https://applejr.net/" target="_blank" rel="noopener">applejr.net</a>
             <a href="https://applejr.app/" target="_blank" rel="noopener">applejr.app</a>
             <a href="https://skibiditech.co/app.html" target="_blank" rel="noopener">skibiditech.co</a>
-            <a href="signer.html" style="color: var(--gold); border-color: rgba(255,215,0,0.4); background: rgba(255,215,0,0.1);"><i class="fas fa-signature"></i> Web IPA Signer</a>
+            <a href="signer.html" style="color: var(--gold); border-color: rgba(255,215,0,0.4); background: rgba(255,215,0,0.1);"><i class="fas fa-signature"></i> Browser IPA Signer</a>
+            <a href="profile-builder.html" style="color: var(--gold); border-color: rgba(255,215,0,0.4); background: rgba(255,215,0,0.1);"><i class="fas fa-sliders"></i> Profile Builder</a>
         </div>
     </header>
 
@@ -2178,10 +2183,11 @@
                                 </div>
                                 <div class="item-actions">
                                     ${dns.dohUrl ? `<button class="btn-copy-link" onclick="copyText('${escapeAttr(dns.dohUrl)}', 'DoH URL copied!')" title="Copy DoH Endpoint URL"><i class="fas fa-link"></i></button>` : ''}
+                                    <a href="${escapeAttr(dns.configUrl)}" download class="btn-copy-link" title="Download Raw .mobileconfig File"><i class="fas fa-file-arrow-down"></i></a>
                                     ${dns.mirrorUrl ? `<a href="${escapeAttr(dns.mirrorUrl)}" class="btn-copy-link" target="_blank" rel="noopener" title="Upstream Mirror"><i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}
-                                    <a href="${escapeAttr(dns.configUrl)}" class="btn-get ${dns.isRecommended ? 'primary' : ''}">
+                                    <button type="button" onclick="installMobileConfig('${escapeAttr(dns.configUrl)}', '${escapeAttr(dns.name)}')" class="btn-get ${dns.isRecommended ? 'primary' : ''}">
                                         <i class="fas fa-download"></i> Install
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
                         `;
@@ -2468,6 +2474,20 @@
             setTimeout(() => copyToast.classList.remove('show'), 2400);
         }
 
+        async function installMobileConfig(url, name) {
+            try {
+                showToast(`Preparing ${name || 'profile'}...`);
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const buf = new Uint8Array(await res.arrayBuffer());
+                let bin = '';
+                for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
+                window.location.href = 'data:application/x-apple-aspen-config;base64,' + btoa(bin);
+            } catch (_) {
+                window.location.href = url;
+            }
+        }
+
         function copyText(text, msg) {
             navigator.clipboard.writeText(text).then(() => showToast(msg || 'Copied!')).catch(() => showToast(msg || 'Copied!'));
         }
@@ -2508,6 +2528,7 @@
             });
         }
     </script>
+    <script src="./assets/app-shell.js"></script>
     <script src="./pwa-install-popup.js"></script>
 </body>
 

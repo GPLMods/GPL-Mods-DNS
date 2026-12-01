@@ -1,10 +1,13 @@
-const CACHE_NAME = 'gpl-mods-pwa-v3';
+const CACHE_NAME = 'gpl-mods-pwa-v5';
 const STATIC_ASSETS = [
     './',
     './index.html',
     './store.html',
     './archive.html',
     './signer.html',
+    './profile-builder.html',
+    './assets/app-shell.css',
+    './assets/app-shell.js',
     './data/catalog.js',
     './manifest.json',
     './favicon.png',
@@ -39,8 +42,10 @@ self.addEventListener('fetch', event => {
     const request = event.request;
     const url = new URL(request.url);
 
-    // Skip non-GET requests
+    // Skip non-GET requests and binary/config downloads (must be handled natively by iOS Safari)
     if (request.method !== 'GET') return;
+    if (/\.(mobileconfig|ipa|zip|plist|p12|mobileprovision|wasm)$/i.test(url.pathname)) return;
+    if (url.pathname.includes('/profiles/') || url.pathname.includes('/certs/') || url.pathname.includes('/ipas/')) return;
 
     // For store.html or index.html navigation, try network then fallback to cache
     if (request.mode === 'navigate') {

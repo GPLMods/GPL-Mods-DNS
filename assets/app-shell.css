@@ -1,0 +1,475 @@
+/* ==========================================================================
+   GPL MODS UNIFIED APP SHELL & CUSTOM BROWSER CONTROLS
+   Replaces default browser buttons, selects, checkboxes, file inputs,
+   scrollbars, focus rings, and adds responsive App Sidebar + Mobile Nav.
+   ========================================================================== */
+:root {
+    --gpl-bg: #0a0a0a;
+    --gpl-surface: #121520;
+    --gpl-surface-2: #181c2c;
+    --gpl-border: rgba(255, 255, 255, 0.09);
+    --gpl-border-strong: #272d42;
+    --gpl-text: #f5f7ff;
+    --gpl-muted: #a6aec4;
+    --gpl-gold: #FFD700;
+    --gpl-gold-2: #f4b400;
+    --gpl-cyan: #00e5ff;
+    --gpl-green: #4caf50;
+    --gpl-red: #ef5350;
+    --gpl-sidebar-w: 256px;
+}
+
+/* Browser Surface Overrides */
+html {
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 215, 0, 0.35) #0d0f17;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0f17;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.3);
+    border-radius: 999px;
+    border: 2px solid #0d0f17;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.55);
+}
+
+::selection {
+    background: rgba(255, 215, 0, 0.28);
+    color: #ffffff;
+}
+
+input, textarea, select {
+    caret-color: var(--gpl-gold);
+}
+
+:focus-visible {
+    outline: 2px solid var(--gpl-gold);
+    outline-offset: 2px;
+}
+
+/* App Shell Layout Wrapper */
+body.has-app-shell {
+    padding-left: var(--gpl-sidebar-w) !important;
+    padding-bottom: 56px !important;
+    align-items: stretch !important;
+}
+
+body.has-app-shell .app-main-wrap {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 20px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Fixed Desktop Sidebar */
+.app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--gpl-sidebar-w);
+    background: linear-gradient(180deg, #10131e 0%, #0b0d14 100%);
+    border-right: 1px solid var(--gpl-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 120;
+    padding: 18px 14px;
+    overflow-y: auto;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 10px 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--gpl-border);
+    text-decoration: none;
+}
+
+.app-sidebar-brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1.5px solid var(--gpl-gold);
+    object-fit: cover;
+    pointer-events: auto !important;
+}
+
+.app-sidebar-brand-text strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--gpl-text);
+    line-height: 1.15;
+}
+
+.app-sidebar-brand-text span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--gpl-gold);
+    font-weight: 600;
+}
+
+.app-nav-group-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7d86a0;
+    padding: 10px 10px 6px;
+}
+
+.app-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.app-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--gpl-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.app-nav-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.app-nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--gpl-text);
+}
+
+.app-nav-link.active {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.16) 0%, rgba(255, 215, 0, 0.06) 100%);
+    color: var(--gpl-gold);
+    border-color: rgba(255, 215, 0, 0.36);
+}
+
+.app-sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--gpl-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.app-sidebar-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--gpl-border);
+    color: var(--gpl-muted);
+    font-size: 0.76rem;
+    text-decoration: none;
+}
+
+.app-sidebar-pill:hover {
+    border-color: rgba(0, 229, 255, 0.4);
+    color: var(--gpl-cyan);
+}
+
+/* Mobile Top Header & Drawer Backdrop */
+.app-mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(12, 14, 22, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gpl-border);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.app-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--gpl-text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.96rem;
+}
+
+.app-mobile-brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--gpl-gold);
+    pointer-events: auto !important;
+}
+
+.app-menu-btn {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--gpl-border);
+    color: var(--gpl-text);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.app-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 115;
+}
+
+.app-sidebar-backdrop.open {
+    display: block;
+}
+
+/* Mobile Bottom Tab Bar */
+.app-bottom-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    background: rgba(12, 14, 22, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--gpl-border);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+}
+
+.app-bottom-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 4px;
+    border-radius: 10px;
+    color: var(--gpl-muted);
+    text-decoration: none;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.app-bottom-item i {
+    font-size: 1.05rem;
+}
+
+.app-bottom-item.active {
+    color: var(--gpl-gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+@media (max-width: 920px) {
+    body.has-app-shell {
+        padding-left: 0 !important;
+        padding-bottom: 84px !important;
+    }
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+    .app-sidebar.open {
+        transform: translateX(0);
+    }
+    .app-mobile-bar {
+        display: flex;
+    }
+    .app-bottom-nav {
+        display: flex;
+    }
+}
+
+/* ==========================================================================
+   CUSTOM FORM CONTROLS (NO DEFAULT BROWSER INPUTS / SELECTS / CHECKBOXES)
+   ========================================================================== */
+select.input,
+select.gpl-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #0b0e18 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23FFD700' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 38px !important;
+    cursor: pointer;
+    border: 1px solid var(--gpl-border-strong) !important;
+    color: var(--gpl-text) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+select.input:hover,
+select.gpl-select:hover {
+    border-color: rgba(255, 215, 0, 0.45) !important;
+}
+
+/* Custom iOS-style Toggle Switch for Checkboxes */
+.gpl-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.83rem;
+    color: var(--gpl-text);
+}
+
+.gpl-switch input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: #23293d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gpl-switch input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #d3d9ec;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.gpl-switch input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #FFD700 0%, #f4b400 100%);
+    border-color: #FFD700;
+}
+
+.gpl-switch input[type="checkbox"]:checked::after {
+    transform: translateX(18px);
+    background: #0a0a0a;
+}
+
+/* Custom File Picker Card (Replaces ugly default file inputs) */
+.gpl-file-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 13px;
+    background: #0b0e18;
+    border: 1px dashed rgba(255, 215, 0, 0.35);
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.gpl-file-picker:hover {
+    border-color: var(--gpl-gold);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.gpl-file-picker.has-file {
+    border-style: solid;
+    border-color: rgba(76, 175, 80, 0.55);
+    background: rgba(76, 175, 80, 0.06);
+}
+
+.gpl-file-picker input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.gpl-file-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 215, 0, 0.12);
+    color: var(--gpl-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gpl-file-picker.has-file .gpl-file-icon {
+    background: rgba(76, 175, 80, 0.18);
+    color: #81c784;
+}
+
+.gpl-file-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.gpl-file-text strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--gpl-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gpl-file-text small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--gpl-muted);
+}
+
+.gpl-file-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--gpl-text);
+    flex-shrink: 0;
+}

@@ -7,10 +7,17 @@
         <dict>
             <key>DNSSettings</key>
             <dict>
+                <key>AllowFailover</key>
+                <false/>
                 <key>DNSProtocol</key>
                 <string>HTTPS</string>
+                <key>ServerAddresses</key>
+                <array>
+                    <string>127.0.0.1</string>
+                    <string>::1</string>
+                </array>
                 <key>ServerURL</key>
-                <string>https://localhost.direct</string>
+                <string>https://127.0.0.1/dns-query</string>
                 <key>SupplementalMatchDomains</key>
                 <array>
                     <string>ocsp.apple.com</string>
@@ -54,12 +61,21 @@
                     <string>crl.entrust.net</string>
                 </array>
             </dict>
+            <key>OnDemandRules</key>
+            <array>
+                <dict>
+                    <key>Action</key>
+                    <string>Connect</string>
+                </dict>
+            </array>
             <key>PayloadDescription</key>
-            <string>Filters Apple OCSP revocation domains (ocsp.apple.com, valid.apple.com) and prevents sideloaded app revokes.</string>
+            <string>Filters Apple OCSP revocation domains (ocsp.apple.com, valid.apple.com, ppq.apple.com) locally without affecting normal internet speed.</string>
             <key>PayloadDisplayName</key>
             <string>GPL Mods Anti-Revoke Ultra</string>
             <key>PayloadIdentifier</key>
             <string>org.gplmods.dns.antirevoke.managed</string>
+            <key>PayloadOrganization</key>
+            <string>GPL Mods Official</string>
             <key>PayloadType</key>
             <string>com.apple.dnsSettings.managed</string>
             <key>PayloadUUID</key>

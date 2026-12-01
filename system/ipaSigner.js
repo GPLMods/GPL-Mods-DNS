@@ -302,4 +302,83 @@ router.get('/ota/:id.plist', (req, res) => {
     res.send(plist);
 });
 
+router.post('/api/signer/check-ocsp', express.json({ limit: '512kb' }), async (req, res) => {
+    const jobId = crypto.randomBytes(6).toString('hex');
+    const jobDir = path.join(WORK_DIR, `ocsp-${jobId}`);
+    fs.mkdirSync(jobDir, { recursive: true });
+    try {
+        const certPem = String(req.body?.certPem || '').trim();
+        let issuerPem = String(req.body?.issuerPem || '').trim();
+        if (!certPem.includes('BEGIN CERTIFICATE')) {
+            return res.status(400).json({ success: false, error: 'Valid leaf certPem required.' });
+        }
+        const certPath = path.join(jobDir, 'leaf.pem');
+        fs.writeFileSync(certPath, certPem);
+
+        const ocspUrl = await new Promise((resolve, reject) => {
+            execFile('openssl', ['x509', '-in', certPath, '-noout', '-ocsp_uri'], { timeout: 10000 }, (err, stdout, stderr) => {
+                if (err) return reject(new Error(stderr || err.message));
+                resolve(stdout.trim().split(/\r?\n/)[0] || '');
+            });
+        });
+        if (!ocspUrl) {
+            return res.json({ success: true, status: 'skipped', reason: 'Certificate has no OCSP URL.' });
+        }
+
+        if (!issuerPem) {
+            // Try AIA CA Issuers URL from certificate
+            const aiaUrl = await new Promise((resolve) => {
+                execFile('openssl', ['x509', '-in', certPath, '-noout', '-text'], { timeout: 10000 }, (err, stdout) => {
+                    if (err) return resolve('');
+                    const m = stdout.match(/CA Issuers - URI:(https?:\/\/\S+)/i);
+                    resolve(m ? m[1] : '');
+                });
+            });
+            if (aiaUrl) {
+                const resp = await fetch(aiaUrl);
+                if (resp.ok) {
+                    const derBuf = Buffer.from(await resp.arrayBuffer());
+                    const derPath = path.join(jobDir, 'issuer.cer');
+                    fs.writeFileSync(derPath, derBuf);
+                    issuerPem = await new Promise((resolve, reject) => {
+                        execFile('openssl', ['x509', '-inform', 'DER', '-in', derPath, '-outform', 'PEM'], (err, stdout) => {
+                            if (err) return resolve(derBuf.toString('utf8'));
+                            resolve(stdout);
+                        });
+                    });
+                }
+            }
+        }
+        if (!issuerPem.includes('BEGIN CERTIFICATE')) {
+            return res.json({ success: true, status: 'skipped', ocspUrl, reason: 'Issuer CA certificate unavailable.' });
+        }
+
+        const issuerPath = path.join(jobDir, 'issuer.pem');
+        fs.writeFileSync(issuerPath, issuerPem);
+
+        const ocspOut = await new Promise((resolve) => {
+            execFile('openssl', ['ocsp', '-issuer', issuerPath, '-cert', certPath, '-url', ocspUrl, '-noverify', '-resp_text'], { timeout: 12000 }, (err, stdout, stderr) => {
+                resolve([stdout, stderr].filter(Boolean).join('\n'));
+            });
+        });
+
+        let status = 'unknown';
+        if (/:\s*good\b/i.test(ocspOut)) status = 'good';
+        else if (/:\s*revoked\b/i.test(ocspOut)) status = 'revoked';
+        const revMatch = ocspOut.match(/Revocation Time:\s*([^\r\n]+)/i);
+
+        res.json({
+            success: true,
+            status,
+            ocspUrl,
+            revocationTime: revMatch ? revMatch[1].trim() : null,
+            raw: ocspOut
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    } finally {
+        fs.rm(jobDir, { recursive: true, force: true }, () => {});
+    }
+});
+
 module.exports = router;

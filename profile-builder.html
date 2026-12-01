@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>iOS .mobileconfig Profile Builder | GPL Mods</title>
+    <meta name="description" content="Browser-based Apple .mobileconfig profile builder for Anti-Revoke DNS, Web Clips, Wi-Fi, VPN, Root CA, and PKCS#7 signing.">
+    <meta name="theme-color" content="#FFD700">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/app-shell.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --card-bg: rgba(20, 23, 34, 0.92);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-card: #252a3d;
+            --white: #ffffff;
+            --gold: #FFD700;
+            --silver: #c0c0c0;
+            --silver-light: #e0e0e0;
+            --green-bright: #4caf50;
+            --red: #e53935;
+            --cyan: #00e5ff;
+            --glow-gold: rgba(255, 215, 0, 0.45);
+            --glow-gold-deep: rgba(255, 215, 0, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image:
+                radial-gradient(circle at 50% -10%, #1c2238 0%, #0a0a0a 70%),
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+        }
+        .top-nav-bar {
+            width: 100%;
+            max-width: 880px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .telemetry-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: rgba(18, 21, 32, 0.88);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            font-size: 0.78em;
+            color: var(--silver);
+        }
+        .status-dot-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--green-bright);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+        }
+        .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-nav-action {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--silver);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-nav-action:hover, .btn-nav-action.highlight {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+        header {
+            width: calc(100% - 28px);
+            max-width: 880px;
+            padding: 26px 22px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(22, 26, 40, 0.92) 0%, rgba(14, 16, 26, 0.96) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            border-radius: 24px;
+            margin: 6px auto 22px;
+        }
+        header h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.55rem, 4.5vw, 2.15rem); font-weight: 800; margin-bottom: 6px; }
+        .gold { color: var(--gold); }
+        header p { color: var(--silver); font-size: 0.88rem; max-width: 650px; margin: 0 auto; }
+        .container { width: 100%; max-width: 880px; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 20px;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--silver-light);
+            cursor: pointer;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 0.78rem; color: var(--silver-light); margin-bottom: 5px; font-weight: 600; }
+        .input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(10, 12, 20, 0.92);
+            border: 1px solid var(--border-card);
+            color: var(--white);
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+        textarea { min-height: 92px; resize: vertical; font-family: monospace; font-size: 0.78rem; }
+        .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--silver-light);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .preset-btn.active, .preset-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(255, 215, 0, 0.12);
+        }
+        .payload-body.hidden { display: none; }
+        .btn-primary {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 22px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            border: 1px solid var(--border-subtle);
+            padding: 11px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+        }
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+        .actions-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .status-msg {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            display: none;
+        }
+        .status-msg.ok { display: block; background: rgba(76, 175, 80, 0.12); border: 1px solid var(--green-bright); color: #a5d6a7; }
+        .status-msg.err { display: block; background: rgba(229, 57, 53, 0.12); border: 1px solid var(--red); color: #ef9a9a; }
+        pre.xml-out {
+            margin-top: 12px;
+            background: #070910;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 14px;
+            color: #c5e1a5;
+            font-size: 0.74rem;
+            overflow-x: auto;
+            max-height: 320px;
+        }
+        @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+    <div class="top-nav-bar">
+        <div class="telemetry-chip"><span class="status-dot-pulse"></span><span>Offline iOS Profile Builder</span></div>
+        <div class="nav-actions">
+            <a href="index.html" class="btn-nav-action"><i class="fas fa-book-open" style="color:var(--cyan);"></i> Guide</a>
+            <a href="store.html" class="btn-nav-action highlight"><i class="fas fa-store"></i> Store &amp; DNS</a>
+            <a href="signer.html" class="btn-nav-action"><i class="fas fa-signature" style="color:var(--gold);"></i> IPA Signer</a>
+        </div>
+    </div>
+
+    <header>
+        <h1><span class="gold">iOS</span> .mobileconfig Profile Builder</h1>
+        <p>Build custom Apple configuration profiles right in your browser (Anti-Revoke DNS, Web Clip, Wi-Fi, VPN, Root CA, MDM, or Custom XML) with optional PKCS#7 <code>.p12</code> signing and 1-tap Safari installation.</p>
+    </header>
+
+    <div class="container">
+        <!-- PROFILE METADATA -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-id-card"></i> Profile Metadata</div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Display Name</label>
+                    <input type="text" id="pDisplayName" class="input" value="GPL Mods Anti-Revoke DNS" oninput="refreshPreview()">
+                </div>
+                <div class="field">
+                    <label>Identifier</label>
+                    <input type="text" id="pIdentifier" class="input" value="org.gplmods.dns.custom" oninput="refreshPreview()">
+                </div>
+                <div class="field">
+                    <label>Organization</label>
+                    <input type="text" id="pOrganization" class="input" value="GPL Mods Official" oninput="refreshPreview()">
+                </div>
+                <div class="field">
+                    <label>Filename (.mobileconfig)</label>
+                    <input type="text" id="pFilename" class="input" value="gplmods-custom.mobileconfig">
+                </div>
+            </div>
+            <div class="field">
+                <label>Description</label>
+                <input type="text" id="pDescription" class="input" value="Anti-Revoke Encrypted DNS & iOS Configuration Profile built with GPL Mods Profile Builder." oninput="refreshPreview()">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+                <label>Consent Text (Optional prompt shown before install)</label>
+                <input type="text" id="pConsent" class="input" placeholder="Leave blank for none" oninput="refreshPreview()">
+            </div>
+        </section>
+
+        <!-- PAYLOAD 1: ANTI-REVOKE DNS -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-shield-halved"></i> Anti-Revoke DNS Settings (<code>com.apple.dnsSettings.managed</code>)</div>
+                <label class="gpl-switch"><input type="checkbox" id="enableDns" checked onchange="toggleBody('dnsBody', this.checked); refreshPreview();"><span>Include DNS Payload</span></label>
+            </div>
+            <div id="dnsBody" class="payload-body">
+                <div class="preset-row">
+                    <button type="button" class="preset-btn active" onclick="applyDnsPreset('blackhole', this)">Local OCSP Blackhole (Recommended)</button>
+                    <button type="button" class="preset-btn" onclick="applyDnsPreset('skibidi', this)">Cloudflare Gateway (Skibidi)</button>
+                    <button type="button" class="preset-btn" onclick="applyDnsPreset('adguard', this)">AdGuard DoH (Full)</button>
+                    <button type="button" class="preset-btn" onclick="applyDnsPreset('cloudflare', this)">Cloudflare 1.1.1.1 DoH</button>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>DNS Protocol</label>
+                        <select id="dnsProtocol" class="input" onchange="refreshPreview()">
+                            <option value="HTTPS" selected>HTTPS (DNS-over-HTTPS)</option>
+                            <option value="TLS">TLS (DNS-over-TLS)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Server URL (DoH)</label>
+                        <input type="text" id="dnsServerUrl" class="input" value="https://127.0.0.1/dns-query" oninput="refreshPreview()">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Bootstrap Server IPs (comma-separated)</label>
+                        <input type="text" id="dnsServerAddrs" class="input" value="127.0.0.1, ::1" oninput="refreshPreview()">
+                    </div>
+                    <div class="field">
+                        <label>Allow Failover</label>
+                        <select id="dnsAllowFailover" class="input" onchange="refreshPreview()">
+                            <option value="false" selected>false (Strict Anti-Revoke)</option>
+                            <option value="true">true</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                    <label>Supplemental Match Domains (one per line — leave empty to route ALL DNS through ServerURL)</label>
+                    <textarea id="dnsDomains" oninput="refreshPreview()">ocsp.apple.com
+ocsp2.apple.com
+ocsp2-lb.apple.com
+ocsp2-lb.apple.com.akadns.net
+ocsp2.g.aaplimg.com
+ocsp-lb.apple.com.akadns.net
+ocsp.apple.com.edgekey.net
+ocsp2.apple.com.edgekey.net
+ocsp2.apple.com.edgesuite.net
+ocsp-a.g.aaplimg.com
+ocsp3.apple.com
+ocsp4.apple.com
+valid.apple.com
+valid.apple.com.akadns.net
+valid.apple.com.edgekey.net
+valid-apple.g.aaplimg.com
+crl.apple.com
+crl2.apple.com
+crl3.apple.com
+crl.apple.com.akadns.net
+crl.apple.com.edgekey.net
+crl.g.aaplimg.com
+certs.apple.com
+certs.apple.com.edgekey.net
+certs.g.aaplimg.com
+appattest.apple.com
+ppq.apple.com
+ppq-ext.v.aaplimg.com
+vpp.itunes.apple.com
+axm-app.apple.com
+comm-cohort.ess.apple.com
+comm-main.ess.apple.com
+guzzoni-apple-com.v.aaplimg.com
+crl.digicert.com
+crl3.digicert.com
+crl4.digicert.com
+ocsp.digicert.com
+ocsp.digicert.cn
+crl.entrust.net</textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAYLOAD 2: WEB CLIP -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-bookmark"></i> Web Clip Shortcut</div>
+                <label class="gpl-switch"><input type="checkbox" id="enableWebclip" onchange="toggleBody('webclipBody', this.checked); refreshPreview();"><span>Include Web Clip</span></label>
+            </div>
+            <div id="webclipBody" class="payload-body hidden">
+                <div class="form-grid">
+                    <div class="field"><label>Label</label><input type="text" id="wcLabel" class="input" value="GPL Mods Store" oninput="refreshPreview()"></div>
+                    <div class="field"><label>URL</label><input type="url" id="wcUrl" class="input" value="https://gplmods.freeddns.org/store.html" oninput="refreshPreview()"></div>
+                </div>
+                <div class="form-grid">
+                    <label class="gpl-switch"><input type="checkbox" id="wcRemovable" checked onchange="refreshPreview()"><span>Removable</span></label>
+                    <label class="gpl-switch"><input type="checkbox" id="wcFullscreen" checked onchange="refreshPreview()"><span>Full Screen App</span></label>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAYLOAD 3: WI-FI -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-wifi"></i> Wi-Fi Network</div>
+                <label class="gpl-switch"><input type="checkbox" id="enableWifi" onchange="toggleBody('wifiBody', this.checked); refreshPreview();"><span>Include Wi-Fi</span></label>
+            </div>
+            <div id="wifiBody" class="payload-body hidden">
+                <div class="form-grid">
+                    <div class="field"><label>SSID</label><input type="text" id="wifiSsid" class="input" oninput="refreshPreview()"></div>
+                    <div class="field"><label>Encryption</label><select id="wifiEnc" class="input" onchange="refreshPreview()"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="None">None</option></select></div>
+                    <div class="field"><label>Password</label><input type="password" id="wifiPass" class="input" oninput="refreshPreview()"></div>
+                    <div class="field" style="display:flex; gap:16px; align-items:center; padding-top:20px;">
+                        <label class="gpl-switch"><input type="checkbox" id="wifiAutoJoin" checked onchange="refreshPreview()"><span>Auto Join</span></label>
+                        <label class="gpl-switch"><input type="checkbox" id="wifiHidden" onchange="refreshPreview()"><span>Hidden</span></label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAYLOAD 4: ROOT CA & CUSTOM XML -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-code"></i> Root CA / Custom Payload XML</div>
+                <label class="gpl-switch"><input type="checkbox" id="enableCustom" onchange="toggleBody('customBody', this.checked); refreshPreview();"><span>Include Custom / Root CA</span></label>
+            </div>
+            <div id="customBody" class="payload-body hidden">
+                <div class="form-grid">
+                    <div class="field"><label>Root CA PEM (Optional)</label><textarea id="rootCaPem" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----" oninput="refreshPreview()"></textarea></div>
+                    <div class="field"><label>Custom Payload &lt;dict&gt; XML (Optional)</label><textarea id="customXml" placeholder="<dict><key>PayloadType</key><string>com.apple.custom</string>...</dict>" oninput="refreshPreview()"></textarea></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OPTIONAL PKCS#7 SIGNING -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-certificate"></i> Optional Profile Signing (.p12 PKCS#7 in Browser)</div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Signing Certificate (.p12 — optional)</label>
+                    <div class="gpl-file-picker">
+                        <input type="file" id="signP12" accept=".p12,.pfx">
+                        <div class="gpl-file-icon"><i class="fas fa-key"></i></div>
+                        <div class="gpl-file-text">
+                            <strong>Choose .p12 Signing Cert</strong>
+                            <small>Optional PKCS#7 profile signature</small>
+                        </div>
+                        <span class="gpl-file-badge">Optional</span>
+                    </div>
+                </div>
+                <div class="field"><label>.p12 Password</label><input type="password" id="signPass" class="input" placeholder="Leave blank if none"></div>
+            </div>
+        </section>
+
+        <!-- BUILD & INSTALL -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-rocket"></i> Generate &amp; Install Profile</div>
+            </div>
+            <div class="actions-bar">
+                <button type="button" class="btn-primary" onclick="installInSafari()"><i class="fas fa-mobile-screen"></i> Install Directly (iOS Safari)</button>
+                <button type="button" class="btn-secondary" onclick="downloadProfile()"><i class="fas fa-download"></i> Download .mobileconfig</button>
+                <button type="button" class="btn-secondary" onclick="copyXml()"><i class="fas fa-copy"></i> Copy XML</button>
+            </div>
+            <div class="status-msg" id="buildStatus"></div>
+            <pre class="xml-out" id="xmlPreview"></pre>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/node-forge@1.3.1/dist/forge.min.js"></script>
+    <script>
+        const BLACKHOLE_DOMAINS = [
+            'ocsp.apple.com', 'ocsp2.apple.com', 'ocsp2-lb.apple.com', 'ocsp2-lb.apple.com.akadns.net',
+            'ocsp2.g.aaplimg.com', 'ocsp-lb.apple.com.akadns.net', 'ocsp.apple.com.edgekey.net',
+            'ocsp2.apple.com.edgekey.net', 'ocsp2.apple.com.edgesuite.net', 'ocsp-a.g.aaplimg.com',
+            'ocsp3.apple.com', 'ocsp4.apple.com', 'valid.apple.com', 'valid.apple.com.akadns.net',
+            'valid.apple.com.edgekey.net', 'valid-apple.g.aaplimg.com', 'crl.apple.com', 'crl2.apple.com',
+            'crl3.apple.com', 'crl.apple.com.akadns.net', 'crl.apple.com.edgekey.net', 'crl.g.aaplimg.com',
+            'certs.apple.com', 'certs.apple.com.edgekey.net', 'certs.g.aaplimg.com', 'appattest.apple.com',
+            'ppq.apple.com', 'ppq-ext.v.aaplimg.com', 'vpp.itunes.apple.com', 'axm-app.apple.com',
+            'comm-cohort.ess.apple.com', 'comm-main.ess.apple.com', 'guzzoni-apple-com.v.aaplimg.com',
+            'crl.digicert.com', 'crl3.digicert.com', 'crl4.digicert.com', 'ocsp.digicert.com',
+            'ocsp.digicert.cn', 'crl.entrust.net'
+        ];
+
+        function newUuid() {
+            if (crypto.randomUUID) return crypto.randomUUID().toUpperCase();
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                const r = (Math.random() * 16) | 0;
+                return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16).toUpperCase();
+            });
+        }
+
+        function toggleBody(id, show) {
+            document.getElementById(id).classList.toggle('hidden', !show);
+        }
+
+        function applyDnsPreset(kind, btn) {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const urlEl = document.getElementById('dnsServerUrl');
+            const addrsEl = document.getElementById('dnsServerAddrs');
+            const failEl = document.getElementById('dnsAllowFailover');
+            const domEl = document.getElementById('dnsDomains');
+
+            if (kind === 'blackhole') {
+                urlEl.value = 'https://127.0.0.1/dns-query';
+                addrsEl.value = '127.0.0.1, ::1';
+                failEl.value = 'false';
+                domEl.value = BLACKHOLE_DOMAINS.join('\n');
+            } else if (kind === 'skibidi') {
+                urlEl.value = 'https://vevrl9air2.cloudflare-gateway.com/dns-query';
+                addrsEl.value = '172.64.36.1, 172.64.36.2';
+                failEl.value = 'false';
+                domEl.value = BLACKHOLE_DOMAINS.slice(0, 14).join('\n');
+            } else if (kind === 'adguard') {
+                urlEl.value = 'https://dns.adguard-dns.com/dns-query';
+                addrsEl.value = '94.140.14.14, 94.140.15.15';
+                failEl.value = 'true';
+                domEl.value = '';
+            } else if (kind === 'cloudflare') {
+                urlEl.value = 'https://cloudflare-dns.com/dns-query';
+                addrsEl.value = '1.1.1.1, 1.0.0.1';
+                failEl.value = 'true';
+                domEl.value = '';
+            }
+            refreshPreview();
+        }
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function buildProfileXml() {
+            const name = document.getElementById('pDisplayName').value.trim() || 'GPL Mods Profile';
+            const id = document.getElementById('pIdentifier').value.trim() || 'org.gplmods.profile';
+            const org = document.getElementById('pOrganization').value.trim();
+            const desc = document.getElementById('pDescription').value.trim();
+            const consent = document.getElementById('pConsent').value.trim();
+            const payloads = [];
+
+            if (document.getElementById('enableDns').checked) {
+                const proto = document.getElementById('dnsProtocol').value;
+                const sUrl = document.getElementById('dnsServerUrl').value.trim();
+                const addrs = document.getElementById('dnsServerAddrs').value.split(',').map(x => x.trim()).filter(Boolean);
+                const domains = document.getElementById('dnsDomains').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+                const allowFail = document.getElementById('dnsAllowFailover').value === 'true';
+
+                payloads.push(`        <dict>
+            <key>DNSSettings</key>
+            <dict>
+                <key>AllowFailover</key>
+                <${allowFail}/>
+                <key>DNSProtocol</key>
+                <string>${esc(proto)}</string>${addrs.length ? `
+                <key>ServerAddresses</key>
+                <array>
+${addrs.map(a => `                    <string>${esc(a)}</string>`).join('\n')}
+                </array>` : ''}${proto === 'HTTPS' && sUrl ? `
+                <key>ServerURL</key>
+                <string>${esc(sUrl)}</string>` : ''}${proto === 'TLS' && sUrl ? `
+                <key>ServerName</key>
+                <string>${esc(sUrl.replace(/^https?:\/\//, '').split('/')[0])}</string>` : ''}${domains.length ? `
+                <key>SupplementalMatchDomains</key>
+                <array>
+${domains.map(d => `                    <string>${esc(d)}</string>`).join('\n')}
+                </array>` : ''}
+            </dict>
+            <key>OnDemandRules</key>
+            <array>
+                <dict>
+                    <key>Action</key>
+                    <string>Connect</string>
+                </dict>
+            </array>
+            <key>PayloadDisplayName</key>
+            <string>${esc(name)}</string>
+            <key>PayloadIdentifier</key>
+            <string>${esc(id)}.dns</string>
+            <key>PayloadOrganization</key>
+            <string>${esc(org || 'GPL Mods')}</string>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadUUID</key>
+            <string>${newUuid()}</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+        </dict>`);
+            }
+
+            if (document.getElementById('enableWebclip').checked) {
+                const lbl = document.getElementById('wcLabel').value.trim() || 'Web Clip';
+                const url = document.getElementById('wcUrl').value.trim();
+                const rem = document.getElementById('wcRemovable').checked;
+                const fs = document.getElementById('wcFullscreen').checked;
+                if (url) {
+                    payloads.push(`        <dict>
+            <key>FullScreen</key>
+            <${fs}/>
+            <key>IsRemovable</key>
+            <${rem}/>
+            <key>Label</key>
+            <string>${esc(lbl)}</string>
+            <key>PayloadDisplayName</key>
+            <string>${esc(lbl)}</string>
+            <key>PayloadIdentifier</key>
+            <string>${esc(id)}.webclip</string>
+            <key>PayloadType</key>
+            <string>com.apple.webClip.managed</string>
+            <key>PayloadUUID</key>
+            <string>${newUuid()}</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>URL</key>
+            <string>${esc(url)}</string>
+        </dict>`);
+                }
+            }
+
+            if (document.getElementById('enableWifi').checked) {
+                const ssid = document.getElementById('wifiSsid').value.trim();
+                const enc = document.getElementById('wifiEnc').value;
+                const pass = document.getElementById('wifiPass').value;
+                const autoJ = document.getElementById('wifiAutoJoin').checked;
+                const hid = document.getElementById('wifiHidden').checked;
+                if (ssid) {
+                    payloads.push(`        <dict>
+            <key>AutoJoin</key>
+            <${autoJ}/>
+            <key>EncryptionType</key>
+            <string>${esc(enc)}</string>
+            <key>HIDDEN_NETWORK</key>
+            <${hid}/>${enc !== 'None' && pass ? `
+            <key>Password</key>
+            <string>${esc(pass)}</string>` : ''}
+            <key>PayloadDisplayName</key>
+            <string>Wi-Fi (${esc(ssid)})</string>
+            <key>PayloadIdentifier</key>
+            <string>${esc(id)}.wifi</string>
+            <key>PayloadType</key>
+            <string>com.apple.wifi.managed</string>
+            <key>PayloadUUID</key>
+            <string>${newUuid()}</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>SSID_STR</key>
+            <string>${esc(ssid)}</string>
+        </dict>`);
+                }
+            }
+
+            if (document.getElementById('enableCustom').checked) {
+                const pem = document.getElementById('rootCaPem').value.trim();
+                if (pem.includes('BEGIN CERTIFICATE')) {
+                    const b64 = pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+                    payloads.push(`        <dict>
+            <key>PayloadCertificateFileName</key>
+            <string>rootca.cer</string>
+            <key>PayloadContent</key>
+            <data>${b64}</data>
+            <key>PayloadDisplayName</key>
+            <string>Root CA Certificate</string>
+            <key>PayloadIdentifier</key>
+            <string>${esc(id)}.rootca</string>
+            <key>PayloadType</key>
+            <string>com.apple.security.root</string>
+            <key>PayloadUUID</key>
+            <string>${newUuid()}</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+        </dict>`);
+                }
+                const cxml = document.getElementById('customXml').value.trim();
+                if (cxml.startsWith('<dict')) payloads.push('        ' + cxml);
+            }
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>${consent ? `
+    <key>ConsentText</key>
+    <dict>
+        <key>default</key>
+        <string>${esc(consent)}</string>
+    </dict>` : ''}
+    <key>PayloadContent</key>
+    <array>
+${payloads.join('\n')}
+    </array>${desc ? `
+    <key>PayloadDescription</key>
+    <string>${esc(desc)}</string>` : ''}
+    <key>PayloadDisplayName</key>
+    <string>${esc(name)}</string>
+    <key>PayloadIdentifier</key>
+    <string>${esc(id)}</string>${org ? `
+    <key>PayloadOrganization</key>
+    <string>${esc(org)}</string>` : ''}
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>${newUuid()}</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>`;
+        }
+
+        function refreshPreview() {
+            document.getElementById('xmlPreview').textContent = buildProfileXml();
+        }
+
+        async function getFinalProfileBytes() {
+            const xml = buildProfileXml();
+            const p12File = document.getElementById('signP12').files[0];
+            if (!p12File) {
+                return { bytes: new TextEncoder().encode(xml), signed: false };
+            }
+            if (typeof forge === 'undefined') {
+                throw new Error('node-forge library did not load.');
+            }
+            const buf = await p12File.arrayBuffer();
+            const pass = document.getElementById('signPass').value || '';
+            const derStr = Array.from(new Uint8Array(buf), b => String.fromCharCode(b)).join('');
+            const p12Asn1 = forge.asn1.fromDer(derStr);
+            const p12 = forge.pkcs12.pkcs12FromAsn1(p12Asn1, false, pass);
+            const keyBags = p12.getBags({ bagType: forge.pki.oids.pkcs8ShroudedKeyBag })[forge.pki.oids.pkcs8ShroudedKeyBag]
+                || p12.getBags({ bagType: forge.pki.oids.keyBag })[forge.pki.oids.keyBag];
+            const certBags = p12.getBags({ bagType: forge.pki.oids.certBag })[forge.pki.oids.certBag];
+            if (!keyBags?.length || !certBags?.length) throw new Error('No key or certificate found in .p12');
+
+            const p7 = forge.pkcs7.createSignedData();
+            p7.content = forge.util.createBuffer(xml, 'utf8');
+            certBags.forEach(b => p7.addCertificate(b.cert));
+            p7.addSigner({
+                key: keyBags[0].key,
+                certificate: certBags[0].cert,
+                digestAlgorithm: forge.pki.oids.sha256,
+                authenticatedAttributes: [
+                    { type: forge.pki.oids.contentType, value: forge.pki.oids.data },
+                    { type: forge.pki.oids.messageDigest },
+                    { type: forge.pki.oids.signingTime, value: new Date() }
+                ]
+            });
+            p7.sign();
+            const derOut = forge.asn1.toDer(p7.toAsn1()).getBytes();
+            const out = new Uint8Array(derOut.length);
+            for (let i = 0; i < derOut.length; i++) out[i] = derOut.charCodeAt(i);
+            return { bytes: out, signed: true };
+        }
+
+        function bytesToBase64(u8) {
+            let bin = '';
+            for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+            return btoa(bin);
+        }
+
+        async function installInSafari() {
+            const st = document.getElementById('buildStatus');
+            try {
+                const { bytes, signed } = await getFinalProfileBytes();
+                const b64 = bytesToBase64(bytes);
+                st.className = 'status-msg ok';
+                st.textContent = `Launching iOS profile installer (${signed ? 'PKCS#7 Signed' : 'XML Profile'})...`;
+                window.location.href = 'data:application/x-apple-aspen-config;base64,' + b64;
+            } catch (err) {
+                st.className = 'status-msg err';
+                st.textContent = 'Profile build error: ' + err.message;
+            }
+        }
+
+        async function downloadProfile() {
+            const st = document.getElementById('buildStatus');
+            try {
+                const { bytes, signed } = await getFinalProfileBytes();
+                const blob = new Blob([bytes], { type: 'application/x-apple-aspen-config' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                let fn = document.getElementById('pFilename').value.trim() || 'profile.mobileconfig';
+                if (!fn.endsWith('.mobileconfig')) fn += '.mobileconfig';
+                a.download = fn;
+                a.click();
+                st.className = 'status-msg ok';
+                st.textContent = `Downloaded ${fn} (${signed ? 'PKCS#7 Signed' : 'Unsigned XML'}).`;
+            } catch (err) {
+                st.className = 'status-msg err';
+                st.textContent = 'Profile build error: ' + err.message;
+            }
+        }
+
+        function copyXml() {
+            navigator.clipboard.writeText(buildProfileXml());
+            const st = document.getElementById('buildStatus');
+            st.className = 'status-msg ok';
+            st.textContent = 'Copied .mobileconfig XML to clipboard!';
+        }
+
+        refreshPreview();
+    </script>
+    <script src="./assets/app-shell.js"></script>
+</body>
+
+</html>

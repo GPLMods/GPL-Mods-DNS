@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>GPL Mods Web IPA Signer &amp; OTA Toolkit | #GPLMods #iOSSigning</title>
-    <meta name="description" content="GPL Mods Web IPA Signer, Apple OTA manifest.plist generator, and .mobileprovision certificate inspector for iOS.">
+    <title>GPL Mods Browser IPA Signer, Cert Checker &amp; Editor | #GPLMods</title>
+    <meta name="description" content="In-browser WASM zsign IPA signer, iOS certificate checker and editor (.p12 & .mobileprovision), and Apple OTA manifest.plist generator.">
     <meta name="theme-color" content="#FFD700">
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="apple-touch-icon" href="./favicon.png">
@@ -14,10 +14,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/app-shell.css">
     <style>
         :root {
             --black: #0a0a0a;
-            --card-bg: rgba(20, 23, 34, 0.9);
+            --card-bg: rgba(20, 23, 34, 0.92);
             --border-subtle: rgba(255, 255, 255, 0.08);
             --border-card: #252a3d;
             --white: #ffffff;
@@ -26,6 +27,7 @@
             --silver-light: #e0e0e0;
             --green-bright: #4caf50;
             --red: #e53935;
+            --amber: #f39c12;
             --cyan: #00e5ff;
             --glow-gold: rgba(255, 215, 0, 0.45);
             --glow-gold-deep: rgba(255, 215, 0, 0.2);
@@ -47,7 +49,7 @@
         }
         .top-nav-bar {
             width: 100%;
-            max-width: 860px;
+            max-width: 880px;
             padding: 14px 18px;
             display: flex;
             justify-content: space-between;
@@ -85,7 +87,6 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
         }
         .btn-nav-action:hover, .btn-nav-action.highlight {
             color: var(--gold);
@@ -94,8 +95,8 @@
         }
         header {
             width: calc(100% - 28px);
-            max-width: 860px;
-            padding: 28px 22px;
+            max-width: 880px;
+            padding: 26px 22px;
             text-align: center;
             background: linear-gradient(180deg, rgba(22, 26, 40, 0.92) 0%, rgba(14, 16, 26, 0.96) 100%);
             border: 1px solid rgba(255, 215, 0, 0.28);
@@ -103,34 +104,23 @@
             margin: 6px auto 22px;
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
         }
-        header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(1.6rem, 4.5vw, 2.2rem);
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
+        header h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.55rem, 4.5vw, 2.15rem); font-weight: 800; margin-bottom: 8px; }
         .gold { color: var(--gold); text-shadow: 0 0 16px var(--glow-gold); }
-        header p { color: var(--silver); font-size: 0.9rem; max-width: 620px; margin: 0 auto; }
-        .container { width: 100%; max-width: 860px; padding: 0 16px; }
-        .tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
+        header p { color: var(--silver); font-size: 0.88rem; max-width: 660px; margin: 0 auto; }
+        .container { width: 100%; max-width: 880px; padding: 0 16px; }
+        .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
         .tab-btn {
             background: rgba(20, 23, 34, 0.88);
             border: 1px solid var(--border-card);
             color: var(--silver);
             padding: 10px 18px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: all 0.2s ease;
         }
         .tab-btn.active {
             border-color: var(--gold);
@@ -147,13 +137,8 @@
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
         }
         .panel.active { display: block; }
-        .panel h2 {
-            font-family: 'Outfit', sans-serif;
-            color: var(--gold);
-            font-size: 1.25rem;
-            margin-bottom: 6px;
-        }
-        .panel-sub { color: var(--silver); font-size: 0.84rem; margin-bottom: 20px; }
+        .panel h2 { font-family: 'Outfit', sans-serif; color: var(--gold); font-size: 1.22rem; margin-bottom: 6px; }
+        .panel-sub { color: var(--silver); font-size: 0.83rem; margin-bottom: 18px; }
         .dns-callout {
             display: flex;
             align-items: center;
@@ -164,17 +149,17 @@
             border-radius: 14px;
             background: rgba(255, 215, 0, 0.08);
             border: 1px solid rgba(255, 215, 0, 0.35);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
-        .dns-callout span { font-size: 0.83rem; color: var(--silver-light); }
+        .dns-callout span { font-size: 0.82rem; color: var(--silver-light); }
         .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.32);
             padding: 5px;
             border-radius: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .mode-btn {
             border: none;
@@ -183,7 +168,7 @@
             padding: 9px 12px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             cursor: pointer;
         }
         .mode-btn.active {
@@ -194,24 +179,20 @@
         .drop-zone {
             border: 2px dashed rgba(255, 215, 0, 0.35);
             border-radius: 16px;
-            padding: 26px 16px;
+            padding: 22px 16px;
             text-align: center;
             cursor: pointer;
             background: rgba(255, 255, 255, 0.02);
             color: var(--silver-light);
-            font-size: 0.88rem;
-            transition: all 0.2s ease;
-            margin-bottom: 16px;
+            font-size: 0.86rem;
+            margin-bottom: 14px;
         }
-        .drop-zone:hover, .drop-zone.dragover {
-            border-color: var(--gold);
-            background: rgba(255, 215, 0, 0.07);
-        }
+        .drop-zone:hover { border-color: var(--gold); background: rgba(255, 215, 0, 0.06); }
         .ipa-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .ipa-choice {
             display: flex;
@@ -224,7 +205,6 @@
             color: var(--white);
             cursor: pointer;
             text-align: left;
-            transition: all 0.2s ease;
         }
         .ipa-choice.active {
             border-color: var(--gold);
@@ -232,22 +212,24 @@
             box-shadow: 0 0 12px var(--glow-gold-deep);
         }
         .ipa-choice img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
-        .ipa-choice strong { display: block; font-size: 0.85rem; }
+        .ipa-choice strong { display: block; font-size: 0.84rem; }
         .ipa-choice small { color: var(--silver); font-size: 0.72rem; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-        .field { margin-bottom: 14px; }
-        .field label { display: block; font-size: 0.8rem; color: var(--silver-light); margin-bottom: 6px; font-weight: 600; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 0.78rem; color: var(--silver-light); margin-bottom: 5px; font-weight: 600; }
         .input, select, textarea {
             width: 100%;
-            padding: 11px 14px;
+            padding: 10px 12px;
             border-radius: 12px;
-            background: rgba(10, 12, 20, 0.9);
+            background: rgba(10, 12, 20, 0.92);
             border: 1px solid var(--border-card);
             color: var(--white);
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             outline: none;
         }
-        .input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+        .input:focus, select:focus { border-color: var(--gold); }
+        .checks-row { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.82rem; color: var(--silver-light); }
+        .checks-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
         .btn-primary {
             background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
             color: #0a0a0a;
@@ -256,7 +238,7 @@
             border-radius: 22px;
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -270,10 +252,10 @@
             background: rgba(255, 255, 255, 0.06);
             color: var(--white);
             border: 1px solid var(--border-subtle);
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 20px;
             font-weight: 600;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -289,26 +271,35 @@
             overflow: hidden;
             height: 10px;
         }
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, var(--gold), var(--cyan));
-            transition: width 0.25s ease;
-        }
+        .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transition: width 0.25s ease; }
         .status-box {
             margin-top: 14px;
             padding: 12px 14px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border-subtle);
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--silver-light);
             display: none;
         }
         .status-box.ok { border-color: var(--green-bright); color: #a5d6a7; display: block; }
         .status-box.err { border-color: var(--red); color: #ef9a9a; display: block; }
         .status-box.info { border-color: var(--cyan); color: #b2ebf2; display: block; }
+        .status-box.warn { border-color: var(--amber); color: #ffe082; display: block; }
         .result-actions { display: none; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        pre.code-out, pre.log-console {
+            margin-top: 14px;
+            background: #070910;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 12px;
+            color: #c5e1a5;
+            font-size: 0.74rem;
+            overflow-x: auto;
+            max-height: 260px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
         .kv-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -316,24 +307,21 @@
             margin-top: 14px;
         }
         .kv-card {
-            background: rgba(10, 12, 20, 0.75);
+            background: rgba(10, 12, 20, 0.78);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 10px 12px;
         }
-        .kv-card small { display: block; color: var(--silver); font-size: 0.72rem; }
-        .kv-card strong { font-size: 0.86rem; word-break: break-word; }
-        pre.code-out {
-            margin-top: 14px;
-            background: #070910;
+        .kv-card small { display: block; color: var(--silver); font-size: 0.71rem; }
+        .kv-card strong { font-size: 0.84rem; word-break: break-word; }
+        .editor-box {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-card);
-            border-radius: 12px;
-            padding: 14px;
-            color: #c5e1a5;
-            font-size: 0.76rem;
-            overflow-x: auto;
-            max-height: 280px;
         }
+        .editor-box h3 { font-family: 'Outfit', sans-serif; font-size: 1rem; color: var(--cyan); margin-bottom: 10px; }
         footer {
             margin-top: auto;
             padding: 26px 20px 0;
@@ -342,9 +330,7 @@
             text-align: center;
         }
         footer a { color: var(--gold); text-decoration: none; }
-        @media (max-width: 640px) {
-            .form-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 
@@ -352,34 +338,35 @@
     <div class="top-nav-bar">
         <div class="telemetry-chip">
             <span class="status-dot-pulse"></span>
-            <span>GPL Mods Signing Engine</span>
+            <span>Browser WASM zsign + Cert Tools</span>
         </div>
         <div class="nav-actions">
-            <a href="index.html" class="btn-nav-action"><i class="fas fa-book-open" style="color: var(--cyan);"></i> Guide &amp; FAQ</a>
-            <a href="store.html" class="btn-nav-action highlight"><i class="fas fa-store"></i> DNS &amp; Store Archive</a>
+            <a href="index.html" class="btn-nav-action"><i class="fas fa-book-open" style="color: var(--cyan);"></i> Guide</a>
+            <a href="store.html" class="btn-nav-action highlight"><i class="fas fa-store"></i> Store &amp; DNS</a>
+            <a href="profile-builder.html" class="btn-nav-action"><i class="fas fa-sliders" style="color: var(--gold);"></i> Profile Builder</a>
         </div>
     </div>
 
     <header>
-        <h1><span class="gold">GPL Mods</span> IPA Signer &amp; OTA Toolkit</h1>
-        <p>Sign unsigned iOS IPAs with enterprise certificates, generate Apple OTA <code>manifest.plist</code> installers, and inspect <code>.mobileprovision</code> or cert <code>.zip</code> files directly in your browser.</p>
+        <h1><span class="gold">GPL Mods</span> Browser IPA Signer &amp; Cert Suite</h1>
+        <p>Sign iOS IPAs directly inside your browser using WebAssembly <code>zsign</code> (no server upload required), verify &amp; edit <code>.p12</code> + <code>.mobileprovision</code> certificates, and generate OTA <code>manifest.plist</code> files.</p>
     </header>
 
     <div class="container">
         <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('signer', this)"><i class="fas fa-signature"></i> Web IPA Signer</button>
-            <button class="tab-btn" onclick="switchTab('manifest', this)"><i class="fas fa-code"></i> OTA Manifest Generator</button>
-            <button class="tab-btn" onclick="switchTab('inspector', this)"><i class="fas fa-magnifying-glass"></i> Cert &amp; Provision Inspector</button>
+            <button type="button" class="tab-btn active" id="tabBtnSigner" onclick="switchTab('signer', this)"><i class="fas fa-signature"></i> Browser IPA Signer (WASM)</button>
+            <button type="button" class="tab-btn" id="tabBtnChecker" onclick="switchTab('checker', this)"><i class="fas fa-shield-check"></i> Cert Checker &amp; Editor</button>
+            <button type="button" class="tab-btn" id="tabBtnManifest" onclick="switchTab('manifest', this)"><i class="fas fa-code"></i> OTA Manifest Generator</button>
         </div>
 
-        <!-- TAB 1: WEB IPA SIGNER -->
+        <!-- TAB 1: ACTIVE BROWSER WASM IPA SIGNER -->
         <section class="panel active" id="panel-signer">
-            <h2><i class="fas fa-signature"></i> Enterprise Web IPA Signer</h2>
-            <p class="panel-sub">Select an unsigned signing tool IPA or upload your own <code>.ipa</code>, pick an archive certificate or upload your own <code>.p12</code> + <code>.mobileprovision</code>, and sign via the GPL Mods <code>zsign</code> backend.</p>
+            <h2><i class="fas fa-signature"></i> In-Browser WASM IPA Signer (<code>zsign</code>)</h2>
+            <p class="panel-sub">Powered by <code>zsign-mobile.wasm</code> running locally in a Web Worker. Your IPAs, <code>.p12</code> keys, and passwords never leave your device.</p>
 
             <div class="dns-callout">
-                <span><i class="fas fa-shield-halved" style="color:var(--gold);"></i> <strong>Recommended:</strong> Install an Anti-Revoke DNS profile before installing signed apps.</span>
-                <a href="./profiles/gplmods-antirevoke.mobileconfig" class="btn-secondary"><i class="fas fa-download"></i> Install Anti-Revoke DNS</a>
+                <span><i class="fas fa-shield-halved" style="color:var(--gold);"></i> Need an Anti-Revoke DNS profile first? Build or install a working profile in 1 tap.</span>
+                <a href="profile-builder.html" class="btn-secondary"><i class="fas fa-sliders"></i> Open Profile Builder</a>
             </div>
 
             <form id="signerForm">
@@ -393,9 +380,9 @@
                 </div>
 
                 <div id="ipaUploadPanel" style="display:none;">
-                    <div class="drop-zone" id="ipaDropZone" onclick="document.getElementById('ipaFileInput').click()">
+                    <div class="drop-zone" onclick="document.getElementById('ipaFileInput').click()">
                         <i class="fas fa-cloud-arrow-up" style="font-size:1.5rem; color:var(--gold); display:block; margin-bottom:6px;"></i>
-                        <span id="ipaDropLabel">Click or drop an unsigned .ipa file here</span>
+                        <span id="ipaDropLabel">Click to choose an unsigned .ipa file</span>
                     </div>
                     <input type="file" id="ipaFileInput" accept=".ipa" style="display:none;">
                 </div>
@@ -406,19 +393,35 @@
                 </div>
 
                 <div id="certServerPanel" class="field">
-                    <label for="serverCertSelect">Select Certificate Package</label>
+                    <label for="serverCertSelect">Select Certificate Package (extracted automatically in browser)</label>
                     <select id="serverCertSelect" class="input"></select>
                 </div>
 
                 <div id="certCustomPanel" style="display:none;">
                     <div class="form-grid">
                         <div class="field">
-                            <label for="p12Input">Certificate (.p12)</label>
-                            <input type="file" id="p12Input" accept=".p12,.pfx" class="input">
+                            <label>Certificate (.p12)</label>
+                            <div class="gpl-file-picker">
+                                <input type="file" id="p12Input" accept=".p12,.pfx">
+                                <div class="gpl-file-icon"><i class="fas fa-key"></i></div>
+                                <div class="gpl-file-text">
+                                    <strong>Choose .p12 Certificate</strong>
+                                    <small>PKCS#12 private key &amp; cert</small>
+                                </div>
+                                <span class="gpl-file-badge">Browse</span>
+                            </div>
                         </div>
                         <div class="field">
-                            <label for="mpInput">Provisioning Profile (.mobileprovision)</label>
-                            <input type="file" id="mpInput" accept=".mobileprovision" class="input">
+                            <label>Provisioning Profile (.mobileprovision)</label>
+                            <div class="gpl-file-picker">
+                                <input type="file" id="mpInput" accept=".mobileprovision">
+                                <div class="gpl-file-icon"><i class="fas fa-file-shield"></i></div>
+                                <div class="gpl-file-text">
+                                    <strong>Choose .mobileprovision</strong>
+                                    <small>Apple provisioning profile</small>
+                                </div>
+                                <span class="gpl-file-badge">Browse</span>
+                            </div>
                         </div>
                     </div>
                     <div class="field">
@@ -429,22 +432,39 @@
 
                 <div class="form-grid">
                     <div class="field">
-                        <label for="customAppName">Custom App Name (Optional)</label>
+                        <label for="customAppName">Custom App Name (-n, Optional)</label>
                         <input type="text" id="customAppName" class="input" placeholder="Leave blank to keep original">
                     </div>
                     <div class="field">
-                        <label for="customBundleId">Custom Bundle ID (Optional)</label>
+                        <label for="customBundleId">Custom Bundle ID (-b, Optional)</label>
                         <input type="text" id="customBundleId" class="input" placeholder="e.g. com.gplmods.esign">
+                    </div>
+                    <div class="field">
+                        <label for="customVersion">Custom Version (-r, Optional)</label>
+                        <input type="text" id="customVersion" class="input" placeholder="e.g. 2.0">
+                    </div>
+                    <div class="field">
+                        <label>Inject Tweak .dylib (-l, Optional)</label>
+                        <div class="gpl-file-picker">
+                            <input type="file" id="dylibInput" accept=".dylib">
+                            <div class="gpl-file-icon"><i class="fas fa-puzzle-piece"></i></div>
+                            <div class="gpl-file-text">
+                                <strong>Choose .dylib Tweak</strong>
+                                <small>Optional dynamic library</small>
+                            </div>
+                            <span class="gpl-file-badge">Optional</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="field">
-                    <label for="signerApiEndpoint">Signer Backend URL (Node.js + zsign API)</label>
-                    <input type="url" id="signerApiEndpoint" class="input" value="https://gplmods.webredirect.org/api/signer/sign">
+                <div class="checks-row">
+                    <label class="gpl-switch"><input type="checkbox" id="optRemoveUiDevices" checked><span>Remove UISupportedDevices (-U)</span></label>
+                    <label class="gpl-switch"><input type="checkbox" id="optEnableDocs"><span>Enable File Sharing (-S)</span></label>
+                    <label class="gpl-switch"><input type="checkbox" id="optWeakDylib"><span>Weak Dylib Inject (-w)</span></label>
                 </div>
 
                 <button type="submit" class="btn-primary" id="signSubmitBtn">
-                    <i class="fas fa-bolt"></i> Sign &amp; Generate OTA Install
+                    <i class="fas fa-bolt"></i> Sign IPA in Browser
                 </button>
 
                 <div class="progress-wrap" id="signProgressWrap">
@@ -452,16 +472,108 @@
                 </div>
                 <div class="status-box" id="signStatusBox"></div>
                 <div class="result-actions" id="signResultActions">
-                    <a href="#" id="otaInstallBtn" class="btn-primary"><i class="fas fa-mobile-screen"></i> Install via OTA</a>
-                    <a href="#" id="signedIpaDownloadBtn" class="btn-secondary" download><i class="fas fa-download"></i> Download Signed .ipa</a>
+                    <a href="#" id="signedIpaDownloadBtn" class="btn-primary" download><i class="fas fa-download"></i> Download Signed .ipa</a>
                 </div>
+                <pre class="log-console" id="signLogsBox" style="display:none;"></pre>
             </form>
         </section>
 
-        <!-- TAB 2: CLIENT-SIDE OTA MANIFEST GENERATOR -->
+        <!-- TAB 2: iOS CERT CHECKER & EDITOR -->
+        <section class="panel" id="panel-checker">
+            <h2><i class="fas fa-certificate"></i> iOS Certificate Checker &amp; Editor</h2>
+            <p class="panel-sub">Verify <code>.p12</code> passwords, inspect X.509 issuer/expiry/serial, match against <code>.mobileprovision</code> <code>DeveloperCertificates</code>, check OCSP status, change <code>.p12</code> password, or re-package clean cert <code>.zip</code>s.</p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Upload Cert Package (.zip) OR individual files</label>
+                    <div class="gpl-file-picker">
+                        <input type="file" id="chkZipInput" accept=".zip" onchange="loadCheckerZip(this.files[0])">
+                        <div class="gpl-file-icon"><i class="fas fa-file-zipper"></i></div>
+                        <div class="gpl-file-text">
+                            <strong>Choose Cert Package .zip</strong>
+                            <small>Extracts .p12, .mobileprovision &amp; password</small>
+                        </div>
+                        <span class="gpl-file-badge">Browse</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Or Load from Archive Catalog</label>
+                    <div style="display:flex; gap:8px;">
+                        <select id="chkArchiveSelect" class="input"></select>
+                        <button type="button" class="btn-secondary" onclick="loadArchiveCertIntoChecker()"><i class="fas fa-bolt"></i> Load</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Certificate (.p12)</label>
+                    <div class="gpl-file-picker">
+                        <input type="file" id="chkP12Input" accept=".p12,.pfx">
+                        <div class="gpl-file-icon"><i class="fas fa-key"></i></div>
+                        <div class="gpl-file-text">
+                            <strong>Choose .p12 File</strong>
+                            <small>PKCS#12 certificate</small>
+                        </div>
+                        <span class="gpl-file-badge">Browse</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Provisioning Profile (.mobileprovision)</label>
+                    <div class="gpl-file-picker">
+                        <input type="file" id="chkMpInput" accept=".mobileprovision">
+                        <div class="gpl-file-icon"><i class="fas fa-file-shield"></i></div>
+                        <div class="gpl-file-text">
+                            <strong>Choose .mobileprovision</strong>
+                            <small>Provisioning profile</small>
+                        </div>
+                        <span class="gpl-file-badge">Browse</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>.p12 Password</label>
+                    <input type="password" id="chkPassInput" class="input" placeholder="Enter password (leave blank if empty)">
+                </div>
+                <div class="field">
+                    <label>Optional OCSP Backend URL (for Apple OCSP check)</label>
+                    <input type="url" id="ocspEndpointInput" class="input" value="https://gplmods.webredirect.org/api/signer/check-ocsp">
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" onclick="runCertChecker()"><i class="fas fa-magnifying-glass"></i> Check Certificate &amp; Profile</button>
+                <button type="button" class="btn-secondary" onclick="runOnlineOcspCheck()"><i class="fas fa-globe"></i> Query Apple OCSP (via Backend)</button>
+            </div>
+
+            <div class="status-box" id="chkStatusBox"></div>
+            <div class="kv-grid" id="chkResultsGrid"></div>
+
+            <!-- CERT EDITOR -->
+            <div class="editor-box" id="certEditorBox" style="display:none;">
+                <h3><i class="fas fa-pen-to-square"></i> Certificate Editor &amp; Exporter</h3>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>New .p12 Password (leave blank for empty password)</label>
+                        <input type="password" id="editNewPassInput" class="input" placeholder="New password for re-exported .p12">
+                    </div>
+                    <div class="field">
+                        <label>Output Name Prefix</label>
+                        <input type="text" id="editOutPrefix" class="input" value="edited-cert">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-primary" onclick="exportRepackedP12()"><i class="fas fa-key"></i> Export .p12 with New Password</button>
+                    <button type="button" class="btn-secondary" onclick="exportCertZip()"><i class="fas fa-file-zipper"></i> Export Clean Cert .zip</button>
+                    <button type="button" class="btn-secondary" onclick="exportLeafPem()"><i class="fas fa-file-code"></i> Export Leaf .pem</button>
+                </div>
+                <div class="status-box" id="editorStatusBox"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: CLIENT-SIDE OTA MANIFEST GENERATOR -->
         <section class="panel" id="panel-manifest">
             <h2><i class="fas fa-code"></i> Apple OTA <code>manifest.plist</code> Generator</h2>
-            <p class="panel-sub">Works 100% locally in your browser. Host the generated <code>.plist</code> over HTTPS and use the generated <code>itms-services://</code> link for 1-tap iOS installation.</p>
+            <p class="panel-sub">Host the generated <code>.plist</code> and your signed <code>.ipa</code> over HTTPS to create a 1-tap <code>itms-services://</code> iOS installer link.</p>
 
             <div class="form-grid">
                 <div class="field">
@@ -485,54 +597,40 @@
                     <input type="url" id="mIconUrl" class="input" value="https://gplmods.freeddns.org/icons/esign.png" oninput="renderManifest()">
                 </div>
                 <div class="field">
-                    <label for="mHostedPlistUrl">Your Hosted .plist HTTPS URL (for itms-services link)</label>
+                    <label for="mHostedPlistUrl">Your Hosted .plist HTTPS URL</label>
                     <input type="url" id="mHostedPlistUrl" class="input" value="https://gplmods.freeddns.org/ota/esign.plist" oninput="renderManifest()">
                 </div>
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
                 <button type="button" class="btn-primary" onclick="downloadPlist()"><i class="fas fa-download"></i> Download manifest.plist</button>
-                <button type="button" class="btn-secondary" onclick="copyManifestXml()"><i class="fas fa-copy"></i> Copy Plist XML</button>
+                <button type="button" class="btn-secondary" onclick="navigator.clipboard.writeText(buildPlistXml())"><i class="fas fa-copy"></i> Copy Plist XML</button>
                 <button type="button" class="btn-secondary" onclick="copyItmsLink()"><i class="fas fa-link"></i> Copy itms-services:// Link</button>
             </div>
 
             <div class="status-box info" id="itmsPreviewBox" style="display:block; word-break:break-all;"></div>
             <pre class="code-out" id="manifestXmlOut"></pre>
         </section>
-
-        <!-- TAB 3: CLIENT-SIDE CERT & PROVISION INSPECTOR -->
-        <section class="panel" id="panel-inspector">
-            <h2><i class="fas fa-magnifying-glass"></i> Client-Side <code>.mobileprovision</code> &amp; Cert <code>.zip</code> Inspector</h2>
-            <p class="panel-sub">Inspect any Apple <code>.mobileprovision</code> file or certificate <code>.zip</code> completely offline in your browser without uploading private keys to any server.</p>
-
-            <div class="drop-zone" id="inspectDropZone" onclick="document.getElementById('inspectFileInput').click()">
-                <i class="fas fa-file-shield" style="font-size:1.5rem; color:var(--cyan); display:block; margin-bottom:6px;"></i>
-                Click or drop a <code>.mobileprovision</code> or cert <code>.zip</code> file here
-            </div>
-            <input type="file" id="inspectFileInput" accept=".mobileprovision,.zip" style="display:none;">
-            <div class="status-box" id="inspectStatus"></div>
-            <div class="kv-grid" id="inspectResults"></div>
-        </section>
     </div>
 
     <footer>
-        <span>&copy; 2026 GPL Mods Official &bull; <a href="store.html">Back to DNS &amp; Store Archive</a></span>
+        <span>&copy; 2026 GPL Mods Official &bull; WASM engine adapted from SylvaSigner (MIT) &bull; <a href="store.html">Back to Store</a></span>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/node-forge@1.3.1/dist/forge.min.js"></script>
     <script src="./data/catalog.js"></script>
     <script>
         const CATALOG = window.GPL_CATALOG || { unsignedIpas: [], certPackages: [] };
         let ipaMode = 'archive';
         let certMode = 'server';
         let selectedArchiveIpa = (CATALOG.unsignedIpas[0] && CATALOG.unsignedIpas[0].fileName) || '';
+        let signedBlobUrl = null;
 
-        // Auto-select local backend if opened from localhost or main site
-        (function detectDefaultApi() {
-            const input = document.getElementById('signerApiEndpoint');
-            if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.includes('webredirect.org') || location.hostname.includes('onrender.com')) {
-                input.value = location.origin + '/api/signer/sign';
-            }
-        })();
+        // State for Cert Checker / Editor
+        let loadedP12Bytes = null;
+        let loadedMpBytes = null;
+        let parsedP12State = null;
 
         function switchTab(name, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -559,10 +657,8 @@
 
         function renderIpaGrid() {
             const grid = document.getElementById('unsignedIpaGrid');
-            const params = new URLSearchParams(location.search);
-            const preselect = params.get('ipa');
-            if (preselect) selectedArchiveIpa = preselect;
-
+            const pre = new URLSearchParams(location.search).get('ipa');
+            if (pre) selectedArchiveIpa = pre;
             grid.innerHTML = (CATALOG.unsignedIpas || []).map(ipa => {
                 const active = ipa.fileName === selectedArchiveIpa;
                 return `
@@ -583,103 +679,463 @@
             if (el) el.classList.add('active');
         }
 
-        function renderCertSelect() {
-            const sel = document.getElementById('serverCertSelect');
-            const activeCerts = (CATALOG.certPackages || []).filter(c => !(c.status || '').includes('Legacy'));
-            sel.innerHTML = activeCerts.map(c =>
-                `<option value="${escapeAttr(c.downloadUrl)}">${escapeHtml(c.name)} [${escapeHtml(c.source)}] — Exp ${escapeHtml(c.expirationDate)} (Pass: ${escapeHtml(c.password)})</option>`
+        function renderCertSelects() {
+            const certs = CATALOG.certPackages || [];
+            const activeFirst = certs.slice().sort((a, b) => (a.status === 'Active' ? -1 : 1));
+            const opts = activeFirst.map(c =>
+                `<option value="${escapeAttr(c.downloadUrl)}" data-pass="${escapeAttr(c.password)}">${escapeHtml(c.name)} [${escapeHtml(c.source)}] — ${escapeHtml(c.status)} (${escapeHtml(c.expirationDate)})</option>`
             ).join('');
+            document.getElementById('serverCertSelect').innerHTML = opts;
+            document.getElementById('chkArchiveSelect').innerHTML = opts;
         }
 
-        const ipaFileInput = document.getElementById('ipaFileInput');
-        ipaFileInput.addEventListener('change', () => {
-            if (ipaFileInput.files[0]) {
-                document.getElementById('ipaDropLabel').textContent = `Selected: ${ipaFileInput.files[0].name} (${(ipaFileInput.files[0].size / 1048576).toFixed(2)} MB)`;
-            }
+        document.getElementById('ipaFileInput').addEventListener('change', (e) => {
+            const f = e.target.files[0];
+            if (f) document.getElementById('ipaDropLabel').textContent = `Selected: ${f.name} (${(f.size / 1048576).toFixed(2)} MB)`;
         });
 
+        async function extractCertFromZipBytes(arrayBuf, fallbackPassword = '') {
+            if (typeof JSZip === 'undefined') throw new Error('JSZip failed to load.');
+            const zip = await JSZip.loadAsync(arrayBuf);
+            let p12U8 = null;
+            let mpU8 = null;
+            let password = fallbackPassword;
+
+            for (const [name, entry] of Object.entries(zip.files)) {
+                if (entry.dir || name.includes('__MACOSX') || name.split('/').pop().startsWith('.')) continue;
+                const low = name.toLowerCase();
+                if (low.endsWith('.p12') && !p12U8) {
+                    p12U8 = await entry.async('uint8array');
+                } else if (low.endsWith('.mobileprovision') && !mpU8) {
+                    mpU8 = await entry.async('uint8array');
+                } else if (low.endsWith('.txt') && !password) {
+                    const txt = await entry.async('string');
+                    for (const line of txt.split(/\r?\n/)) {
+                        if (line.includes(':') || line.includes('：')) {
+                            const cand = line.split(/[:：]/, 2)[1].trim();
+                            if (cand && !cand.includes('http')) { password = cand; break; }
+                        } else if (line.trim() && !line.includes('http')) {
+                            password = line.trim();
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!p12U8 || !mpU8) throw new Error('ZIP archive is missing .p12 or .mobileprovision');
+            return { p12U8, mpU8, password };
+        }
+
+        function runZsignWorker(args, files, outputPaths, onLog) {
+            return new Promise((resolve, reject) => {
+                const worker = new Worker('./wasm/mobile-zsign-worker.js?v=1');
+                const id = Date.now();
+                worker.onmessage = (ev) => {
+                    const msg = ev.data;
+                    if (!msg || msg.id !== id) return;
+                    if (msg.type === 'log') { onLog(msg.line); return; }
+                    if (msg.type === 'done') {
+                        worker.terminate();
+                        if (msg.ok) resolve(msg.result);
+                        else reject(new Error(msg.error || 'zsign WASM failed'));
+                    }
+                };
+                worker.onerror = (err) => {
+                    worker.terminate();
+                    reject(new Error(err.message || 'WASM Worker crashed'));
+                };
+                worker.postMessage({ id, type: 'run', args, files, options: { outputPaths } });
+            });
+        }
+
+        // TAB 1 SUBMIT: IN-BROWSER WASM ZSIGN
         document.getElementById('signerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const statusBox = document.getElementById('signStatusBox');
             const progWrap = document.getElementById('signProgressWrap');
             const progBar = document.getElementById('signProgressBar');
             const resultActions = document.getElementById('signResultActions');
+            const logsBox = document.getElementById('signLogsBox');
             const submitBtn = document.getElementById('signSubmitBtn');
 
             resultActions.style.display = 'none';
+            logsBox.style.display = 'block';
+            logsBox.textContent = '';
+            const appendLog = (line) => {
+                logsBox.textContent += line + '\n';
+                logsBox.scrollTop = logsBox.scrollHeight;
+            };
+
             statusBox.className = 'status-box info';
-            statusBox.textContent = 'Preparing IPA and certificate payload...';
+            statusBox.textContent = 'Loading IPA and certificate in browser...';
             progWrap.style.display = 'block';
-            progBar.style.width = '20%';
+            progBar.style.width = '15%';
             submitBtn.disabled = true;
 
-            const fd = new FormData();
-            if (ipaMode === 'upload') {
-                if (!ipaFileInput.files[0]) {
-                    statusBox.className = 'status-box err';
-                    statusBox.textContent = 'Please select an .ipa file to upload.';
-                    submitBtn.disabled = false;
-                    return;
-                }
-                fd.append('ipa_file', ipaFileInput.files[0]);
-            } else {
-                fd.append('builtInIpa', selectedArchiveIpa);
-            }
-
-            if (certMode === 'custom') {
-                const p12 = document.getElementById('p12Input').files[0];
-                const mp = document.getElementById('mpInput').files[0];
-                if (!p12 || !mp) {
-                    statusBox.className = 'status-box err';
-                    statusBox.textContent = 'Please upload both .p12 and .mobileprovision files.';
-                    submitBtn.disabled = false;
-                    return;
-                }
-                fd.append('p12_file', p12);
-                fd.append('mobileprovision_file', mp);
-                fd.append('p12Password', document.getElementById('p12PassInput').value || '');
-            } else {
-                const certVal = document.getElementById('serverCertSelect').value;
-                fd.append('serverCert', certVal);
-            }
-
-            const appName = document.getElementById('customAppName').value.trim();
-            const bundleId = document.getElementById('customBundleId').value.trim();
-            if (appName) fd.append('appName', appName);
-            if (bundleId) fd.append('bundleId', bundleId);
-
-            const endpoint = document.getElementById('signerApiEndpoint').value.trim();
             try {
-                progBar.style.width = '55%';
-                statusBox.textContent = 'Sending to zsign backend...';
-                const res = await fetch(endpoint, { method: 'POST', body: fd });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || !data.success) {
-                    throw new Error(data.error || `Server returned HTTP ${res.status}`);
+                let ipaFile;
+                let baseIpaName = 'signed.ipa';
+                if (ipaMode === 'upload') {
+                    const f = document.getElementById('ipaFileInput').files[0];
+                    if (!f) throw new Error('Please choose an .ipa file to upload.');
+                    ipaFile = f;
+                    baseIpaName = f.name;
+                } else {
+                    appendLog(`Fetching archive IPA: ./ipas/${selectedArchiveIpa}...`);
+                    const resp = await fetch(`./ipas/${encodeURIComponent(selectedArchiveIpa)}`);
+                    if (!resp.ok) throw new Error(`Could not load ./ipas/${selectedArchiveIpa} (HTTP ${resp.status})`);
+                    const blob = await resp.blob();
+                    ipaFile = new File([blob], selectedArchiveIpa, { type: 'application/octet-stream' });
+                    baseIpaName = selectedArchiveIpa;
                 }
+                progBar.style.width = '35%';
+
+                let p12File, mpFile, password;
+                if (certMode === 'custom') {
+                    p12File = document.getElementById('p12Input').files[0];
+                    mpFile = document.getElementById('mpInput').files[0];
+                    password = document.getElementById('p12PassInput').value || '';
+                    if (!p12File || !mpFile) throw new Error('Please select both .p12 and .mobileprovision files.');
+                } else {
+                    const sel = document.getElementById('serverCertSelect');
+                    const certUrl = sel.value;
+                    const fallbackPw = sel.selectedOptions[0]?.dataset.pass || '';
+                    appendLog(`Fetching cert package: ${certUrl}...`);
+                    const resp = await fetch(certUrl);
+                    if (!resp.ok) throw new Error(`Could not load cert package (HTTP ${resp.status})`);
+                    const extracted = await extractCertFromZipBytes(await resp.arrayBuffer(), fallbackPw);
+                    p12File = new File([extracted.p12U8], 'cert.p12');
+                    mpFile = new File([extracted.mpU8], 'profile.mobileprovision');
+                    password = extracted.password;
+                    appendLog(`Extracted .p12 & .mobileprovision (password: ${password ? '***' : 'empty'})`);
+                }
+                progBar.style.width = '55%';
+                statusBox.textContent = 'Running WebAssembly zsign in browser...';
+
+                const outName = `signed-${baseIpaName.replace(/[^\w.-]+/g, '_')}`;
+                const outPath = `/output/${outName}`;
+                const files = [
+                    { path: '/blob/input.ipa', file: ipaFile, mode: 'workerfs' },
+                    { path: '/blob/signing.p12', file: p12File, mode: 'workerfs' },
+                    { path: '/blob/profile.mobileprovision', file: mpFile, mode: 'workerfs' }
+                ];
+                const args = ['-f', '-k', '/blob/signing.p12', '-m', '/blob/profile.mobileprovision'];
+                if (password) args.push('-p', password);
+
+                const appName = document.getElementById('customAppName').value.trim();
+                const bundleId = document.getElementById('customBundleId').value.trim();
+                const version = document.getElementById('customVersion').value.trim();
+                if (appName) args.push('-n', appName);
+                if (bundleId) args.push('-b', bundleId);
+                if (version) args.push('-r', version);
+                if (document.getElementById('optRemoveUiDevices').checked) args.push('-U');
+                if (document.getElementById('optEnableDocs').checked) args.push('-S');
+                if (document.getElementById('optWeakDylib').checked) args.push('-w');
+
+                const dylibFile = document.getElementById('dylibInput').files[0];
+                if (dylibFile) {
+                    const dylibPath = `/work/injections/${dylibFile.name.replace(/[^\w.-]+/g, '_')}`;
+                    files.push({ path: dylibPath, file: dylibFile, mode: 'memfs' });
+                    args.push('-l', dylibPath);
+                }
+
+                args.push('-z', '6', '-o', outPath, '/blob/input.ipa');
+
+                const res = await runZsignWorker(args, files, [outPath], appendLog);
+                if (res.exitCode !== 0 || !res.outputs.length) {
+                    throw new Error(`zsign exited with code ${res.exitCode}. Check log output below.`);
+                }
+
+                if (signedBlobUrl) URL.revokeObjectURL(signedBlobUrl);
+                const outBlob = new Blob([res.outputs[0].data], { type: 'application/octet-stream' });
+                signedBlobUrl = URL.createObjectURL(outBlob);
+
+                const dlBtn = document.getElementById('signedIpaDownloadBtn');
+                dlBtn.href = signedBlobUrl;
+                dlBtn.download = outName;
                 progBar.style.width = '100%';
                 statusBox.className = 'status-box ok';
-                statusBox.textContent = `Signed successfully! Certificate: ${data.certName || 'Verified'}`;
-                document.getElementById('otaInstallBtn').href = data.installUrl;
-                document.getElementById('signedIpaDownloadBtn').href = data.downloadUrl;
+                statusBox.textContent = `Signed ${outName} (${(outBlob.size / 1048576).toFixed(2)} MB) locally in browser!`;
                 resultActions.style.display = 'flex';
             } catch (err) {
                 progBar.style.width = '0%';
                 statusBox.className = 'status-box err';
-                statusBox.innerHTML = `Could not sign remotely (${escapeHtml(err.message)}). Make sure <code>system/ipaSigner.js</code> + <code>zsign</code> is mounted on your backend server, or use the local <strong>OTA Manifest Generator</strong> &amp; <strong>Cert Inspector</strong> tabs.`;
+                statusBox.textContent = 'Signing failed: ' + err.message;
             } finally {
                 submitBtn.disabled = false;
             }
         });
 
-        // TAB 2: OTA MANIFEST GENERATOR
+        // TAB 2: CERT CHECKER & EDITOR
+        async function loadCheckerZip(file) {
+            if (!file) return;
+            const st = document.getElementById('chkStatusBox');
+            try {
+                const extracted = await extractCertFromZipBytes(await file.arrayBuffer(), document.getElementById('chkPassInput').value);
+                loadedP12Bytes = extracted.p12U8;
+                loadedMpBytes = extracted.mpU8;
+                if (extracted.password) document.getElementById('chkPassInput').value = extracted.password;
+                document.getElementById('editOutPrefix').value = file.name.replace(/\.zip$/i, '');
+                st.className = 'status-box info';
+                st.textContent = `Loaded ${file.name} (.p12 + .mobileprovision). Running check...`;
+                runCertChecker();
+            } catch (err) {
+                st.className = 'status-box err';
+                st.textContent = 'ZIP load error: ' + err.message;
+            }
+        }
+
+        async function loadArchiveCertIntoChecker() {
+            const sel = document.getElementById('chkArchiveSelect');
+            const url = sel.value;
+            const pw = sel.selectedOptions[0]?.dataset.pass || '';
+            const st = document.getElementById('chkStatusBox');
+            try {
+                st.className = 'status-box info';
+                st.textContent = `Fetching ${url}...`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const extracted = await extractCertFromZipBytes(await res.arrayBuffer(), pw);
+                loadedP12Bytes = extracted.p12U8;
+                loadedMpBytes = extracted.mpU8;
+                document.getElementById('chkPassInput').value = extracted.password;
+                document.getElementById('editOutPrefix').value = url.split('/').pop().replace(/\.zip$/i, '');
+                runCertChecker();
+            } catch (err) {
+                st.className = 'status-box err';
+                st.textContent = 'Failed to fetch archive cert: ' + err.message;
+            }
+        }
+
+        document.getElementById('chkP12Input').addEventListener('change', async (e) => {
+            if (e.target.files[0]) loadedP12Bytes = new Uint8Array(await e.target.files[0].arrayBuffer());
+        });
+        document.getElementById('chkMpInput').addEventListener('change', async (e) => {
+            if (e.target.files[0]) loadedMpBytes = new Uint8Array(await e.target.files[0].arrayBuffer());
+        });
+
+        function parsePlistXmlDom(xmlStr) {
+            const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+            function readNode(node) {
+                const tag = node.tagName;
+                if (tag === 'dict') {
+                    const obj = {};
+                    const kids = Array.from(node.children);
+                    for (let i = 0; i < kids.length; i += 2) {
+                        if (kids[i].tagName === 'key' && kids[i + 1]) obj[kids[i].textContent] = readNode(kids[i + 1]);
+                    }
+                    return obj;
+                }
+                if (tag === 'array') return Array.from(node.children).map(readNode);
+                if (tag === 'true') return true;
+                if (tag === 'false') return false;
+                if (tag === 'integer' || tag === 'real') return Number(node.textContent);
+                if (tag === 'data') return node.textContent.replace(/\s+/g, '');
+                return node.textContent;
+            }
+            const root = doc.querySelector('plist > dict');
+            return root ? readNode(root) : {};
+        }
+
+        function certDerSha256Hex(cert) {
+            const der = forge.asn1.toDer(forge.pki.certificateToAsn1(cert)).getBytes();
+            const md = forge.md.sha256.create();
+            md.update(der);
+            return md.digest().toHex().toUpperCase();
+        }
+
+        function base64Sha256Hex(b64) {
+            const bin = atob(b64);
+            const md = forge.md.sha256.create();
+            md.update(bin);
+            return md.digest().toHex().toUpperCase();
+        }
+
+        function runCertChecker() {
+            const st = document.getElementById('chkStatusBox');
+            const grid = document.getElementById('chkResultsGrid');
+            const editorBox = document.getElementById('certEditorBox');
+            grid.innerHTML = '';
+            parsedP12State = null;
+
+            const cards = [];
+            let certSha256 = null;
+            let p12Valid = false;
+            let mpParsed = null;
+
+            if (loadedP12Bytes) {
+                try {
+                    const pw = document.getElementById('chkPassInput').value || '';
+                    let binStr = '';
+                    for (let i = 0; i < loadedP12Bytes.length; i++) binStr += String.fromCharCode(loadedP12Bytes[i]);
+                    const p12Asn1 = forge.asn1.fromDer(binStr);
+                    const p12 = forge.pkcs12.pkcs12FromAsn1(p12Asn1, false, pw);
+
+                    const keyBags = p12.getBags({ bagType: forge.pki.oids.pkcs8ShroudedKeyBag })[forge.pki.oids.pkcs8ShroudedKeyBag]
+                        || p12.getBags({ bagType: forge.pki.oids.keyBag })[forge.pki.oids.keyBag] || [];
+                    const certBags = p12.getBags({ bagType: forge.pki.oids.certBag })[forge.pki.oids.certBag] || [];
+                    if (!certBags.length) throw new Error('No certificates inside .p12');
+
+                    const leafCert = certBags[0].cert;
+                    const certs = certBags.map(b => b.cert);
+                    certSha256 = certDerSha256Hex(leafCert);
+                    p12Valid = true;
+                    parsedP12State = { key: keyBags[0]?.key || null, leafCert, certs };
+
+                    const getAttr = (attrs, shortName) => attrs.find(a => a.shortName === shortName || a.name === shortName)?.value || 'N/A';
+                    const exp = leafCert.validity.notAfter;
+                    const daysLeft = Math.ceil((exp.getTime() - Date.now()) / 86400000);
+
+                    const aiaExt = leafCert.extensions?.find(e => e.name === 'authorityInfoAccess' || e.id === '1.3.6.1.5.5.7.1.1');
+                    const ocspMatch = aiaExt && JSON.stringify(aiaExt).match(/https?:\/\/[^"\\]+ocsp[^"\\]*/i);
+
+                    cards.push(['.p12 Password', 'Valid / Unlocked ✅']);
+                    cards.push(['Common Name (CN)', getAttr(leafCert.subject.attributes, 'CN')]);
+                    cards.push(['Organization (O)', getAttr(leafCert.subject.attributes, 'O')]);
+                    cards.push(['Team ID (OU)', getAttr(leafCert.subject.attributes, 'OU')]);
+                    cards.push(['Issuer', getAttr(leafCert.issuer.attributes, 'CN')]);
+                    cards.push(['Serial Number', leafCert.serialNumber.toUpperCase()]);
+                    cards.push(['Expires On', `${exp.toISOString().slice(0, 10)} (${daysLeft > 0 ? daysLeft + ' days left' : 'EXPIRED'})`]);
+                    cards.push(['SHA-256 Fingerprint', certSha256]);
+                    cards.push(['OCSP Responder', ocspMatch ? ocspMatch[0] : 'http://ocsp.apple.com/...']);
+                } catch (err) {
+                    cards.push(['.p12 Status', 'Error: ' + err.message]);
+                }
+            }
+
+            if (loadedMpBytes) {
+                try {
+                    const txt = new TextDecoder('utf-8', { fatal: false }).decode(loadedMpBytes);
+                    const m = txt.match(/<\?xml[\s\S]*?<\/plist>/);
+                    if (!m) throw new Error('No XML plist found in .mobileprovision');
+                    mpParsed = parsePlistXmlDom(m[0]);
+                    const mpExp = mpParsed.ExpirationDate ? new Date(mpParsed.ExpirationDate) : null;
+                    const devCerts = Array.isArray(mpParsed.DeveloperCertificates) ? mpParsed.DeveloperCertificates : [];
+                    const devHashes = devCerts.map(b64 => base64Sha256Hex(b64));
+
+                    cards.push(['Profile Name', mpParsed.Name || 'N/A']);
+                    cards.push(['Team Name', mpParsed.TeamName || 'N/A']);
+                    cards.push(['Profile Type', mpParsed.ProvisionsAllDevices ? 'Enterprise (All Devices)' : (Array.isArray(mpParsed.ProvisionedDevices) ? `Ad-Hoc (${mpParsed.ProvisionedDevices.length} UDIDs)` : 'Development / Store')]);
+                    cards.push(['Profile Expires', mpExp ? mpExp.toISOString().slice(0, 10) : 'N/A']);
+                    cards.push(['App ID', (mpParsed.Entitlements && mpParsed.Entitlements['application-identifier']) || 'N/A']);
+
+                    if (certSha256) {
+                        const matched = devHashes.includes(certSha256);
+                        cards.push(['.p12 ↔ Profile Match', matched ? 'EXACT MATCH ✅' : 'MISMATCH ❌ (Different Cert)']);
+                    }
+                } catch (err) {
+                    cards.push(['.mobileprovision Error', err.message]);
+                }
+            }
+
+            if (!cards.length) {
+                st.className = 'status-box err';
+                st.textContent = 'Please load a .zip, .p12, or .mobileprovision file first.';
+                return;
+            }
+
+            st.className = p12Valid ? 'status-box ok' : 'status-box warn';
+            st.textContent = p12Valid
+                ? 'Certificate unlocked & inspected! Use the Editor below to change password or export.'
+                : 'Inspection completed (load a valid .p12 + password to unlock editor).';
+            grid.innerHTML = cards.map(([k, v]) => `<div class="kv-card"><small>${escapeHtml(k)}</small><strong>${escapeHtml(v)}</strong></div>`).join('');
+            editorBox.style.display = p12Valid ? 'block' : 'none';
+        }
+
+        async function runOnlineOcspCheck() {
+            const st = document.getElementById('chkStatusBox');
+            if (!parsedP12State?.leafCert) {
+                st.className = 'status-box err';
+                st.textContent = 'Unlock a .p12 certificate first before running an OCSP check.';
+                return;
+            }
+            const endpoint = document.getElementById('ocspEndpointInput').value.trim();
+            const certPem = forge.pki.certificateToPem(parsedP12State.leafCert);
+            const issuerPem = parsedP12State.certs[1] ? forge.pki.certificateToPem(parsedP12State.certs[1]) : '';
+            try {
+                st.className = 'status-box info';
+                st.textContent = 'Querying Apple OCSP via backend...';
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ certPem, issuerPem })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.error || `HTTP ${res.status}`);
+                st.className = data.status === 'good' ? 'status-box ok' : (data.status === 'revoked' ? 'status-box err' : 'status-box warn');
+                st.textContent = `Apple OCSP Status: ${String(data.status).toUpperCase()}${data.revocationTime ? ' (Revoked at: ' + data.revocationTime + ')' : ''} — Responder: ${data.ocspUrl || 'N/A'}`;
+            } catch (err) {
+                st.className = 'status-box warn';
+                st.textContent = `Online OCSP backend unreachable (${err.message}). Direct browser OCSP to ocsp.apple.com is blocked by browser CORS; run system/ipaSigner.js on Node.js for live OCSP queries.`;
+            }
+        }
+
+        function exportRepackedP12() {
+            const edSt = document.getElementById('editorStatusBox');
+            if (!parsedP12State?.key) {
+                edSt.className = 'status-box err';
+                edSt.textContent = 'No private key found inside loaded .p12.';
+                return;
+            }
+            const newPw = document.getElementById('editNewPassInput').value || '';
+            const prefix = document.getElementById('editOutPrefix').value.trim() || 'edited-cert';
+            const p12Asn1 = forge.pkcs12.toPkcs12Asn1(parsedP12State.key, parsedP12State.certs, newPw, {
+                algorithm: '3des',
+                friendlyName: prefix
+            });
+            const der = forge.asn1.toDer(p12Asn1).getBytes();
+            const u8 = new Uint8Array(der.length);
+            for (let i = 0; i < der.length; i++) u8[i] = der.charCodeAt(i);
+            const blob = new Blob([u8], { type: 'application/x-pkcs12' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${prefix}.p12`;
+            a.click();
+            edSt.className = 'status-box ok';
+            edSt.textContent = `Exported ${prefix}.p12 (${newPw ? 'new password set' : 'empty password'}).`;
+        }
+
+        async function exportCertZip() {
+            const edSt = document.getElementById('editorStatusBox');
+            if (!parsedP12State?.key) return;
+            const newPw = document.getElementById('editNewPassInput').value || '';
+            const prefix = document.getElementById('editOutPrefix').value.trim() || 'edited-cert';
+            const p12Asn1 = forge.pkcs12.toPkcs12Asn1(parsedP12State.key, parsedP12State.certs, newPw, { algorithm: '3des' });
+            const der = forge.asn1.toDer(p12Asn1).getBytes();
+            const u8 = new Uint8Array(der.length);
+            for (let i = 0; i < der.length; i++) u8[i] = der.charCodeAt(i);
+
+            const zip = new JSZip();
+            const folder = zip.folder(prefix);
+            folder.file(`${prefix}.p12`, u8);
+            if (loadedMpBytes) folder.file(`${prefix}.mobileprovision`, loadedMpBytes);
+            folder.file('password.txt', `password: ${newPw || '(none)'}\n`);
+            const blob = await zip.generateAsync({ type: 'blob' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${prefix}.zip`;
+            a.click();
+            edSt.className = 'status-box ok';
+            edSt.textContent = `Packaged clean ${prefix}.zip!`;
+        }
+
+        function exportLeafPem() {
+            if (!parsedP12State?.leafCert) return;
+            const pem = forge.pki.certificateToPem(parsedP12State.leafCert);
+            const prefix = document.getElementById('editOutPrefix').value.trim() || 'cert';
+            const blob = new Blob([pem], { type: 'application/x-pem-file' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${prefix}.pem`;
+            a.click();
+        }
+
+        // TAB 3: OTA MANIFEST GENERATOR
         function buildPlistXml() {
             const ipaUrl = document.getElementById('mIpaUrl').value.trim();
             const bundleId = document.getElementById('mBundleId').value.trim();
             const title = document.getElementById('mTitle').value.trim();
             const version = document.getElementById('mVersion').value.trim();
             const iconUrl = document.getElementById('mIconUrl').value.trim();
-
             return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -726,8 +1182,7 @@
         }
 
         function renderManifest() {
-            const xml = buildPlistXml();
-            document.getElementById('manifestXmlOut').textContent = xml;
+            document.getElementById('manifestXmlOut').textContent = buildPlistXml();
             const hostedPlist = document.getElementById('mHostedPlistUrl').value.trim();
             const itms = `itms-services://?action=download-manifest&url=${encodeURIComponent(hostedPlist)}`;
             document.getElementById('itmsPreviewBox').innerHTML = `<strong>OTA Install URL:</strong> <code>${escapeHtml(itms)}</code>`;
@@ -741,109 +1196,9 @@
             a.click();
         }
 
-        function copyManifestXml() {
-            navigator.clipboard.writeText(buildPlistXml());
-        }
-
         function copyItmsLink() {
             const hostedPlist = document.getElementById('mHostedPlistUrl').value.trim();
             navigator.clipboard.writeText(`itms-services://?action=download-manifest&url=${encodeURIComponent(hostedPlist)}`);
-        }
-
-        // TAB 3: CLIENT-SIDE MOBILEPROVISION / ZIP INSPECTOR
-        document.getElementById('inspectFileInput').addEventListener('change', async (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const status = document.getElementById('inspectStatus');
-            const out = document.getElementById('inspectResults');
-            out.innerHTML = '';
-
-            try {
-                const buf = new Uint8Array(await file.arrayBuffer());
-                let text = '';
-                if (file.name.toLowerCase().endsWith('.zip')) {
-                    text = await extractMobileprovisionFromZip(buf);
-                } else {
-                    text = new TextDecoder('utf-8', { fatal: false }).decode(buf);
-                }
-                const match = text.match(/<\?xml[\s\S]*?<\/plist>/);
-                if (!match) throw new Error('No Apple XML plist found inside file.');
-
-                const parsed = parsePlistXml(match[0]);
-                const exp = parsed.ExpirationDate ? new Date(parsed.ExpirationDate) : null;
-                const isExpired = exp ? exp.getTime() < Date.now() : false;
-
-                status.className = isExpired ? 'status-box err' : 'status-box ok';
-                status.textContent = `${file.name} parsed successfully — ${isExpired ? 'EXPIRED' : 'ACTIVE / VALID'}`;
-
-                const cards = [
-                    ['Team Name', parsed.TeamName || 'N/A'],
-                    ['Team Identifier', Array.isArray(parsed.TeamIdentifier) ? parsed.TeamIdentifier.join(', ') : (parsed.TeamIdentifier || 'N/A')],
-                    ['Profile Name', parsed.Name || 'N/A'],
-                    ['App ID Name', parsed.AppIDName || 'N/A'],
-                    ['Creation Date', parsed.CreationDate || 'N/A'],
-                    ['Expiration Date', parsed.ExpirationDate || 'N/A'],
-                    ['Provisions All Devices', String(!!parsed.ProvisionsAllDevices)],
-                    ['Application Identifier', (parsed.Entitlements && parsed.Entitlements['application-identifier']) || 'N/A']
-                ];
-                out.innerHTML = cards.map(([k, v]) => `<div class="kv-card"><small>${escapeHtml(k)}</small><strong>${escapeHtml(v)}</strong></div>`).join('');
-            } catch (err) {
-                status.className = 'status-box err';
-                status.textContent = 'Inspector error: ' + err.message;
-            }
-        });
-
-        async function extractMobileprovisionFromZip(u8) {
-            const view = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
-            let offset = 0;
-            while (offset + 30 < u8.length) {
-                if (view.getUint32(offset, true) !== 0x04034b50) break;
-                const compMethod = view.getUint16(offset + 8, true);
-                const compSize = view.getUint32(offset + 18, true);
-                const nameLen = view.getUint16(offset + 26, true);
-                const extraLen = view.getUint16(offset + 28, true);
-                const name = new TextDecoder().decode(u8.slice(offset + 30, offset + 30 + nameLen));
-                const dataStart = offset + 30 + nameLen + extraLen;
-                const compData = u8.slice(dataStart, dataStart + compSize);
-                if (name.endsWith('.mobileprovision') && !name.includes('__MACOSX')) {
-                    if (compMethod === 0) return new TextDecoder('utf-8', { fatal: false }).decode(compData);
-                    if (compMethod === 8 && typeof DecompressionStream !== 'undefined') {
-                        const ds = new DecompressionStream('deflate-raw');
-                        const writer = ds.writable.getWriter();
-                        writer.write(compData);
-                        writer.close();
-                        const ab = await new Response(ds.readable).arrayBuffer();
-                        return new TextDecoder('utf-8', { fatal: false }).decode(ab);
-                    }
-                    throw new Error('Compressed ZIP entry requires modern browser DecompressionStream support.');
-                }
-                offset = dataStart + compSize;
-            }
-            throw new Error('No .mobileprovision found inside ZIP.');
-        }
-
-        function parsePlistXml(xmlStr) {
-            const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
-            function readNode(node) {
-                const tag = node.tagName;
-                if (tag === 'dict') {
-                    const obj = {};
-                    const children = Array.from(node.children);
-                    for (let i = 0; i < children.length; i += 2) {
-                        if (children[i].tagName === 'key' && children[i + 1]) {
-                            obj[children[i].textContent] = readNode(children[i + 1]);
-                        }
-                    }
-                    return obj;
-                }
-                if (tag === 'array') return Array.from(node.children).map(readNode);
-                if (tag === 'true') return true;
-                if (tag === 'false') return false;
-                if (tag === 'integer' || tag === 'real') return Number(node.textContent);
-                return node.textContent;
-            }
-            const rootDict = doc.querySelector('plist > dict');
-            return rootDict ? readNode(rootDict) : {};
         }
 
         function escapeHtml(t) {
@@ -852,9 +1207,19 @@
         function escapeAttr(t) { return escapeHtml(t); }
 
         renderIpaGrid();
-        renderCertSelect();
+        renderCertSelects();
         renderManifest();
+
+        function syncTabFromHash() {
+            const h = (location.hash || '').toLowerCase();
+            if (h === '#checker') switchTab('checker', document.getElementById('tabBtnChecker'));
+            else if (h === '#manifest') switchTab('manifest', document.getElementById('tabBtnManifest'));
+            else if (h === '#signer') switchTab('signer', document.getElementById('tabBtnSigner'));
+        }
+        window.addEventListener('hashchange', syncTabFromHash);
+        syncTabFromHash();
     </script>
+    <script src="./assets/app-shell.js"></script>
 </body>
 
 </html>

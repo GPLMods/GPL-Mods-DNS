@@ -7,13 +7,23 @@
     'use strict';
 
     var LOCAL_WAVE_ICONS = [
-        { name: 'ESign', url: './icons/esign.png', href: 'store.html#esign' },
-        { name: 'KSign', url: './icons/ksign.png', href: 'store.html#ksign' },
-        { name: 'Feather', url: './icons/feather.png', href: 'store.html#feather' },
-        { name: 'Scarlet', url: './icons/scarlet.png', href: 'store.html#scarlet' },
-        { name: 'SideInstaller', url: './icons/sideinstaller.png', href: 'store.html#sideinstaller' },
-        { name: 'TrollStore', url: './icons/trollstore.png', href: 'store.html#trollstore' },
-        { name: 'Zeus', url: './icons/zeus.svg', href: 'store.html#zeus' },
+        { name: 'ESign', url: './icons/esign.png', href: 'store.html' },
+        { name: 'KSign', url: './icons/ksign.png', href: 'store.html' },
+        { name: 'Feather', url: './icons/feather.png', href: 'store.html' },
+        { name: 'Scarlet', url: './icons/scarlet.jpeg', href: 'store.html' },
+        { name: 'SideInstaller', url: './icons/sideinstaller.png', href: 'store.html' },
+        { name: 'TrollInstaller X', url: './icons/trollinstallerx.png', href: 'store.html' },
+        { name: 'Zeus', url: './icons/zeus.png', href: 'store.html' },
+        { name: 'AltLoad', url: './icons/altload.webp', href: 'store.html' },
+        { name: 'Dopamine', url: './icons/dopamine.png', href: 'store.html' },
+        { name: 'Dopamine Roothide', url: './icons/dopamine-roothide.jpeg', href: 'store.html' },
+        { name: 'Taurine', url: './icons/taurine.png', href: 'store.html' },
+        { name: 'Chimera', url: './icons/chimera.jpg', href: 'store.html' },
+        { name: 'unc0ver', url: './icons/unc0ver.png', href: 'store.html' },
+        { name: 'XinaA15', url: './icons/xina.png', href: 'store.html' },
+        { name: 'Fugu15', url: './icons/fugu15.png', href: 'store.html' },
+        { name: 'Odyssey', url: './icons/odyssey.png', href: 'store.html' },
+        { name: 'Electra', url: './icons/electra.png', href: 'store.html' },
         { name: 'OSign', url: './icons/osign.png', href: 'store.html' },
         { name: 'Enterprise Certs', url: './icons/cert.png', href: 'store.html' },
         { name: 'NexSideloading', url: './icons/nexsideloading.png', href: 'store.html' },
@@ -22,13 +32,7 @@
         { name: 'Khoindvn', url: './icons/khoindvn.webp', href: 'store.html' },
         { name: 'AltStore', url: './icons/altstore.png', href: 'store.html' },
         { name: 'SideStore', url: './icons/sidestore.png', href: 'store.html' },
-        { name: 'LiveContainer', url: './icons/livecontainer.png', href: 'store.html' },
-        { name: 'Cydia', url: './icons/cydia.png', href: 'store.html' },
-        { name: 'Sileo', url: './icons/sileo.png', href: 'store.html' },
-        { name: 'Zebra', url: './icons/zebra.png', href: 'store.html' },
-        { name: 'Saily', url: './icons/saily.png', href: 'store.html' },
-        { name: 'PurePkg', url: './icons/purepkg.png', href: 'store.html' },
-        { name: 'Installer', url: './icons/installer.png', href: 'store.html' }
+        { name: 'LiveContainer', url: './icons/livecontainer.png', href: 'store.html' }
     ];
 
     function createProtectedWaveItem(waveLayer, app, data, copyIndex) {

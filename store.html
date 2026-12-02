@@ -1853,38 +1853,49 @@
             { id: 'esign',         label: 'ESign',           icon: './icons/esign.png' },
             { id: 'ksign',         label: 'KSign',           icon: './icons/ksign.png' },
             { id: 'feather',       label: 'Feather',         icon: './icons/feather.png' },
-            { id: 'scarlet',       label: 'Scarlet',         icon: './icons/scarlet.png' },
+            { id: 'scarlet',       label: 'Scarlet',         icon: './icons/scarlet.jpeg' },
             { id: 'sideinstaller', label: 'SideInstaller',   icon: './icons/sideinstaller.png' },
-            { id: 'trollstore',    label: 'TrollStore',      icon: './icons/trollstore.png' },
-            { id: 'zeus',          label: 'Zeus',            icon: './icons/zeus.svg' },
-            { id: 'jailbreak',     label: 'Dopamine & JB',   icon: './icons/cydia.png' },
-            { id: 'others',        label: 'AltLoad & Apps',  icon: './icons/altstore.png' },
+            { id: 'trollstore',    label: 'TrollStore',      icon: './icons/trollinstallerx.png' },
+            { id: 'zeus',          label: 'Zeus',            icon: './icons/zeus.png' },
+            { id: 'jailbreak',     label: 'Jailbreak Tools', icon: './icons/dopamine.png' },
+            { id: 'others',        label: 'AltLoad & Apps',  icon: './icons/altload.webp' },
             { id: 'certs',         label: 'Certs (.zip)',    icon: './icons/cert.png' },
             { id: 'ipas',          label: 'Unsigned IPAs',   icon: './icons/installer.png' }
         ];
 
         const LOCAL_APP_ICONS = {
             'altstore': 'icons/altstore.png',
-            'altload': 'icons/altstore.png',
+            'altload': 'icons/altload.webp',
+            'chimera': 'icons/chimera.jpg',
             'cydia': 'icons/cydia.png',
+            'dopamine': 'icons/dopamine.png',
+            'dopamineroothide': 'icons/dopamine-roothide.jpeg',
             'droidify': 'icons/droidify.png',
+            'electra': 'icons/electra.png',
             'esign': 'icons/esign.png',
             'feather': 'icons/feather.png',
+            'fugu15': 'icons/fugu15.png',
+            'fugu15max': 'icons/fugu15.png',
             'installer': 'icons/installer.png',
             'ksign': 'icons/ksign.png',
             'livecontainer': 'icons/livecontainer.png',
             'neostore': 'icons/neostore.png',
+            'odyssey': 'icons/odyssey.png',
             'osign': 'icons/osign.png',
             'purepkg': 'icons/purepkg.png',
             'saily': 'icons/saily.png',
-            'scarlet': 'icons/scarlet.png',
+            'scarlet': 'icons/scarlet.jpeg',
             'sideinstaller': 'icons/sideinstaller.png',
             'sidestore': 'icons/sidestore.png',
             'sileo': 'icons/sileo.png',
+            'taurine': 'icons/taurine.png',
             'trollstore': 'icons/trollstore.png',
-            'trollinstallerx': 'icons/trollstore.png',
+            'trollinstallerx': 'icons/trollinstallerx.png',
+            'unc0ver': 'icons/unc0ver.png',
+            'xina': 'icons/xina.png',
+            'xinaa15': 'icons/xina.png',
             'zebra': 'icons/zebra.png',
-            'zeus': 'icons/zeus.svg'
+            'zeus': 'icons/zeus.png'
         };
 
         const ENDPOINTS = {
@@ -2077,7 +2088,7 @@
             if (n.includes('sideinstaller')) return 'sideinstaller';
             if (n.includes('troll')) return 'trollstore';
             if (n.includes('zeus')) return 'zeus';
-            if (/(dopamine|taurine|chimera|unc0ver|fugu|freya|xina|filza)/.test(n)) return 'jailbreak';
+            if (/(dopamine|taurine|chimera|unc0ver|fugu|xina|electra|odyssey)/.test(n)) return 'jailbreak';
             return 'others';
         }
 
@@ -2417,8 +2428,8 @@
                 }
             }
 
-            // 4. UNSIGNED SIGNING TOOL IPAs
-            const matchesIpaSub = (sub === 'all' || sub === 'ipas' || ['esign', 'ksign', 'feather', 'scarlet', 'sideinstaller', 'zeus', 'others'].includes(sub));
+            // 4. UNSIGNED SIGNING TOOL & JAILBREAK IPAs
+            const matchesIpaSub = (sub === 'all' || sub === 'ipas' || ['esign', 'ksign', 'feather', 'scarlet', 'sideinstaller', 'zeus', 'jailbreak', 'others'].includes(sub));
             if (matchesIpaSub && data.unsignedIpas && data.unsignedIpas.length > 0) {
                 const filteredIpas = data.unsignedIpas.filter(ipa => {
                     if (cat !== 'all' && cat !== 'gplmods' && getIpaCategory(ipa) !== cat) return false;
@@ -2595,9 +2606,34 @@
     </script>
     <script src="./assets/app-shell.js"></script>
     <script src="./assets/gpl-protections.js"></script>
-    <script src="./assets/ads-hilltop-video-slider.js"></script>
     <script src="./assets/ads-hilltop-popunder.js"></script>
     <script src="./pwa-install-popup.js"></script>
+    <!-- HilltopAds MultiTag: Video Slider (Direct Partial before </body>) -->
+    <script>
+    (function(tbfskn){
+    var d = document,
+        s = d.createElement('script'),
+        l = d.currentScript || d.scripts[d.scripts.length - 1];
+    s.settings = tbfskn || {};
+    s.src = "\/\/shameful-farm.com\/b.X_VMspdtGblT0xYyW\/c_\/Peumy9\/u\/ZHUnlukbPGTWcJ2TOFDXA\/4jMQTkM\/tvNSzSY\/4WMiDyg\/xANWwF";
+    s.async = true;
+    s.referrerPolicy = 'no-referrer-when-downgrade';
+    l.parentNode.insertBefore(s, l);
+    })({})
+    </script>
+    <!-- HilltopAds Popunder (Direct Partial before </body>) -->
+    <script>
+    (function(hqez){
+    var d = document,
+        s = d.createElement('script'),
+        l = d.currentScript || d.scripts[d.scripts.length - 1];
+    s.settings = hqez || {};
+    s.src = "\/\/expensive-pollution.com\/c.Dv9\/6Qbc2\/5ll\/SXWWQb9oNvzfY-4OMjDngy0ENgS\/0-3zNAjcgCw\/OmDsQE5B";
+    s.async = true;
+    s.referrerPolicy = 'no-referrer-when-downgrade';
+    l.parentNode.insertBefore(s, l);
+    })({})
+    </script>
 </body>
 
 </html>

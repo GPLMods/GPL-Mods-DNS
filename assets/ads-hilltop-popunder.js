@@ -1,7 +1,7 @@
 /**
- * HilltopAds Separate Model: Popunder (Popup)
- * Zone Script: //expensive-pollution.com/c.Dv9/6Qbc2/5ll/SXWWQb9oNvzfY-4OMjDngy0ENgS/0-3zNAjcgCw/OmDsQE5B
- * Includes GPLMods modal guard so popunders do not fire over active security/VPN/AdBlock/DevTools overlays.
+ * HilltopAds Separate Model: Popunder (Popup) Guard
+ * The Popunder zone script itself is embedded inline directly before </body> per HilltopAds docs.
+ * This module enforces the GPLMods modal guard so popunders cannot fire over security/VPN/AdBlock/DevTools modals.
  */
 (function (root) {
     'use strict';
@@ -12,21 +12,8 @@
         provider: 'HilltopAds',
         format: 'popunder',
         scriptSrc: '//expensive-pollution.com/c.Dv9/6Qbc2/5ll/SXWWQb9oNvzfY-4OMjDngy0ENgS/0-3zNAjcgCw/OmDsQE5B',
-        referrerPolicy: 'no-referrer-when-downgrade',
-        settings: {}
+        referrerPolicy: 'no-referrer-when-downgrade'
     };
-
-    var mounted = false;
-
-    function isCrawler() {
-        try {
-            if (navigator.webdriver) return true;
-            var ua = (navigator.userAgent || '').toLowerCase();
-            return /bot|crawler|spider|headless|lighthouse|pagespeed|inspection|audit/i.test(ua);
-        } catch (e) {
-            return false;
-        }
-    }
 
     function isBlockingModalOpen() {
         if (window.GplModalCoordinator && typeof window.GplModalCoordinator.isAnyOpen === 'function') {
@@ -50,41 +37,9 @@
         };
     }
 
-    function mountPopunder(customSettings) {
-        if (mounted || isCrawler()) return false;
-        mounted = true;
-        installPopunderGuard();
-
-        (function (hqez) {
-            var d = document,
-                s = d.createElement('script'),
-                l = d.currentScript || d.scripts[d.scripts.length - 1];
-            s.settings = hqez || {};
-            s.src = "\/\/expensive-pollution.com\/c.Dv9\/6Qbc2\/5ll\/SXWWQb9oNvzfY-4OMjDngy0ENgS\/0-3zNAjcgCw\/OmDsQE5B";
-            s.async = true;
-            s.referrerPolicy = 'no-referrer-when-downgrade';
-            s.setAttribute('data-ad-model', AD_MODEL.id);
-            if (l && l.parentNode) {
-                l.parentNode.insertBefore(s, l);
-            } else {
-                (d.body || d.head || d.documentElement).appendChild(s);
-            }
-        })(customSettings || AD_MODEL.settings);
-
-        return true;
-    }
-
+    installPopunderGuard();
     root.GplHilltopPopunderAd = {
         model: AD_MODEL,
-        isMounted: function () { return mounted; },
-        mount: mountPopunder
+        isBlockingModalOpen: isBlockingModalOpen
     };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            mountPopunder();
-        });
-    } else {
-        mountPopunder();
-    }
 })(window);
